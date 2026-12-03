@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "NEXT_PUBLIC_STAGE=remote NEXT_PUBLIC_BASE_URL=https://sf-tech-back.onrender.com/v1 NEXT_PUBLIC_SALES_API_BASE_URL=https://sf-tech-sales-api.onrender.com/api next dev",
+    "dev:local": "NEXT_PUBLIC_STAGE=local NEXT_PUBLIC_LOCAL_URL=http://localhost:3003/v1 next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
