@@ -1,7 +1,13 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import { PageLayout } from "../../components";
-import { AccountSidebar, MyAccount, MyFavorites, MyShopping } from "../../components/Admin/Account";
+import {
+  AccountSidebar,
+  MyAccount,
+  MyFavorites,
+  MyShopping,
+  MyAddresses,
+} from "../../components/Admin/Account";
 import { AccountContainer, AccountSection } from "../../styles/pages/account";
 import { useAuth } from "../../hooks/useAuth";
 
@@ -12,7 +18,7 @@ export default function Account() {
   const { user } = useAuth();
 
   useEffect(() => {
-    if (page === "shopping" || page === "favorites") {
+    if (page === "shopping" || page === "favorites" || page === "addresses") {
       setActualPage(String(page));
     }
   }, [page]);
@@ -54,6 +60,7 @@ export default function Account() {
           {actualPage === "myaccount" && <MyAccount />}
           {actualPage === "favorites" && <MyFavorites />}
           {actualPage === "shopping" && <MyShopping />}
+          {actualPage === "addresses" && <MyAddresses />}
         </AccountSection>
       </AccountContainer>
     </PageLayout>
