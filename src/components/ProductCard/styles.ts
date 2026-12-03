@@ -9,10 +9,20 @@ export const ProductListContainer = styled.div`
 `;
 
 export const ProductGrid = styled.div`
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
-  flex-wrap: wrap;
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  align-items: stretch;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 700px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 `;
 
 export const ProductListPagination = styled.div`
@@ -28,10 +38,11 @@ export const ProductCardContainer = styled.div`
   flex-direction: column;
   position: relative;
   flex-shrink: 0;
-  width: 20rem;
-  height: 30rem;
-  margin: 10px;
-  border-radius: 10px;
+  width: 100%;
+  min-width: 0;
+  height: 27rem;
+  margin: 0;
+  border-radius: 8px;
   overflow: hidden;
   border: 1px solid ${({ theme }) => theme.colors.tertiary};
   background-color: ${({ theme }) => theme.colors.background};
@@ -52,17 +63,24 @@ export const ProductCardContainer = styled.div`
     }
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+
   @media (min-width: 768px) and (max-width: 1280px) {
-    width: 18rem;
-    height: 28rem;
-    margin: 8px;
+    height: 25.2rem;
   }
 `;
 
 export const ProductImageWrapper = styled.div`
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  flex: 1;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -74,6 +92,12 @@ export const ProductImageWrapper = styled.div`
     height: 100%;
     object-fit: cover;
     transition: transform 0.3s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    img {
+      transition: none;
+    }
   }
 `;
 

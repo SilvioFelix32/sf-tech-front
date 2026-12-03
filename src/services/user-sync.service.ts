@@ -6,6 +6,7 @@ import { ICreateUserRequest, IDbUser, AddressTypeEnum, AddressPreferenceEnum } f
 import { getCookie, setCookie } from "./cookie-service";
 import { addressService } from "./address-service";
 import { faker } from "@faker-js/faker";
+import { logger } from "../utils/logger";
 
 const SYNC_CACHE_PREFIX = "user_synced_";
 const SYNC_CACHE_EXPIRY = 60 * 60 * 24 * 30;
@@ -71,7 +72,9 @@ async function createUserInDb(user: User): Promise<IDbUser> {
     const fakeAddress = createFakeAddress(user.user_id);
     await addressService.create(fakeAddress);
   } catch (error) {
-    console.error("Erro ao criar endereço fake:", error);
+    logger.error("UserSyncService.createUserInDb() - Failed to create fake address", {
+      error,
+    });
   }
   
   return createdUser;
@@ -112,7 +115,9 @@ export async function syncUserWithDb(user_id: string): Promise<void> {
         throw error;
       }
     }
-  } catch (error: any) {
-    console.error("Erro ao sincronizar usuário com o banco de dados:", error);
+  } catch (error: unknown) {
+    logger.error("UserSyncService.syncUserWithDb() - Synchronization failed", {
+      error,
+    });
   }
 }

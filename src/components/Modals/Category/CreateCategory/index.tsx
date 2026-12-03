@@ -51,8 +51,10 @@ export function ModalCreateCategory({
       await categoryService.create(company_id, data as IProductCategory);
       setReloadData(Math.random());
       setIsOpen(false);
-    } catch (error: any) {
-      GetSwallAlert("center", "error", error.message, 2000);
+    } catch (error: unknown) {
+      const message =
+        error instanceof Error ? error.message : "Erro ao criar categoria";
+      GetSwallAlert("center", "error", message, 2000);
     }
   }
 

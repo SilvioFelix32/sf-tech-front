@@ -37,19 +37,28 @@ export const ProductSection = styled.div`
   margin-bottom: 3rem;
 
   @media (min-width: 1024px) {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 2.5rem;
   }
 `;
 
 export const ImageGallery = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  @media (min-width: 1024px) {
+    height: 100%;
+    align-self: stretch;
+  }
 `;
 
 export const MainImage = styled.div`
   position: relative;
-  aspect-ratio: 1;
   border-radius: 8px;
   overflow: hidden;
   background-color: ${({ theme }) => theme.colors.background};
@@ -57,10 +66,19 @@ export const MainImage = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
+  aspect-ratio: 4 / 3;
+  max-height: 16rem;
 
   .image {
     object-fit: contain;
     border-radius: 8px;
+  }
+
+  @media (min-width: 1024px) {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: unset;
   }
 `;
 
@@ -80,14 +98,27 @@ export const DiscountBadge = styled.div`
 export const ThumbnailGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
+  gap: 0.5rem;
+  flex: 0 0 auto;
+  width: 100%;
+
+  @media (min-width: 1024px) {
+    height: 5.5rem;
+  }
 `;
 
 export const ThumbnailButton = styled.button<{ $isSelected: boolean }>`
   position: relative;
-  aspect-ratio: 1;
+  width: 100%;
   border-radius: 8px;
   overflow: hidden;
+  aspect-ratio: 1;
+
+  @media (min-width: 1024px) {
+    aspect-ratio: unset;
+    height: 100%;
+    min-height: 0;
+  }
   border: 2px solid
     ${({ theme, $isSelected }) =>
       $isSelected ? theme.colors.tertiary : "transparent"};
@@ -112,6 +143,11 @@ export const ProductInfo = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  min-width: 0;
+
+  @media (min-width: 1024px) {
+    height: 100%;
+  }
 `;
 
 export const ProductHeader = styled.div`
@@ -473,18 +509,16 @@ export const RelatedProductsTitle = styled.h2`
 
 export const RelatedProductsGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
   width: 100%;
-
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
+  gap: 1rem;
+  grid-template-columns: 1fr;
 
   @media (min-width: 769px) and (max-width: 1024px) {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (min-width: 1025px) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 `;
 
@@ -492,12 +526,13 @@ export const RelatedProductCard = styled.div`
   display: flex;
   flex-direction: column;
   border: 1px solid ${({ theme }) => theme.colors.tertiary};
-  border-radius: 8px;
+  border-radius: 6px;
   overflow: hidden;
   cursor: pointer;
-  transition: all 0.3s;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
   background-color: ${({ theme }) => theme.colors.background};
   width: 100%;
+  min-width: 0;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 
   &:hover {
@@ -513,7 +548,7 @@ export const RelatedProductImage = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
+  padding: 0.75rem;
   width: 100%;
 
   .related-image {
@@ -527,15 +562,15 @@ export const RelatedProductImage = styled.div`
 `;
 
 export const RelatedProductInfo = styled.div`
-  padding: 1rem;
+  padding: 0.75rem;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.4rem;
   width: 100%;
 `;
 
 export const RelatedProductTitle = styled.h3`
-  font-size: 1rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: ${({ theme }) => theme.colors.text};
   margin: 0;
@@ -547,7 +582,7 @@ export const RelatedProductTitle = styled.h3`
 `;
 
 export const RelatedProductPrice = styled.p`
-  font-size: 1.25rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: ${({ theme }) => theme.colors.tertiary};
   margin: 0;

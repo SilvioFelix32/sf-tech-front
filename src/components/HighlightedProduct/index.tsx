@@ -20,8 +20,6 @@ export function HighlightedProduct() {
   );
   const firstFourItems = filteredArray.slice(0, 4);
 
-  console.log(firstFourItems);
-
   return (
     <Section>
       <Categories>

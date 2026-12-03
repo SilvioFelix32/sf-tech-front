@@ -1,10 +1,10 @@
 import Head from "next/head";
 import { GetServerSideProps } from "next";
+import "@coreui/coreui/dist/css/coreui.min.css";
 import { MainApp } from "../components/MainApp";
 import { IProduct } from "../interfaces";
 import { getCookie, setCookie } from "../services";
 import {
-  FilterContextProvider,
   ProductFilterProvider,
   ProductProvider,
 } from "../context";
@@ -38,22 +38,20 @@ export default function App({
   return (
     <QueryClientProvider client={queryClient}>
       <ProductProvider>
-          <FilterContextProvider>
-                  <Head>
-                    <title>Sf-tech</title>
-                    <link rel="shortcut icon" href="/favicon.jpg" />
-                    <meta
-                      name="viewport"
-                      content="initial-scale=1.0, width=device-width"
-                    />
-                  </Head>
-                  <ProductFilterProvider initialProducts={initialProducts}>
-                    <MainApp>
-                      <Component {...pageProps} />
-                      <GlobalStyles />
-                    </MainApp>
-                  </ProductFilterProvider>
-              </FilterContextProvider>
+        <Head>
+          <title>Sf-tech</title>
+          <link rel="shortcut icon" href="/favicon.jpg" />
+          <meta
+            name="viewport"
+            content="initial-scale=1.0, width=device-width"
+          />
+        </Head>
+        <ProductFilterProvider initialProducts={initialProducts}>
+          <MainApp>
+            <Component {...pageProps} />
+            <GlobalStyles />
+          </MainApp>
+        </ProductFilterProvider>
           </ProductProvider>
       </QueryClientProvider>
   );

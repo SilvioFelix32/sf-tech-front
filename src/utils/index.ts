@@ -6,3 +6,4 @@ export * from "./states";
 export * from "./sweet-alert";
 export * from "./sanitazePayload";
 export * from "./formValidation";
+export * from "./logger";

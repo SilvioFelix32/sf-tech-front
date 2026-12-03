@@ -31,10 +31,10 @@ export const HeaderContent = styled.div`
   }
 
   @media (min-width: 768px) and (max-width: 1280px) {
-    width: 85%;
+    width: 81.6%;
   }
   @media (min-width: 1281px) and (max-width: 2560px) {
-    width: 80%;
+    width: 79.9%;
   }
 `;
 

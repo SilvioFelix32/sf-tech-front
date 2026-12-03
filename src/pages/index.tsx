@@ -7,23 +7,24 @@ import {
   InitialModal,
   NavHeader,
   PriceFilterCard,
+  DiscountFilterCard,
   ProductCard,
 } from "../components";
 //styles
 import {
+  HomeTheme,
   HomePageWrapper,
   HomeContent,
   ProductListSection,
   FilterSidebar,
 } from "../styles/pages/home";
-import { Theme } from "../styles/components";
 
 export default function Home() {
   const [isInitialModalOpen, setInitialModalOpen] = useState(false);
   const [selectedCategoryId, setSelectedCategoryId] = useState("");
 
   return (
-    <Theme>
+    <HomeTheme>
       <NavHeader />
       <Header
         showSignInButton={true}
@@ -39,6 +40,7 @@ export default function Home() {
               setIsSelected={setSelectedCategoryId}
             />
             <PriceFilterCard />
+            <DiscountFilterCard />
           </FilterSidebar>
           <ProductListSection>
             <ProductCard isSelected={selectedCategoryId} />
@@ -50,6 +52,6 @@ export default function Home() {
         />
       </HomePageWrapper>
       <Footer />
-    </Theme>
+    </HomeTheme>
   );
 }

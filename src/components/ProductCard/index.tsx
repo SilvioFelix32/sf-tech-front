@@ -1,8 +1,7 @@
 import Image from "next/image";
-import { memo, useContext, useEffect, useRef, useState } from "react";
+import { memo } from "react";
 import { MdFavoriteBorder, MdFavorite } from "react-icons/md";
-import { ProductFilterContext, useFilterContext } from "../../context";
-import { useFavorite } from "../../hooks/useFavorite";
+import { useProductCatalog } from "../../hooks/useProductCatalog";
 import { useCan } from "../../hooks/useCan";
 import {
   IProductListProps,
@@ -11,8 +10,6 @@ import {
 } from "../../interfaces";
 import { BuyButton } from "../Buttons";
 import { formatPrice } from "../../utils/formatPrice";
-import { useRouter } from "next/router";
-import { CategoriesContext } from "../../context";
 //styles
 import {
   ProductListContainer,
@@ -109,106 +106,25 @@ const ProductCardItem = ({
 
 export const ProductList = memo(({ isSelected }: IProductListProps) => {
   const {
-    filters: { price },
-  } = useFilterContext();
-  const router = useRouter();
-  const { productCategories } = useContext(CategoriesContext);
-  const { filteredProduct } = useContext(ProductFilterContext);
-  const { favoriteItems, removeItemFromFavorites, handleAddToFavorites } =
-    useFavorite();
-  //pagination
-  const [currentPage, setCurrentPage] = useState(1);
-  const [productsPerPage] = useState(12);
-  const observerRef = useRef<IntersectionObserver | null>(null);
-  const loadMoreRef = useRef<HTMLDivElement | null>(null);
-
-  const products = productCategories?.reduce((acc, cur) => {
-    if (isSelected && cur.category_id !== isSelected) {
-      return acc;
-    }
-    return [...acc, ...cur.products];
-  }, []);
-
-  const indexOfLastProduct = currentPage * productsPerPage;
-
-  const baseFilteredProducts = products
-    ?.filter((product: IProduct) => product.price <= price)
-    .filter((product: IProduct) => {
-      if (filteredProduct?.length === 0) {
-        return true;
-      }
-      return filteredProduct?.includes(product.title);
-    });
-
-  const filteredProducts = baseFilteredProducts?.slice(
-    0,
-    indexOfLastProduct
-  );
-
-  const hasMore =
-    !!baseFilteredProducts &&
-    !!filteredProducts &&
-    filteredProducts.length < baseFilteredProducts.length;
-
-  useEffect(() => {
-    if (!hasMore) {
-      return;
-    }
-
-    if (observerRef.current) {
-      observerRef.current.disconnect();
-    }
-
-    observerRef.current = new IntersectionObserver(
-      (entries) => {
-        const [entry] = entries;
-
-        if (entry.isIntersecting) {
-          setCurrentPage((prevPage) => prevPage + 1);
-        }
-      },
-      {
-        rootMargin: "200px",
-      }
-    );
-
-    if (loadMoreRef.current) {
-      observerRef.current.observe(loadMoreRef.current);
-    }
-
-    return () => {
-      if (observerRef.current) {
-        observerRef.current.disconnect();
-      }
-    };
-  }, [hasMore]);
+    filteredProducts,
+    hasMore,
+    loadMoreRef,
+    isFavorite,
+    toggleFavorite,
+    navigateToDetails,
+  } = useProductCatalog({ isSelected });
 
   return filteredProducts && filteredProducts.length > 0 ? (
     <ProductListContainer>
       <ProductGrid>
         {filteredProducts.map((product: IProduct) => {
-          const isFavorite = favoriteItems.some(
-            (favoriteItem) => favoriteItem.product_id === product.product_id
-          );
-
-          const handleToggleFavorite = () => {
-            if (isFavorite) {
-              removeItemFromFavorites(product.product_id);
-            } else {
-              handleAddToFavorites(product);
-            }
-          };
-
-          const handleNavigateToDetails = () =>
-            router.push(`/product/${product.product_id}`);
-
           return (
             <ProductCardItem
               key={product.product_id}
               product={product}
-              isFavorite={isFavorite}
-              onToggleFavorite={handleToggleFavorite}
-              onNavigateToDetails={handleNavigateToDetails}
+              isFavorite={isFavorite(product.product_id)}
+              onToggleFavorite={() => toggleFavorite(product)}
+              onNavigateToDetails={() => navigateToDetails(product.product_id)}
             />
           );
         })}

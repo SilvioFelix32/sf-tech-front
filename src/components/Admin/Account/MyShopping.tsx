@@ -7,6 +7,7 @@ import { saleService } from "../../../services/sale-service";
 import { environment } from "../../../config/environment";
 import { ISale, PaymentMethod, SaleStatus } from "../../../interfaces";
 import { formatPrice } from "../../../utils/formatPrice";
+import { logger } from "../../../utils/logger";
 import { Button } from "../../../styles/components";
 import {
   SaleActions,
@@ -59,7 +60,9 @@ export default function MyShopping() {
       cacheTime: 30 * 60 * 1000,
       enabled: !!company_id && !!user_id,
       onSuccess: (data) => {
-        console.log("Sales loaded:", data);
+        logger.info("MyShopping.query() - Sales loaded", {
+          totalSales: data.length,
+        });
       },
     }
   );

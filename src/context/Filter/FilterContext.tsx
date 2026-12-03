@@ -39,20 +39,19 @@ export const FilterContextProvider = ({ children }) => {
 
     return dispatch({
       type: "UPDATE_FILTERS_VALUE",
-      payload: { name, value, products },
+      payload: { name, value },
     });
   };
 
   // to clear the filter
   const clearFilters = () => {
-    dispatch({ type: "CLEAR_FILTERS", payload: products });
+    dispatch({ type: "CLEAR_FILTERS" });
   };
 
   // to sort the product
   useEffect(() => {
     dispatch({ type: "FILTER_PRODUCTS" });
-    dispatch({ type: "SORTING_PRODUCTS" });
-  }, [products, state.sorting_value, state.filters]);
+  }, [products, state.filters]);
 
   // to load all the products for grid and list view
   useEffect(() => {

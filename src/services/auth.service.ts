@@ -14,10 +14,13 @@ import { getCookie, setCookie, removeCookie } from "./cookie-service";
 import api from "./api";
 import { buildUserAttributes } from "../utils/buildUserAttributes";
 import { User } from "../interfaces/IUser";
+import { logger } from "../utils/logger";
 
 Amplify.configure(awsConfig);
 
 const defaultCookieTimeout = 60 * 60 * 24 * 7;
+const resolveErrorMessage = (error: unknown): string =>
+  error instanceof Error ? error.message : String(error);
 
 export const authService = {
   async signIn({ username, password }: SignInInput) {
@@ -65,10 +68,11 @@ export const authService = {
       api.defaults.headers["Authorization"] = `Bearer ${accessToken}`;
 
       return { isSignedIn, nextStep };
-    } catch (error: any) {
+    } catch (error: unknown) {
       removeCookie("nextauth.token");
       removeCookie("user");
-      throw new Error("Erro ao fazer login: " + error.message);
+      logger.error("AuthService.signIn() - Login failed", { error });
+      throw new Error("Erro ao fazer login: " + resolveErrorMessage(error));
     }
   },
 
@@ -91,8 +95,9 @@ export const authService = {
       removeCookie("nextauth.token");
       removeCookie("user");
       delete api.defaults.headers["Authorization"];
-    } catch (error: any) {
-      throw new Error("Erro ao fazer logout: " + error.message);
+    } catch (error: unknown) {
+      logger.error("AuthService.signOut() - Logout failed", { error });
+      throw new Error("Erro ao fazer logout: " + resolveErrorMessage(error));
     }
   },
 
@@ -100,8 +105,13 @@ export const authService = {
     try {
       const attributes = await fetchUserAttributes();
       return attributes;
-    } catch (error: any) {
-      throw new Error("Erro ao obter atributos do usuário: " + error.message);
+    } catch (error: unknown) {
+      logger.error("AuthService.getUserAttributes() - Failed to fetch attributes", {
+        error,
+      });
+      throw new Error(
+        "Erro ao obter atributos do usuário: " + resolveErrorMessage(error),
+      );
     }
   },
 
@@ -133,8 +143,13 @@ export const authService = {
     try {
       const session = await fetchAuthSession({ forceRefresh: true });
       return session.tokens;
-    } catch (error: any) {
-      throw new Error("Erro ao obter a sessão do usuário: " + error.message);
+    } catch (error: unknown) {
+      logger.error("AuthService.fetchUserSession() - Failed to fetch session", {
+        error,
+      });
+      throw new Error(
+        "Erro ao obter a sessão do usuário: " + resolveErrorMessage(error),
+      );
     }
   },
 
@@ -149,8 +164,13 @@ export const authService = {
         api.defaults.headers["Authorization"] = `Bearer ${accessToken}`;
       }
       return session.tokens;
-    } catch (error: any) {
-      throw new Error("Erro ao atualizar a sessão do usuário: " + error.message);
+    } catch (error: unknown) {
+      logger.error("AuthService.refreshSession() - Failed to refresh session", {
+        error,
+      });
+      throw new Error(
+        "Erro ao atualizar a sessão do usuário: " + resolveErrorMessage(error),
+      );
     }
   },
 
@@ -170,8 +190,13 @@ export const authService = {
         confirmationCode,
       });
       return result;
-    } catch (error: any) {
-      throw new Error("Erro ao confirmar cadastro: " + error.message);
+    } catch (error: unknown) {
+      logger.error("AuthService.confirmSignUp() - Confirm sign up failed", {
+        error,
+      });
+      throw new Error(
+        "Erro ao confirmar cadastro: " + resolveErrorMessage(error),
+      );
     }
   },
 
@@ -181,8 +206,14 @@ export const authService = {
         username: email,
       });
       return result;
-    } catch (error: any) {
-      throw new Error("Erro ao solicitar redefinição de senha: " + error.message);
+    } catch (error: unknown) {
+      logger.error("AuthService.forgotPassword() - Forgot password failed", {
+        error,
+      });
+      throw new Error(
+        "Erro ao solicitar redefinição de senha: " +
+          resolveErrorMessage(error),
+      );
     }
   },
 
@@ -202,8 +233,15 @@ export const authService = {
         newPassword,
       });
       return result;
-    } catch (error: any) {
-      throw new Error("Erro ao confirmar redefinição de senha: " + error.message);
+    } catch (error: unknown) {
+      logger.error(
+        "AuthService.confirmForgotPassword() - Confirm forgot password failed",
+        { error },
+      );
+      throw new Error(
+        "Erro ao confirmar redefinição de senha: " +
+          resolveErrorMessage(error),
+      );
     }
   },
 

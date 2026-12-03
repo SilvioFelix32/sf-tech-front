@@ -1,6 +1,3 @@
-import { useState } from "react";
-import { useQuery, useQueryClient } from "react-query";
-import Swal from "sweetalert2";
 import {
   AccountAddressActions,
   AccountAddressBadge,
@@ -16,78 +13,23 @@ import {
 } from "@/styles/components/Account/styles";
 import { PageTitle, PageText } from "../../../../styles/pages/shared";
 import { Button } from "../../../../styles/components";
-import { useAuth } from "../../../../hooks/useAuth";
-import { addressService } from "../../../../services/address-service";
-import { IAddress, AddressTypeEnum } from "../../../../interfaces/IDbUser";
 import { ModalAddress } from "../../../Modals";
-import { GetSwallAlert } from "../../../../utils";
-
-function getAddressTypeLabel(type: AddressTypeEnum): string {
-  const labels: Record<AddressTypeEnum, string> = {
-    House: "Casa",
-    Work: "Trabalho",
-    Temporary: "Temporário",
-  };
-  return labels[type] || type;
-}
+import { useAccountAddresses } from "../../../../hooks/useAccountAddresses";
 
 export function Addresses() {
-  const { user } = useAuth();
-  const queryClient = useQueryClient();
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [editingAddress, setEditingAddress] = useState<IAddress | undefined>();
-
-  const { data: addresses = [], isLoading } = useQuery<IAddress[]>(
-    ["addresses", user?.user_id],
-    () => {
-      if (!user?.user_id) throw new Error("user_id não disponível");
-      return addressService.findAll(user.user_id);
-    },
-    {
-      enabled: !!user?.user_id,
-      refetchOnMount: true,
-      refetchOnWindowFocus: false,
-      staleTime: 5 * 60 * 1000,
-      cacheTime: 30 * 60 * 1000,
-    }
-  );
-
-  function handleAddAddress() {
-    setEditingAddress(undefined);
-    setIsModalOpen(true);
-  }
-
-  function handleEditAddress(address: IAddress) {
-    setEditingAddress(address);
-    setIsModalOpen(true);
-  }
-
-  async function handleDeleteAddress(address: IAddress) {
-    const result = await Swal.fire({
-      title: "Tem certeza?",
-      text: `Deseja realmente remover o endereço ${getAddressTypeLabel(address.address_type)}?`,
-      icon: "warning",
-      showCancelButton: true,
-      confirmButtonColor: "#d33",
-      cancelButtonColor: "#3085d6",
-      confirmButtonText: "Sim, remover",
-      cancelButtonText: "Cancelar",
-    });
-
-    if (result.isConfirmed && address.address_id) {
-      try {
-        await addressService.remove(address.address_id);
-        queryClient.invalidateQueries(["addresses", user?.user_id]);
-        GetSwallAlert("center", "success", "Endereço removido com sucesso!", 2000);
-      } catch (error: any) {
-        GetSwallAlert("center", "error", error.message || "Erro ao remover endereço", 2000);
-      }
-    }
-  }
-
-  function handleModalSuccess() {
-    queryClient.invalidateQueries(["addresses", user?.user_id]);
-  }
+  const {
+    userId,
+    addresses,
+    isLoading,
+    isModalOpen,
+    editingAddress,
+    getAddressTypeLabel,
+    handleAddAddress,
+    handleEditAddress,
+    handleDeleteAddress,
+    handleModalSuccess,
+    setIsModalOpen,
+  } = useAccountAddresses();
 
   if (isLoading) {
     return (
@@ -178,11 +120,11 @@ export function Addresses() {
         </AccountAddressList>
       )}
 
-      {user?.user_id && (
+      {userId && (
         <ModalAddress
           isOpen={isModalOpen}
           setIsOpen={setIsModalOpen}
-          user_id={user.user_id}
+          user_id={userId}
           address={editingAddress}
           onSuccess={handleModalSuccess}
         />

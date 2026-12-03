@@ -4,18 +4,8 @@ import { User } from "../interfaces/IUser";
 import { authService } from "../services/auth.service";
 import { SignInInput } from "aws-amplify/auth";
 import { syncUserWithDb } from "../services/user-sync.service";
-
-interface AuthState {
-  user: User | null;
-  loading: boolean;
-  checked: boolean;
-  login: (credentials: SignInInput) => Promise<void>;
-  logOut: () => Promise<void>;
-  checkAuth: () => Promise<void>;
-  setUser: (user: User | null) => void;
-  setLoading: (loading: boolean) => void;
-  setChecked: (checked: boolean) => void;
-}
+import { logger } from "../utils/logger";
+import { AuthState } from "@/interfaces/IAuth";
 
 export const useAuthStore = create<AuthState>()(
   persist(
@@ -29,8 +19,8 @@ export const useAuthStore = create<AuthState>()(
       setChecked: (checked) => set({ checked }),
 
       checkAuth: async () => {
-        const { checked, loading } = get();
-        if (checked || loading) return;
+        const { checked } = get();
+        if (checked) return;
 
         set({ loading: true });
 
@@ -47,12 +37,12 @@ export const useAuthStore = create<AuthState>()(
 
           const token = authService.getToken();
           if (token && authService.isTokenExpired(token)) {
-            console.info("Token expirado, tentando atualizar...");
             try {
               await authService.refreshSession();
-              console.info("Token atualizado com sucesso!");
             } catch (error) {
-              console.error("Erro ao tentar atualizar o token", error);
+              logger.error("AuthStore.checkAuth() - Failed to refresh token", {
+                error,
+              });
               set({ user: null, loading: false, checked: true });
               return;
             }
@@ -76,7 +66,7 @@ export const useAuthStore = create<AuthState>()(
             set({ user: null, loading: false, checked: true });
           }
         } catch (error) {
-          console.error("Erro ao verificar autenticação:", error);
+          logger.error("AuthStore.checkAuth() - Auth check failed", { error });
           set({ user: null, loading: false, checked: true });
         }
       },
@@ -88,7 +78,10 @@ export const useAuthStore = create<AuthState>()(
             if (userData && userData.user_id) {
               set({ user: userData, checked: true });
               syncUserWithDb(userData.user_id).catch((error) => {
-                console.error("Erro ao sincronizar usuário:", error);
+                logger.error(
+                  "AuthStore.login() - Failed to sync user after cache hit",
+                  { error },
+                );
               });
             }
             return;
@@ -101,7 +94,10 @@ export const useAuthStore = create<AuthState>()(
             if (userData && userData.user_id) {
               set({ user: userData, checked: true });
               syncUserWithDb(userData.user_id).catch((error) => {
-                console.error("Erro ao sincronizar usuário:", error);
+                logger.error(
+                  "AuthStore.login() - Failed to sync user after sign in",
+                  { error },
+                );
               });
             }
           } else {
@@ -125,7 +121,7 @@ export const useAuthStore = create<AuthState>()(
           await authService.signOut();
           set({ user: null, checked: false });
         } catch (error) {
-          console.error("Erro ao fazer logout:", error);
+          logger.error("AuthStore.logOut() - Failed to logout", { error });
           throw error;
         }
       },

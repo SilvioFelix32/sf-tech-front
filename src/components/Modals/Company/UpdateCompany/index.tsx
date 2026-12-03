@@ -6,6 +6,7 @@ import { ICompanyParams } from "@/interfaces/ICompanyParams";
 import { ICompany } from "@/interfaces/ICompany";
 import { GetSwallAlert } from "@/utils/sweet-alert";
 import { sanitazePayload } from "@/utils";
+import { logger } from "@/utils/logger";
 import {
   Wrapper,
   Header,
@@ -81,7 +82,10 @@ export function ModalUpdateCompany({
         setIsOpen(false);
       })
       .catch((error: Error) => {
-        console.error(error);
+        logger.error(
+          "ModalUpdateCompany.handleUpdate() - Failed to update company",
+          { error },
+        );
         GetSwallAlert("center", "error", "Erro ao atualizar empresa", 2000);
       });
   }

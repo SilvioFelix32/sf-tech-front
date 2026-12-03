@@ -2,6 +2,7 @@ import { confirmSignUp, resendSignUpCode } from "aws-amplify/auth";
 import { useRouter } from "next/router";
 import { useForm } from "react-hook-form";
 import { GetSwallAlert } from "../../../utils";
+import { logger } from "../../../utils/logger";
 //styles
 import {
   Wrapper,
@@ -49,7 +50,9 @@ export function SignUpConfirmForm() {
       }
     } catch (error) {
       setIsCodeIncorrect(true);
-      console.error("Erro ao verificar cadastro", error);
+      logger.error("SignUpConfirmForm.handleSignUp() - Failed to confirm sign up", {
+        error,
+      });
     }
   }
 

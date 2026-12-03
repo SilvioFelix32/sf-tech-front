@@ -22,7 +22,7 @@ export function RelatedProducts({ products }: RelatedProductsProps) {
 
   if (!products || products.length === 0) return null;
 
-  const displayedProducts = products.slice(0, 3);
+  const displayedProducts = products.slice(0, 5);
 
   return (
     <RelatedProductsSection>

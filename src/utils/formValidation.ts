@@ -1,8 +1,8 @@
 export interface ValidationRule {
   field: string;
-  value: any;
+  value: unknown;
   message: string;
-  validator: (value: any) => boolean;
+  validator: (value: unknown) => boolean;
 }
 
 export function validateForm(rules: ValidationRule[]): { isValid: boolean; errorMessage: string } {
@@ -22,7 +22,8 @@ export function validateForm(rules: ValidationRule[]): { isValid: boolean; error
 }
 
 export const validators = {
-  required: (value: any) => value !== undefined && value !== null && value !== '',
+  required: (value: unknown) =>
+    value !== undefined && value !== null && value !== "",
   requiredString: (value: string) => value !== undefined && value !== null && value.trim() !== '',
   positiveNumber: (value: number) => value !== undefined && value !== null && value > 0,
   nonNegativeNumber: (value: number) =>

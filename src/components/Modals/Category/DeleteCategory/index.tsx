@@ -8,12 +8,12 @@ import {
   HeaderTitle,
   HeaderDescription,
   Text,
-  Content,
   Footer,
   SecondaryButton,
   PrimaryButton,
 } from "../styles";
 import { GetSwallAlert } from "../../../../utils/sweet-alert";
+import { logger } from "../../../../utils/logger";
 import { LuTrash2 } from "react-icons/lu";
 
 interface modalProps {
@@ -36,7 +36,10 @@ export function ModalDeleteCategory({
       .delete(category_id)
       .then(() => setReloadData(Math.random()))
       .catch((error) => {
-        console.error(error);
+        logger.error(
+          "ModalDeleteCategory.handleDelete() - Failed to delete category",
+          { error },
+        );
         GetSwallAlert("center", "error", "Erro ao deletar categoria", 2000);
       });
   }

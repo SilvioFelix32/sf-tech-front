@@ -16,107 +16,16 @@ export const ProductInfo = styled.div`
   justify-content: flex-start;
   padding: 0 15px;
   width: 100%;
-  height: 18px;
   margin-bottom: 10px;
 `;
 
 export const ProductFilter = styled.div`
   width: 100%;
   display: flex;
-  flex-direction: row;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   padding: 0 15px 15px 15px;
-  gap: 0;
-`;
-
-export const SliderWrapper = styled.div`
-  position: relative;
-  width: 80%;
-  height: 18px;
-  display: flex;
-  align-items: center;
-  margin: 0;
-`;
-
-export const SliderTrack = styled.div`
-  position: absolute;
-  width: 100%;
-  height: 6px;
-  background: ${({ theme }) => theme.colors.tertiary};
-  border-radius: 3px;
-  top: 50%;
-  left: 0;
-  transform: translateY(-50%);
-  z-index: 0;
-`;
-
-export const RangeInput = styled.input.attrs({ type: "range" })`
-  position: absolute;
-  width: 100%;
-  height: 6px;
-  border-radius: 3px;
-  background: transparent;
-  outline: none;
-  -webkit-appearance: none;
-  appearance: none;
-  pointer-events: none;
-  z-index: 2;
-  top: 50%;
-  transform: translateY(-50%);
-
-  &::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: ${({ theme }) => theme.colors.background};
-    border: 2px solid ${({ theme }) => theme.colors.tertiary};
-    cursor: pointer;
-    pointer-events: all;
-    position: relative;
-    z-index: 3;
-    margin-top: -6px;
-  }
-
-  &::-moz-range-thumb {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: ${({ theme }) => theme.colors.background};
-    border: 2px solid ${({ theme }) => theme.colors.tertiary};
-    cursor: pointer;
-    pointer-events: all;
-    position: relative;
-    z-index: 3;
-    margin-top: -6px;
-  }
-
-  &::-webkit-slider-runnable-track {
-    width: 100%;
-    height: 6px;
-    background: transparent;
-    border-radius: 3px;
-  }
-
-  &::-moz-range-track {
-    width: 100%;
-    height: 6px;
-    background: transparent;
-    border-radius: 3px;
-  }
-`;
-
-export const Input = styled.input`
-  color: ${({ theme }) => theme.colors.tertiary};
-  border-radius: 6px;
-  font-weight: 600;
-  width: 84px;
-  height: 30px;
-  font-size: 1rem;
-  padding: 8px;
-  border: none;
-  outline: solid 0.1px ${({ theme }) => theme.colors.tertiary};
+  gap: 6px;
 `;
 
 export const Text = styled.p`
@@ -126,22 +35,70 @@ export const Text = styled.p`
   margin: 0;
 `;
 
-export const Button = styled.button`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: ${({ theme }) => theme.colors.text};
-  background-color: ${({ theme }) => theme.colors.background};
-  text-transform: capitalize;
+export const FilterOptionButton = styled.button<{ $active?: boolean }>`
   border: none;
-  outline: none;
-
-  font-weight: 400;
-  font-size: 1rem;
-  margin: 5px 0;
-  padding: 0 5px;
+  background: transparent;
+  padding: 4px 0;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: ${({ $active }) => ($active ? 600 : 400)};
+  color: ${({ theme, $active }) =>
+    $active ? theme.colors.tertiary : theme.colors.text};
+  transition: color 0.2s ease;
 
   &:hover {
     color: ${({ theme }) => theme.colors.tertiary};
+  }
+`;
+
+export const CustomRangeRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 0.5rem;
+`;
+
+export const PriceInput = styled.input`
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 0.5rem;
+  font-size: 0.85rem;
+  border-radius: 6px;
+  border: 1px solid ${({ theme }) => theme.colors.tertiary};
+  color: ${({ theme }) => theme.colors.text};
+  background-color: ${({ theme }) => theme.colors.background};
+  outline: none;
+
+  &::placeholder {
+    color: ${({ theme }) => theme.colors.text};
+    opacity: 0.55;
+  }
+
+  &:focus-visible {
+    border-color: ${({ theme }) => theme.colors.secondary};
+    box-shadow: 0 0 0 2px rgba(26, 97, 90, 0.2);
+  }
+`;
+
+export const ApplyRangeButton = styled.button`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid ${({ theme }) => theme.colors.tertiary};
+  background-color: ${({ theme }) => theme.colors.background};
+  color: ${({ theme }) => theme.colors.tertiary};
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    background-color: ${({ theme }) => theme.colors.tertiary};
+    color: ${({ theme }) => theme.colors.background};
   }
 `;

@@ -1,5 +1,6 @@
 import axios from "axios";
 import { environment } from "../config/environment";
+import { logger } from "../utils/logger";
 
 const { stage, localBaseURL, baseURL, salesBaseURL } = environment;
 
@@ -15,7 +16,9 @@ if (stage === "dev") {
   resolvedBaseURL = baseURL;
 }
 
-console.info("Service started with baseURL: ", resolvedBaseURL);
+logger.info("ApiService.initialize() - Base URL resolved", {
+  baseURL: resolvedBaseURL,
+});
 
 const api = axios.create({
   baseURL: resolvedBaseURL,
@@ -29,7 +32,9 @@ if (salesBaseURL) {
   resolvedSalesBaseURL = resolvedBaseURL;
 }
 
-console.info("Sales service started with baseURL: ", resolvedSalesBaseURL);
+logger.info("ApiService.initialize() - Sales base URL resolved", {
+  salesBaseURL: resolvedSalesBaseURL,
+});
 
 const salesApi = axios.create({
   baseURL: resolvedSalesBaseURL,

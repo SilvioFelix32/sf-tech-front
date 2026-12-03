@@ -4,6 +4,7 @@ import { GetSwallAlert, validatePassword } from "../../../utils";
 import { confirmResetPassword } from "aws-amplify/auth";
 import { useRouter } from "next/router";
 import { useForm } from "react-hook-form";
+import { logger } from "../../../utils/logger";
 //styles
 import {
   Wrapper,
@@ -54,7 +55,10 @@ export function ConfirmForgotPasswordForm() {
       GetSwallAlert("center", "success", "Senha alterada com sucesso", 2000);
       router.push("/auth/signIn");
     } catch (error) {
-      console.error("Erro ao trocar a senha cadastro", error);
+      logger.error(
+        "ConfirmForgotPasswordForm.handleConfirm() - Failed to reset password",
+        { error },
+      );
       setIsCodeIncorrect(true);
     }
   }

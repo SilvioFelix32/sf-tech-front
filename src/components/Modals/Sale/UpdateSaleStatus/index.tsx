@@ -5,6 +5,7 @@ import { IUpdateSaleStatusRequest, SaleStatus } from "../../../../interfaces";
 import { Modal as ModalEdit } from "react-responsive-modal";
 import "react-responsive-modal/styles.css";
 import { GetSwallAlert } from "../../../../utils/sweet-alert";
+import { logger } from "../../../../utils/logger";
 import {
   Button,
   Content,
@@ -44,7 +45,9 @@ export function ModalUpdateSaleStatus({
       onUpdate();
       setIsOpen(false);
     } catch (error) {
-      console.error("Erro ao atualizar status:", error);
+      logger.error("ModalUpdateSaleStatus.handleUpdate() - Failed to update status", {
+        error,
+      });
       GetSwallAlert("center", "error", "Erro ao atualizar status. Tente novamente.", 3000);
     }
   }

@@ -13,11 +13,21 @@ const CategoriesContext = createContext<ProductFilterContextData>({
   productCategories: [],
   filteredProducts: [],
   filter: "",
+  filters: {
+    text: "",
+    maxPrice: 0,
+    price: 0,
+    minPrice: 0,
+    rangeMin: 0,
+    minDiscountPercent: 0,
+  },
   setFilter: () => {},
   isSelected: "",
   setIsSelected: () => {},
   updateFilterValue: () => {},
   clearFilters: () => {},
+  applyPriceRange: () => {},
+  setMinDiscountPercent: () => {},
 });
 
 function ProductProvider({

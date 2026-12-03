@@ -2,6 +2,7 @@ import { FormEvent } from "react";
 import { Modal as ModalDelete } from "react-responsive-modal";
 import { companiesService } from "@/services/companies-service";
 import { GetSwallAlert } from "@/utils/sweet-alert";
+import { logger } from "@/utils/logger";
 import {
   Wrapper,
   Header,
@@ -40,7 +41,10 @@ export function ModalDeleteCompany({
         setIsOpen(false);
       })
       .catch((error: Error) => {
-        console.error(error);
+        logger.error(
+          "ModalDeleteCompany.handleDelete() - Failed to delete company",
+          { error },
+        );
         GetSwallAlert("center", "error", "Erro ao excluir empresa", 2000);
       });
   }

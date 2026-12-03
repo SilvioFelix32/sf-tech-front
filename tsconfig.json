@@ -60,6 +60,7 @@
   },
   "include": [
     "src",
+    "test",
     "next.config.js",
     "next-env.d.ts"
   ],

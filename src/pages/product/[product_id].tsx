@@ -1,4 +1,4 @@
-import { CSSProperties, useEffect, useState } from "react";
+import { CSSProperties, useEffect, useMemo, useState } from "react";
 import { useFavorite } from "../../hooks/useFavorite";
 import dynamic from "next/dynamic";
 const MoonLoader = dynamic(() => import("react-spinners").then(m => m.MoonLoader), { ssr: false });
@@ -55,6 +55,22 @@ export default function Product() {
       enabled: !!category_id,
     }
   );
+
+  const { data: catalogProducts } = useQuery(
+    ["products", "related", product_id],
+    () => productsService.getAll({ page: 1, limit: 24 }),
+    {
+      enabled: !!product_id,
+      staleTime: 5 * 60 * 1000,
+    }
+  );
+
+  const relatedProducts = useMemo(() => {
+    if (!catalogProducts?.data || !product) return [];
+    return catalogProducts.data
+      .filter((item) => item.product_id !== product.product_id)
+      .slice(0, 5);
+  }, [catalogProducts?.data, product]);
 
   useEffect(() => {
     if (product) {
@@ -166,8 +182,8 @@ export default function Product() {
           reviews={mockReviews}
         />
 
-        {category?.products && category.products.length > 0 && (
-          <RelatedProducts products={category.products} />
+        {relatedProducts.length > 0 && (
+          <RelatedProducts products={relatedProducts} />
         )}
       </Container>
       <Footer />

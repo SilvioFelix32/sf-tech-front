@@ -2,6 +2,7 @@ import { useState } from "react";
 import { resetPassword } from "aws-amplify/auth";
 import { useRouter } from "next/router";
 import { useForm } from "react-hook-form";
+import { logger } from "../../../utils/logger";
 //styles
 import {
   Wrapper,
@@ -38,7 +39,10 @@ export function ForgotPasswordForm() {
         query: { email: data.email },
       });
     } catch (error) {
-      console.error("Erro ao verificar cadastro", error);
+      logger.error(
+        "ForgotPasswordForm.handleSignUp() - Failed to request password reset",
+        { error },
+      );
       setIsCodeIncorrect(true);
     }
   }

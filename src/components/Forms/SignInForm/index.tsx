@@ -1,13 +1,6 @@
-import { useRouter } from "next/router";
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { PasswordInput } from "./Password";
-import { useAuth } from "../../../hooks/useAuth";
-import {
-  CustomError,
-  handleApiError,
-  ErrorTypes,
-} from "../../../errors/errorHandler";
+import { useSignIn } from "../../../hooks/useSignIn";
 import { IUser } from "../../../interfaces";
 
 //styles
@@ -24,55 +17,22 @@ import {
   RouterButton,
 } from "./styles";
 
-interface ILoginBody {
-  email: string;
-  password: string;
-}
-
 export function SignInForm() {
-  const router = useRouter();
-  const { login } = useAuth();
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [isPasswordIncorrect, setIsPasswordIncorrect] = useState(false);
+  const {
+    password,
+    error,
+    isPasswordIncorrect,
+    setPassword,
+    handleSignIn,
+    handleUserError,
+    goToForgotPassword,
+    goToSignUp,
+  } = useSignIn();
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<IUser>();
-
-  async function handleSignIn(data: ILoginBody) {
-    try {
-      await login({
-        username: data.email,
-        password,
-      });
-
-      if (window.history.length > 1) {
-        window.history.back();
-      } else {
-        router.push("/");
-      }
-    } catch (error) {
-      const handledError: CustomError = handleApiError(error);
-      setError(handledError.name);
-      console.error("Error: ", handledError);
-      setIsPasswordIncorrect(true);
-    }
-  }
-
-  const handleUserError = (error: string) => {
-    switch (error) {
-      case ErrorTypes.UserNotFoundException:
-        return "Usuário não encontrado";
-      case ErrorTypes.UserAlreadyAuthenticatedException:
-        return "Usuário já autenticado";
-      case ErrorTypes.NotAuthorizedException:
-        return "Usuário ou senha incorretos";
-      default:
-        return "Erro de autenticação.";
-    }
-  };
 
   return (
     <Wrapper onSubmit={handleSubmit(handleSignIn)}>
@@ -112,7 +72,7 @@ export function SignInForm() {
         </Column>
         <RouterButton
           type="button"
-          onClick={() => router.push("/auth/forgot-password")}
+          onClick={goToForgotPassword}
         >
           Esqueceu sua senha?
         </RouterButton>
@@ -124,7 +84,7 @@ export function SignInForm() {
       </Content>
       <Registration>
         Não tem uma conta?
-        <RouterButton type="button" onClick={() => router.push("/auth/signUp")}>
+        <RouterButton type="button" onClick={goToSignUp}>
           Cadastrar.
         </RouterButton>
       </Registration>

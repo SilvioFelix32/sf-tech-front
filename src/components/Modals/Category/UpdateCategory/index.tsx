@@ -6,6 +6,7 @@ import { categoryService } from "../../../../services";
 import { GetSwallAlert } from "../../../../utils/sweet-alert";
 import { sanitazePayload } from "../../../../utils";
 import { IProductCategory } from "../../../../interfaces";
+import { logger } from "../../../../utils/logger";
 import {
   Wrapper,
   Header,
@@ -65,7 +66,10 @@ export function ModalEditCategory({
       })
       .then(() => setReloadData(Math.random()))
       .catch((error) => {
-        console.error(error.name, error.message);
+        logger.error(
+          "ModalEditCategory.handleUpdate() - Failed to update category",
+          { error },
+        );
         GetSwallAlert("center", "error", "Erro ao atualizar categoria", 2000);
       });
     setOnOpen(false);

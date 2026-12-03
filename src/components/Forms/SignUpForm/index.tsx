@@ -6,6 +6,7 @@ import { faker } from "@faker-js/faker";
 import { environment } from "../../../config/environment";
 import { IUser } from "../../../interfaces";
 import { GetSwallAlert } from "../../../utils";
+import { logger } from "../../../utils/logger";
 import { userService } from "../../../services/user-service";
 import { Gender, ICreateUserRequest } from "../../../interfaces/IDbUser";
 import { ConfirmPassword, CreatePassword } from "./Passwords";
@@ -116,7 +117,9 @@ export function SignUpForm() {
         };
 
         userService.create(payload).catch((error) => {
-          console.error("Erro ao criar usuário no backend:", error);
+          logger.error("SignUpForm.handleCreateUser() - Failed to create user in backend", {
+            error,
+          });
         });
       }
 
@@ -129,7 +132,9 @@ export function SignUpForm() {
     } catch (error) {
       const err = error as Error;
       GetSwallAlert("center", "error", `Erro: ${err.message}`, 2000);
-      console.error("Erro ao criar usuário", error);
+      logger.error("SignUpForm.handleCreateUser() - Sign up failed", {
+        error,
+      });
     }
   }
 

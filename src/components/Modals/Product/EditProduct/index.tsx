@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient } from "react-query";
 import { useCategoryFilter } from "../../../../hooks/useCategoryFilter";
 import { Modal as ModalEdit } from "react-responsive-modal";
 import { GetSwallAlert, sanitazePayload } from "../../../../utils";
+import { logger } from "../../../../utils/logger";
 import {
   Wrapper,
   Header,
@@ -82,7 +83,9 @@ export function ModalEditProduct({
           highlighted: Boolean(data.highlighted),
         });
       } catch (error) {
-        console.error(error);
+        logger.error("ModalEditProduct.mutation() - Failed to update product", {
+          error,
+        });
         GetSwallAlert("center", "error", "Erro ao atualizar produto", 2000);
       }
     },

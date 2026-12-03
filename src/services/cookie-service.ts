@@ -1,4 +1,5 @@
 import Cookies, { CookieAttributes } from "js-cookie";
+import { logger } from "../utils/logger";
 
 export const setCookie = <T>(
   key: string,
@@ -11,7 +12,10 @@ export const setCookie = <T>(
         typeof value === "string" ? value : JSON.stringify(value);
       Cookies.set(key, cookieValue, options);
     } catch (error) {
-      console.error(`Failed to set cookie ${key}:`, error);
+      logger.error("CookieService.setCookie() - Failed to set cookie", {
+        key,
+        error,
+      });
     }
   }
 };
@@ -21,7 +25,10 @@ export const getCookie = (name: string) => {
     try {
       return Cookies.get(name);
     } catch (error) {
-      console.error(`Failed to get cookie ${name}:`, error);
+      logger.error("CookieService.getCookie() - Failed to get cookie", {
+        name,
+        error,
+      });
       return null;
     }
   }
@@ -33,7 +40,10 @@ export const removeCookie = (name: string, options?: CookieAttributes) => {
     try {
       Cookies.remove(name, options);
     } catch (error) {
-      console.error(`Failed to remove cookie ${name}:`, error);
+      logger.error("CookieService.removeCookie() - Failed to remove cookie", {
+        name,
+        error,
+      });
     }
   }
 };
