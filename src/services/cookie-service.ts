@@ -1,4 +1,6 @@
-import Cookies, { CookieAttributes } from "js-cookie";
+import Cookies from "js-cookie";
+
+type CookieAttributes = NonNullable<Parameters<typeof Cookies.set>[2]>;
 import { logger } from "../utils/logger";
 
 export const setCookie = <T>(
