@@ -8,17 +8,22 @@ import {
   ProductBreadcrumb,
   ProductImageGallery,
   ProductHeaderComponent,
-  ProductPriceSection,
-  ProductActionButtons,
-  ProductBenefits,
+  ProductPurchaseAside,
   ProductTabs,
   RelatedProducts,
 } from "../../components/Product";
 import { useQuery } from "react-query";
 import { categoryService, productsService } from "../../services";
 import { IProductCategory } from "../../interfaces";
-import { Container, ProductSection, ProductInfo, Description } from "../../styles/pages/product";
-import { Theme } from "../../styles/components";
+import {
+  ProductPageTheme,
+  Container,
+  ProductHeroPanel,
+  ProductSection,
+  ProductDetailsColumn,
+  ProductDetailsPanel,
+  Description,
+} from "../../styles/pages/product";
 import { mockReviews, mockRating, mockReviewsCount } from "../../utils/mockData";
 
 const override: CSSProperties = {
@@ -129,7 +134,7 @@ export default function Product() {
   if (!product) return null;
 
   return (
-    <Theme height="auto">
+    <ProductPageTheme height="auto">
       <NavHeader />
       <Header
         showSignInButton={true}
@@ -144,49 +149,50 @@ export default function Product() {
           productName={product.title || ""}
         />
 
-        <ProductSection>
-          <ProductImageGallery
-            images={productImages}
-            productTitle={product.title || ""}
-            discountPercentage={discountPercentage}
-          />
-
-          <ProductInfo>
-            <ProductHeaderComponent
-              title={product.title || ""}
-              rating={mockRating}
-              reviewsCount={mockReviewsCount}
+        <ProductHeroPanel>
+          <ProductSection>
+            <ProductImageGallery
+              images={productImages}
+              productTitle={product.title || ""}
+              discountPercentage={discountPercentage}
             />
 
-            <ProductPriceSection
-              originalPrice={product.price || 0}
-              finalPrice={finalPrice}
-              hasDiscount={discountPercentage > 0}
-            />
+            <ProductDetailsColumn>
+              <ProductHeaderComponent
+                title={product.title || ""}
+                rating={mockRating}
+                reviewsCount={mockReviewsCount}
+              />
 
-            <Description>{product.description}</Description>
+              <Description>{product.description}</Description>
+            </ProductDetailsColumn>
 
-            <ProductActionButtons
+            <ProductPurchaseAside
               product={product}
               isFavorite={isFavorite}
               onToggleFavorite={handleToggleFavorite}
+              finalPrice={finalPrice}
+              originalPrice={product.price || 0}
+              hasDiscount={discountPercentage > 0}
             />
-
-            <ProductBenefits />
-          </ProductInfo>
-        </ProductSection>
-
-        <ProductTabs
-          product={product}
-          categoryName={category?.title}
-          reviews={mockReviews}
-        />
+          </ProductSection>
+        </ProductHeroPanel>
 
         {relatedProducts.length > 0 && (
-          <RelatedProducts products={relatedProducts} />
+          <ProductDetailsPanel>
+            <RelatedProducts products={relatedProducts} />
+          </ProductDetailsPanel>
         )}
+
+        <ProductDetailsPanel>
+          <ProductTabs
+            product={product}
+            categoryName={category?.title}
+            reviews={mockReviews}
+          />
+        </ProductDetailsPanel>
       </Container>
       <Footer />
-    </Theme>
+    </ProductPageTheme>
   );
 }

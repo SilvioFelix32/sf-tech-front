@@ -1,6 +1,7 @@
 import { BsStarFill, BsStar } from "react-icons/bs";
 import {
   ProductHeader,
+  ProductConditionMeta,
   Title,
   RatingContainer,
   StarContainer,
@@ -35,6 +36,7 @@ export function ProductHeaderComponent({
 
   return (
     <ProductHeader>
+      <ProductConditionMeta>Novo | +100 vendidos</ProductConditionMeta>
       <Title>{title}</Title>
       <RatingContainer>
         <StarContainer>{renderStars(rating)}</StarContainer>

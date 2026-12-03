@@ -24,7 +24,7 @@ export function ProductPriceSection({
       {hasDiscount && originalPrice > finalPrice && (
         <OriginalPrice>De R$ {formatPrice(originalPrice)}</OriginalPrice>
       )}
-      <CurrentPrice>Por R$ {formatPrice(finalPrice)}</CurrentPrice>
+      <CurrentPrice>R$ {formatPrice(finalPrice)}</CurrentPrice>
       <InstallmentText>
         ou 12x de R$ {formatPrice(installmentValue)} sem juros
       </InstallmentText>

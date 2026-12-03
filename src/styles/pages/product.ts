@@ -1,10 +1,19 @@
 import styled from "styled-components";
+import { Theme } from "../components/Theme";
+
+const PRODUCT_CANVAS_LIGHT = "#F5F5F5";
+
+export const ProductPageTheme = styled(Theme)`
+  background: ${({ theme }) =>
+    theme.title === "light" ? PRODUCT_CANVAS_LIGHT : theme.colors.background};
+`;
 
 export const Container = styled.div`
-  width: 75%;
+  width: 78.2%;
+  max-width: 1003px;
   margin: 0 auto;
-  padding: 2rem 1rem;
-  background-color: ${({ theme }) => theme.colors.background};
+  padding: 1rem 1rem 2.5rem;
+  background: transparent;
 `;
 
 export const Breadcrumb = styled.nav`
@@ -30,55 +39,86 @@ export const Breadcrumb = styled.nav`
   }
 `;
 
+export const ProductHeroPanel = styled.section`
+  background-color: ${({ theme }) => theme.colors.background};
+  border-radius: 6px;
+  border: 1px solid
+    ${({ theme }) =>
+      theme.title === "light" ? "rgba(0, 0, 0, 0.08)" : theme.colors.tertiary};
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+`;
+
 export const ProductSection = styled.div`
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
-  margin-bottom: 3rem;
+  gap: 1.5rem;
+  align-items: start;
 
   @media (min-width: 1024px) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: stretch;
-    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) 280px;
+    gap: 1.25rem 1.5rem;
   }
 `;
 
-export const ImageGallery = styled.div`
+export const ProductDetailsColumn = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 1rem;
+  min-width: 0;
+`;
+
+export const ImageGallery = styled.div`
   width: 100%;
   min-width: 0;
   min-height: 0;
+`;
+
+export const ImageGalleryRow = styled.div`
+  display: flex;
+  align-items: stretch;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 280px;
 
   @media (min-width: 1024px) {
-    height: 100%;
-    align-self: stretch;
+    min-height: 380px;
+  }
+`;
+
+export const ThumbnailColumn = styled.div`
+  display: none;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 56px;
+  flex-shrink: 0;
+
+  @media (min-width: 768px) {
+    display: flex;
   }
 `;
 
 export const MainImage = styled.div`
   position: relative;
-  border-radius: 8px;
+  flex: 1;
+  min-width: 0;
+  min-height: 260px;
+  border-radius: 6px;
   overflow: hidden;
   background-color: ${({ theme }) => theme.colors.background};
-  border: 1px solid ${({ theme }) => theme.colors.tertiary};
+  border: 1px solid
+    ${({ theme }) =>
+      theme.title === "light" ? "rgba(0, 0, 0, 0.08)" : theme.colors.tertiary};
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 4 / 3;
-  max-height: 16rem;
 
   .image {
     object-fit: contain;
-    border-radius: 8px;
   }
 
   @media (min-width: 1024px) {
-    flex: 1 1 auto;
-    min-height: 0;
-    max-height: none;
-    aspect-ratio: unset;
+    min-height: 360px;
   }
 `;
 
@@ -95,41 +135,24 @@ export const DiscountBadge = styled.div`
   z-index: 10;
 `;
 
-export const ThumbnailGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.5rem;
-  flex: 0 0 auto;
-  width: 100%;
-
-  @media (min-width: 1024px) {
-    height: 5.5rem;
-  }
-`;
-
 export const ThumbnailButton = styled.button<{ $isSelected: boolean }>`
   position: relative;
-  width: 100%;
-  border-radius: 8px;
+  width: 56px;
+  height: 56px;
+  border-radius: 4px;
   overflow: hidden;
-  aspect-ratio: 1;
-
-  @media (min-width: 1024px) {
-    aspect-ratio: unset;
-    height: 100%;
-    min-height: 0;
-  }
   border: 2px solid
     ${({ theme, $isSelected }) =>
       $isSelected ? theme.colors.tertiary : "transparent"};
   background-color: ${({ theme }) => theme.colors.background};
   cursor: pointer;
-  transition: all 0.2s;
+  transition: border-color 0.2s ease, opacity 0.2s ease;
   padding: 0;
+  flex-shrink: 0;
 
   &:hover {
     border-color: ${({ theme }) => theme.colors.tertiary};
-    opacity: 0.8;
+    opacity: 0.9;
   }
 
   .thumbnail-image {
@@ -144,27 +167,30 @@ export const ProductInfo = styled.div`
   flex-direction: column;
   gap: 1.5rem;
   min-width: 0;
-
-  @media (min-width: 1024px) {
-    height: 100%;
-  }
 `;
 
 export const ProductHeader = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.35rem;
+`;
+
+export const ProductConditionMeta = styled.p`
+  margin: 0;
+  font-size: 0.8rem;
+  color: ${({ theme }) => theme.colors.text};
+  opacity: 0.75;
 `;
 
 export const Title = styled.h1`
-  font-size: 1.875rem;
-  font-weight: 700;
+  font-size: 1.35rem;
+  font-weight: 400;
   color: ${({ theme }) => theme.colors.text};
-  line-height: 1.2;
+  line-height: 1.35;
   margin: 0;
 
   @media (min-width: 768px) {
-    font-size: 2rem;
+    font-size: 1.5rem;
   }
 `;
 
@@ -188,12 +214,10 @@ export const RatingText = styled.span`
 `;
 
 export const PriceSection = styled.div`
-  padding: 1rem 0;
-  border-top: 1px solid ${({ theme }) => theme.colors.tertiary};
-  border-bottom: 1px solid ${({ theme }) => theme.colors.tertiary};
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.25rem;
 `;
 
 export const OriginalPrice = styled.p`
@@ -205,9 +229,9 @@ export const OriginalPrice = styled.p`
 `;
 
 export const CurrentPrice = styled.p`
-  font-size: 2.25rem;
-  font-weight: 700;
-  color: ${({ theme }) => theme.colors.tertiary};
+  font-size: 2rem;
+  font-weight: 300;
+  color: ${({ theme }) => theme.colors.text};
   margin: 0;
 `;
 
@@ -220,9 +244,196 @@ export const InstallmentText = styled.p`
 
 export const Description = styled.p`
   color: ${({ theme }) => theme.colors.text};
-  line-height: 1.6;
-  opacity: 0.9;
+  line-height: 1.55;
+  opacity: 0.85;
   margin: 0;
+  font-size: 0.9rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+`;
+
+export const PurchaseAside = styled.aside`
+  width: 100%;
+  min-width: 0;
+
+  @media (min-width: 1024px) {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+  }
+`;
+
+export const PurchaseAsideCard = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border-radius: 6px;
+  border: 1px solid
+    ${({ theme }) =>
+      theme.title === "light" ? "rgba(0, 0, 0, 0.08)" : theme.colors.tertiary};
+  background-color: ${({ theme }) => theme.colors.background};
+`;
+
+export const AsidePrice = styled.p`
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 300;
+  color: ${({ theme }) => theme.colors.text};
+`;
+
+export const AsideOriginalPrice = styled.p`
+  margin: 0;
+  font-size: 0.85rem;
+  color: ${({ theme }) => theme.colors.text};
+  text-decoration: line-through;
+  opacity: 0.65;
+`;
+
+export const AsideInstallment = styled.p`
+  margin: 0;
+  font-size: 0.85rem;
+  color: ${({ theme }) => theme.colors.text};
+  opacity: 0.8;
+`;
+
+export const AsideStockSection = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+`;
+
+export const AsideStock = styled.p<{ $available: boolean }>`
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: ${({ theme, $available }) =>
+    $available ? theme.colors.text : theme.colors.text};
+`;
+
+export const AsideQuantityLabel = styled.span`
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: ${({ theme }) => theme.colors.text};
+`;
+
+export const AsideQuantityRow = styled.div`
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+`;
+
+export const AsideQuantitySelect = styled.select`
+  height: 36px;
+  padding: 0 2rem 0 0.75rem;
+  border-radius: 6px;
+  border: 1px solid
+    ${({ theme }) =>
+      theme.title === "light" ? "rgba(0, 0, 0, 0.15)" : theme.colors.tertiary};
+  background-color: ${({ theme }) => theme.colors.background};
+  color: ${({ theme }) => theme.colors.text};
+  font-size: 0.9rem;
+  cursor: pointer;
+  outline: none;
+
+  &:focus-visible {
+    border-color: ${({ theme }) => theme.colors.tertiary};
+  }
+`;
+
+export const AsideQuantityHint = styled.span`
+  font-size: 0.85rem;
+  color: ${({ theme }) => theme.colors.text};
+  opacity: 0.65;
+`;
+
+export const AsideBuyButtonSlot = styled.div`
+  width: 100%;
+  height: 30px;
+  min-height: 30px;
+
+  & > div {
+    width: 100%;
+    height: 100%;
+    min-height: 30px;
+  }
+
+  button {
+    height: 100% !important;
+    min-height: 36px !important;
+    font-size: 0.85rem;
+  }
+
+  & > div > div {
+    height: 100% !important;
+    min-height: 30px !important;
+  }
+`;
+
+export const AsideActions = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  width: 100%;
+`;
+
+export const AsideSecondaryButton = styled.button`
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid ${({ theme }) => theme.colors.tertiary};
+  background: transparent;
+  color: ${({ theme }) => theme.colors.tertiary};
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background-color: ${({ theme }) => theme.colors.tertiary};
+    color: ${({ theme }) => theme.colors.background};
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+`;
+
+export const AsideFavoriteButton = styled.button`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 40px;
+  border: none;
+  background: transparent;
+  color: ${({ theme }) => theme.colors.tertiary};
+  font-size: 0.85rem;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+`;
+
+export const ProductDetailsPanel = styled.section`
+  background-color: ${({ theme }) => theme.colors.background};
+  border-radius: 6px;
+  border: 1px solid
+    ${({ theme }) =>
+      theme.title === "light" ? "rgba(0, 0, 0, 0.08)" : theme.colors.tertiary};
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
 `;
 
 export const QuantitySelector = styled.div`
@@ -368,9 +579,11 @@ export const IconButton = styled.button`
 export const BenefitsSection = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  padding-top: 1rem;
-  border-top: 1px solid ${({ theme }) => theme.colors.tertiary};
+  gap: 0.65rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid
+    ${({ theme }) =>
+      theme.title === "light" ? "rgba(0, 0, 0, 0.08)" : theme.colors.tertiary};
 `;
 
 export const BenefitItem = styled.div`
@@ -382,7 +595,7 @@ export const BenefitItem = styled.div`
 `;
 
 export const TabsContainer = styled.div`
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
 `;
 
 export const TabsList = styled.div`
@@ -412,37 +625,50 @@ export const TabButton = styled.button<{ $isActive: boolean }>`
 
 export const TabContent = styled.div`
   background-color: ${({ theme }) => theme.colors.background};
-  border: 1px solid ${({ theme }) => theme.colors.tertiary};
-  border-radius: 8px;
-  padding: 1.5rem;
+  border: 1px solid
+    ${({ theme }) =>
+      theme.title === "light" ? "rgba(0, 0, 0, 0.08)" : theme.colors.tertiary};
+  border-radius: 6px;
+  padding: 1.25rem;
 `;
 
 export const SpecsGrid = styled.dl`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1rem;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
 `;
 
 export const SpecItem = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 1rem;
-  background-color: ${({ theme }) => theme.colors.background};
-  border: 1px solid ${({ theme }) => theme.colors.tertiary};
-  border-radius: 8px;
+  display: grid;
+  grid-template-columns: minmax(140px, 38%) 1fr;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid
+    ${({ theme }) =>
+      theme.title === "light" ? "rgba(0, 0, 0, 0.06)" : theme.colors.tertiary};
+
+  &:nth-child(even) {
+    background-color: ${({ theme }) =>
+      theme.title === "light" ? "rgba(0, 0, 0, 0.02)" : "rgba(255, 255, 255, 0.03)"};
+  }
+
+  &:last-child {
+    border-bottom: none;
+  }
 `;
 
 export const SpecLabel = styled.dt`
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 0.85rem;
+  font-weight: 400;
   color: ${({ theme }) => theme.colors.text};
-  opacity: 0.8;
+  opacity: 0.75;
+  margin: 0;
 `;
 
 export const SpecValue = styled.dd`
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 0.85rem;
+  font-weight: 400;
   color: ${({ theme }) => theme.colors.text};
   margin: 0;
 `;
@@ -496,7 +722,7 @@ export const ReviewComment = styled.p`
 `;
 
 export const RelatedProductsSection = styled.div`
-  margin-top: 3rem;
+  margin-top: 0;
   width: 100%;
 `;
 

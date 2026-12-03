@@ -2,9 +2,10 @@ import Image from "next/image";
 import { useState } from "react";
 import {
   ImageGallery,
+  ImageGalleryRow,
+  ThumbnailColumn,
   MainImage,
   DiscountBadge,
-  ThumbnailGrid,
   ThumbnailButton,
 } from "../../../styles/pages/product";
 
@@ -23,38 +24,39 @@ export function ProductImageGallery({
 
   return (
     <ImageGallery>
-      <MainImage>
-        <Image
-          src={images[selectedImage] || images[0]}
-          alt={productTitle || "Produto"}
-          fill
-          priority
-          className="image"
-          style={{ objectFit: "contain" }}
-        />
-        {discountPercentage > 0 && (
-          <DiscountBadge>-{discountPercentage}%</DiscountBadge>
+      <ImageGalleryRow>
+        {images.length > 1 && (
+          <ThumbnailColumn>
+            {images.map((image, index) => (
+              <ThumbnailButton
+                key={index}
+                $isSelected={selectedImage === index}
+                onClick={() => setSelectedImage(index)}
+              >
+                <Image
+                  src={image}
+                  alt={`${productTitle} - Imagem ${index + 1}`}
+                  fill
+                  className="thumbnail-image"
+                />
+              </ThumbnailButton>
+            ))}
+          </ThumbnailColumn>
         )}
-      </MainImage>
-      {images.length > 1 && (
-        <ThumbnailGrid>
-          {images.map((image, index) => (
-            <ThumbnailButton
-              key={index}
-              $isSelected={selectedImage === index}
-              onClick={() => setSelectedImage(index)}
-            >
-              <Image
-                src={image}
-                alt={`${productTitle} - Imagem ${index + 1}`}
-                fill
-                className="thumbnail-image"
-              />
-            </ThumbnailButton>
-          ))}
-        </ThumbnailGrid>
-      )}
+        <MainImage>
+          <Image
+            src={images[selectedImage] || images[0]}
+            alt={productTitle || "Produto"}
+            fill
+            priority
+            className="image"
+            style={{ objectFit: "contain" }}
+          />
+          {discountPercentage > 0 && (
+            <DiscountBadge>-{discountPercentage}%</DiscountBadge>
+          )}
+        </MainImage>
+      </ImageGalleryRow>
     </ImageGallery>
   );
 }
-

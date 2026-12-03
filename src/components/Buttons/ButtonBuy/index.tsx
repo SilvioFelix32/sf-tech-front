@@ -16,7 +16,18 @@ interface ButtonProps {
   styles?: CSSProperties;
 }
 
+function dimensionStyles(styles?: CSSProperties): CSSProperties {
+  if (!styles) return {};
+  const { height, width, minHeight } = styles;
+  return {
+    ...(height != null && { height, minHeight: minHeight ?? height }),
+    ...(width != null && { width }),
+    ...(minHeight != null && { minHeight }),
+  };
+}
+
 export function BuyButton({ product, styles }: ButtonProps) {
+  const sizes = dimensionStyles(styles);
   const [buttonType, setButtonType] = useState("buy");
   const {
     cartItems,
@@ -51,6 +62,7 @@ export function BuyButton({ product, styles }: ButtonProps) {
     <Wrapper style={styles}>
       {buttonType === "buy" && (
         <Button
+          style={sizes}
           onClick={() => {
             handleAddToCart(product);
             setButtonType("howMany");
@@ -61,7 +73,7 @@ export function BuyButton({ product, styles }: ButtonProps) {
       )}
 
       {buttonType === "howMany" && (
-        <Content>
+        <Content style={sizes}>
           <ButtonRemove
             onClick={() => {
               handleRemoveFromCart(product.product_id);
@@ -70,7 +82,7 @@ export function BuyButton({ product, styles }: ButtonProps) {
           >
             -
           </ButtonRemove>
-          <Text>
+          <Text style={sizes.height != null ? { height: sizes.height } : undefined}>
             {cartItems.find(
               (cartItem: CartItemType) =>
                 cartItem.product_id === product.product_id

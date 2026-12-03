@@ -8,6 +8,7 @@ export const Wrapper = styled.div`
 `;
 
 export const Button = styled.button`
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -28,6 +29,7 @@ export const Button = styled.button`
 `;
 
 export const Content = styled.div`
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
