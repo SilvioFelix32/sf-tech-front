@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { touchTargetMinPx } from "../../../styles/themes/breakpoints";
 
 export const Wrapper = styled.div`
   display: flex;
@@ -14,7 +15,8 @@ export const Button = styled.button`
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 36px;
+  min-height: ${touchTargetMinPx}px;
+  height: auto;
   width: 100%;
   border-radius: 6px;
   text-transform: uppercase;
@@ -35,8 +37,8 @@ export const Content = styled.div`
   display: flex;
   align-items: stretch;
   justify-content: center;
-  height: 36px;
-  min-height: 0;
+  min-height: ${touchTargetMinPx}px;
+  height: auto;
   width: 100%;
   overflow: hidden;
   border: solid 1px ${({ theme }) => theme.colors.tertiary};

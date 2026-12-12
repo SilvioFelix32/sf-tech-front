@@ -1,5 +1,6 @@
-import styled from "styled-components";
-import { screenFromLg, screenUntilLg } from "../../styles/media";
+import styled, { css } from "styled-components";
+import { screenFromLg, screenFromSm, screenUntilLg } from "../../styles/media";
+import { touchTargetMinPx } from "../../styles/themes/breakpoints";
 
 export const ProductListContainer = styled.div`
   display: flex;
@@ -15,20 +16,26 @@ export const ProductGrid = styled.div`
   min-width: 0;
   align-items: stretch;
   grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
+  gap: 16px;
+
+  @media ${screenFromSm} {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
 
   @media ${screenFromLg} {
-
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
+    gap: 18px;
+  }
 `;
 
 export const ProductListPagination = styled.div`
   display: flex;
-  height: 40px;
+  min-height: ${touchTargetMinPx}px;
   width: 100%;
-  justify-content: flex-end;
-  margin-right: 30px;
+  justify-content: center;
+  margin: 8px 0 16px;
+  box-sizing: border-box;
 `;
 
 export const ProductCardContainer = styled.div`
@@ -113,42 +120,44 @@ export const ProductPrices = styled.div`
   height: 100%;
 `;
 
-export const FavoriteButton = styled.button`
+const favoriteIconButtonBase = css`
   position: absolute;
-  left: 8px;
-  top: 8px;
+  left: 4px;
+  top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: ${touchTargetMinPx}px;
+  min-height: ${touchTargetMinPx}px;
   padding: 0;
   z-index: 2;
   outline: none;
   border: none;
   color: ${({ theme }) => theme.colors.tertiary};
-  background: none;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
   transition: filter 0.2s;
 
   svg {
-    margin: 8px;
-    height: 35px;
-    width: 35px;
+    height: 26px;
+    width: 26px;
   }
+`;
+
+export const FavoriteButton = styled.button`
+  ${favoriteIconButtonBase}
 `;
 
 export const NotFavoriteIconButton = styled.button`
   display: none;
-  position: absolute;
-  left: 8px;
-  top: 8px;
-  padding: 0;
-  z-index: 2;
-  outline: none;
-  border: none;
-  background: none;
-  color: ${({ theme }) => theme.colors.tertiary};
-  transition: filter 0.2s;
+  ${favoriteIconButtonBase}
 
-  svg {
-    margin: 8px;
-    height: 35px;
-    width: 35px;
+  ${ProductCardContainer}:hover & {
+    display: flex;
+  }
+
+  @media (hover: none) {
+    display: flex;
   }
 `;
 

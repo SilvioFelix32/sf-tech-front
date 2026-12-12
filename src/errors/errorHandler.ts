@@ -26,6 +26,14 @@ export class CustomError extends Error {
 }
 
 export const handleApiError = (error: unknown): CustomError => {
+  if (error instanceof AxiosError && error.response?.status === 429) {
+    return new CustomError(
+      "Muitas requisições à API. Aguarde um momento e tente novamente.",
+      ErrorTypes.GenericError,
+      "TooManyRequests",
+    );
+  }
+
   if (error instanceof AxiosError && error.response?.data) {
     const { cause, message } = error.response.data;
 

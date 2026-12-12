@@ -15,9 +15,10 @@ export function SearchBar({ layout = "inline" }: SearchBarProps) {
 
   return (
     <Wrapper $layout={layout}>
-      <InputContainer>
+      <InputContainer $layout={layout}>
         <BiSearch aria-hidden />
         <SearchInput
+          $layout={layout}
           placeholder="Buscar produtos..."
           type="search"
           value={searchTerm}

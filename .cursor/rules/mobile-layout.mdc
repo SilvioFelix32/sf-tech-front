@@ -51,3 +51,16 @@ Contrato para filtros (card 01) e sidebar conta (card 03):
 
 - Mobile: `width 100%`, padding horizontal 16px
 - Desktop (`fromLg`): largura percentual herdada (ex. 80%)
+
+## Home (catálogo)
+
+- Filtros: sidebar fixa só em `lg+`; abaixo disso botão **Filtros** + `Drawer` (`useMinWidth(breakpointValues.lg)` evita montagem dupla).
+- Grade: 1 coluna (base) → 2 colunas (`screenFromSm`) → 4 colunas (`screenFromLg`).
+
+## PDP (`/product/[id]`)
+
+- `Container` 100% + padding inferior para o CTA sticky (`env(safe-area-inset-bottom)`).
+- Galeria: faixa horizontal de miniaturas abaixo da imagem (`ThumbnailStrip`) até `lg`; coluna vertical no desktop.
+- Comprar/favorito no mobile: `ProductStickyCta`; `AsideActions` só em `lg+`.
+- Abas: lista com scroll horizontal; conteúdo com scroll vertical em narrow.
+- Relacionados: 1 → 2 (`sm`) → 5 (`lg`) colunas.

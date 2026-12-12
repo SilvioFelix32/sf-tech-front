@@ -18,7 +18,8 @@ import {
   DesktopLogoButton,
   MobileLogoButton,
   HeaderActions,
-  DesktopHeaderActions,
+  DesktopHeaderEnd,
+  DesktopSearchBarSlot,
   MobileMenuButton,
   AdminButton,
   LogoText,
@@ -52,7 +53,7 @@ export const Header = memo(function Header({
 
   return (
     <HeaderWrapper>
-      <HeaderContent style={styles}>
+      <HeaderContent $hasSearchBar={showSearchBar} style={styles}>
         <DesktopLogoButton
           onClick={() => router.push("/")}
           aria-label="Voltar para a página inicial"
@@ -80,11 +81,11 @@ export const Header = memo(function Header({
           />
         </MobileLogoButton>
         {showSearchBar && (
-          <DesktopHeaderActions>
+          <DesktopSearchBarSlot>
             <SearchBar layout="inline" />
-          </DesktopHeaderActions>
+          </DesktopSearchBarSlot>
         )}
-        <DesktopHeaderActions>
+        <DesktopHeaderEnd $hasSearchBar={showSearchBar}>
           <ThemeToggle />
           <HeaderActions>
             {showSignInButton && <SignInButton />}
@@ -96,7 +97,7 @@ export const Header = memo(function Header({
               </AdminButton>
             )}
           </HeaderActions>
-        </DesktopHeaderActions>
+        </DesktopHeaderEnd>
         <MobileMenuButton
           type="button"
           onClick={() => setIsMobileMenuOpen(true)}

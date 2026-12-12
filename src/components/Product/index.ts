@@ -7,4 +7,5 @@ export { ProductPurchaseAside } from "./ProductPurchaseAside";
 export { ProductBenefits } from "./ProductBenefits";
 export { ProductTabs } from "./ProductTabs";
 export { RelatedProducts } from "./RelatedProducts";
+export { ProductStickyCta } from "./ProductStickyCta";
 

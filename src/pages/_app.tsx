@@ -11,8 +11,16 @@ import {
 import { QueryClientProvider, QueryClient } from "react-query";
 import { GlobalStyles } from "../styles/global";
 import { AppProps as NextAppProps } from "next/app";
+import { shouldRetryFailedQuery } from "../utils/queryRetry";
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: shouldRetryFailedQuery,
+      refetchOnWindowFocus: false,
+    },
+  },
+});
 
 export const getServerSideProps: GetServerSideProps = async () => {
   const favoriteTheme = getCookie("color-theme");

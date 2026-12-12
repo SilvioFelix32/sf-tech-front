@@ -1,8 +1,12 @@
 import styled from "styled-components";
+import { screenFromLg } from "../../styles/media";
 
 export const Wrapper = styled.footer`
   width: 100%;
+  max-width: 100%;
   margin-top: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
   background-color: ${({ theme }) => theme.colors.tertiary};
   color: ${({ theme }) => theme.colors.text};
 `;
@@ -10,15 +14,21 @@ export const Wrapper = styled.footer`
 export const Container = styled.div`
   max-width: 1120px;
   margin: 0 auto;
-  padding: 2rem 1.5rem;
+  padding: 2rem 1rem;
+  box-sizing: border-box;
+
+  @media ${screenFromLg} {
+    padding: 2rem 1.5rem;
+  }
 `;
 
 export const Grid = styled.div`
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
+  min-width: 0;
 
-  @media (min-width: 768px) {
+  @media ${screenFromLg} {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 `;
@@ -44,6 +54,7 @@ export const List = styled.ul`
 export const ListItem = styled.li`
   font-size: 0.875rem;
   opacity: 0.85;
+  overflow-wrap: anywhere;
 
   & + & {
     margin-top: 0.5rem;

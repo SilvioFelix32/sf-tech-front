@@ -1,6 +1,10 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 import { touchTargetMinPx } from "../../styles/themes/breakpoints";
 import { screenFromLg } from "../../styles/media";
+
+interface HeaderContentProps {
+  $hasSearchBar?: boolean;
+}
 
 export const HeaderWrapper = styled.header`
   display: flex;
@@ -13,25 +17,35 @@ export const HeaderWrapper = styled.header`
   z-index: 100;
 `;
 
-export const HeaderContent = styled.div`
+export const HeaderContent = styled.div<HeaderContentProps>`
   width: 100%;
   max-width: 100%;
   min-height: 64px;
   padding: 8px 16px;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
   gap: 12px;
   box-sizing: border-box;
 
   @media ${screenFromLg} {
-
-    width: 80%;
+    width: 82%;
     max-width: 1400px;
     min-height: 80px;
     padding: 10px 20px;
-    justify-content: space-between;
-    }
+    display: grid;
+    align-items: center;
+    gap: 16px 24px;
+
+    ${({ $hasSearchBar }) =>
+      $hasSearchBar
+        ? css`
+            grid-template-columns: minmax(0, 1fr) minmax(240px, 40%) minmax(0, 1fr);
+          `
+        : css`
+            grid-template-columns: minmax(0, 1fr) auto;
+          `}
+  }
 `;
 
 export const DesktopLogoButton = styled.button`
@@ -57,9 +71,10 @@ export const DesktopLogoButton = styled.button`
   }
 
   @media ${screenFromLg} {
-
     display: flex;
-    }
+    grid-column: 1;
+    justify-self: start;
+  }
 `;
 
 export const MobileLogoButton = styled.button`
@@ -111,16 +126,29 @@ export const Text = styled.p`
   font-size: 0.8rem;
 `;
 
-export const DesktopHeaderActions = styled.div`
+export const DesktopSearchBarSlot = styled.div`
   display: none;
-  align-items: center;
-  gap: 8px;
-  margin-left: auto;
 
   @media ${screenFromLg} {
-
     display: flex;
-    }
+    grid-column: 2;
+    justify-self: center;
+    width: 100%;
+    max-width: 100%;
+  }
+`;
+
+export const DesktopHeaderEnd = styled.div<HeaderContentProps>`
+  display: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+
+  @media ${screenFromLg} {
+    display: flex;
+    grid-column: ${({ $hasSearchBar }) => ($hasSearchBar ? 3 : 2)};
+    justify-self: end;
+  }
 `;
 
 export const HeaderActions = styled.div`

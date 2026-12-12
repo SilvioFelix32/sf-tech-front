@@ -56,7 +56,7 @@ const ProductCardItem = ({
           }
           alt={product?.title ?? "Produto"}
           fill
-          sizes="(max-width: 700px) 100vw, (max-width: 1200px) 50vw, 25vw"
+          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
           quality={85}
           priority={priorityImage}
           loading={priorityImage ? "eager" : "lazy"}

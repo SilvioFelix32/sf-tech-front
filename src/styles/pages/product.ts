@@ -1,39 +1,45 @@
 import styled from "styled-components";
 import { Theme } from "../components/Theme";
-import { screenFromLg } from "../../styles/media";
+import { screenFromLg, screenFromSm, screenUntilLg } from "../../styles/media";
+import { touchTargetMinPx } from "../themes/breakpoints";
 
 const PRODUCT_CANVAS_LIGHT = "#F5F5F5";
 
 export const ProductPageTheme = styled(Theme)`
   background: ${({ theme }) =>
     theme.title === "light" ? PRODUCT_CANVAS_LIGHT : theme.colors.background};
+  overflow-x: hidden;
 `;
 
 export const Container = styled.div`
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
-  padding: 1rem 16px 2.5rem;
+  padding: 1rem 16px calc(5.5rem + env(safe-area-inset-bottom, 0px));
   background: transparent;
   box-sizing: border-box;
 
   @media ${screenFromLg} {
-
     width: 78.2%;
     max-width: 1003px;
     padding: 1rem 1rem 2.5rem;
-    }
+  }
 `;
 
 export const Breadcrumb = styled.nav`
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   color: ${({ theme }) => theme.colors.text};
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.35rem;
+  flex-wrap: nowrap;
+  min-width: 0;
+  overflow: hidden;
 
   a {
+    flex-shrink: 0;
+    white-space: nowrap;
     color: ${({ theme }) => theme.colors.tertiary};
     text-decoration: none;
     transition: opacity 0.2s;
@@ -45,7 +51,22 @@ export const Breadcrumb = styled.nav`
 
   span {
     color: ${({ theme }) => theme.colors.text};
+    flex-shrink: 0;
   }
+
+  @media ${screenFromLg} {
+    font-size: 0.875rem;
+    margin-bottom: 1.5rem;
+    gap: 0.5rem;
+  }
+`;
+
+export const BreadcrumbProductName = styled.span`
+  color: ${({ theme }) => theme.colors.text};
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 `;
 
 export const ProductHeroPanel = styled.section`
@@ -54,8 +75,13 @@ export const ProductHeroPanel = styled.section`
   border: 1px solid
     ${({ theme }) =>
       theme.title === "light" ? "rgba(0, 0, 0, 0.08)" : theme.colors.tertiary};
-  padding: 1.25rem;
-  margin-bottom: 1.5rem;
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+
+  @media ${screenFromLg} {
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
 `;
 
 export const ProductSection = styled.div`
@@ -86,15 +112,32 @@ export const ImageGallery = styled.div`
 
 export const ImageGalleryRow = styled.div`
   display: flex;
+  flex-direction: column;
   align-items: stretch;
   gap: 0.75rem;
   width: 100%;
-  min-height: 280px;
+  min-height: 0;
 
   @media ${screenFromLg} {
-
+    flex-direction: row;
     min-height: 380px;
-    }
+  }
+`;
+
+export const ThumbnailStrip = styled.div`
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  overflow-x: auto;
+  padding: 4px 0 2px;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+
+  @media ${screenFromLg} {
+    display: none;
+  }
 `;
 
 export const ThumbnailColumn = styled.div`
@@ -105,9 +148,8 @@ export const ThumbnailColumn = styled.div`
   flex-shrink: 0;
 
   @media ${screenFromLg} {
-
     display: flex;
-    }
+  }
 `;
 
 export const MainImage = styled.div`
@@ -152,6 +194,10 @@ export const ThumbnailButton = styled.button<{ $isSelected: boolean }>`
   position: relative;
   width: 56px;
   height: 56px;
+  min-width: 56px;
+  min-height: ${touchTargetMinPx}px;
+  flex-shrink: 0;
+  scroll-snap-align: start;
   border-radius: 4px;
   overflow: hidden;
   border: 2px solid
@@ -367,38 +413,28 @@ export const AsideQuantityHint = styled.span`
 
 export const AsideBuyButtonSlot = styled.div`
   width: 100%;
-  height: 36px;
-  min-height: 36px;
+  min-height: ${touchTargetMinPx}px;
 
   & > div {
     width: 100%;
-    height: 100%;
-    min-height: 0;
   }
 
   button {
     box-sizing: border-box;
-    height: 100% !important;
-    min-height: 0 !important;
-    max-height: 100% !important;
+    min-height: ${touchTargetMinPx}px;
     font-size: 0.85rem;
-  }
-
-  & > div > div {
-    box-sizing: border-box;
-    width: 100%;
-    height: 100% !important;
-    min-height: 0 !important;
-    max-height: 100%;
-    overflow: hidden;
   }
 `;
 
 export const AsideActions = styled.div`
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: 0.65rem;
   width: 100%;
+
+  @media ${screenFromLg} {
+    display: flex;
+  }
 `;
 
 export const AsideSecondaryButton = styled.button`
@@ -453,8 +489,15 @@ export const ProductDetailsPanel = styled.section`
   border: 1px solid
     ${({ theme }) =>
       theme.title === "light" ? "rgba(0, 0, 0, 0.08)" : theme.colors.tertiary};
-  padding: 1.25rem;
-  margin-bottom: 1.5rem;
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+  min-width: 0;
+  box-sizing: border-box;
+
+  @media ${screenFromLg} {
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
 `;
 
 export const QuantitySelector = styled.div`
@@ -620,15 +663,27 @@ export const TabsContainer = styled.div`
 `;
 
 export const TabsList = styled.div`
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.5rem;
+  display: flex;
+  gap: 0.25rem;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border-bottom: 2px solid ${({ theme }) => theme.colors.tertiary};
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
+
+  @media ${screenFromLg} {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    overflow: visible;
+    margin-bottom: 1.5rem;
+  }
 `;
 
 export const TabButton = styled.button<{ $isActive: boolean }>`
-  padding: 1rem;
+  flex: 1 0 auto;
+  min-height: ${touchTargetMinPx}px;
+  padding: 0.75rem 1rem;
   background-color: transparent;
   border: none;
   border-bottom: 3px solid
@@ -637,14 +692,29 @@ export const TabButton = styled.button<{ $isActive: boolean }>`
   font-weight: ${({ $isActive }) => ($isActive ? 600 : 400)};
   cursor: pointer;
   transition: all 0.2s;
-  font-size: 1rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
 
   &:hover {
     color: ${({ theme }) => theme.colors.tertiary};
   }
+
+  @media ${screenFromLg} {
+    padding: 1rem;
+    font-size: 1rem;
+    white-space: normal;
+  }
 `;
 
 export const TabContent = styled.div`
+  max-height: none;
+  overflow: visible;
+
+  @media ${screenUntilLg} {
+    max-height: min(70vh, 640px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
   background-color: ${({ theme }) => theme.colors.background};
   border: 1px solid
     ${({ theme }) =>
@@ -662,8 +732,13 @@ export const SpecsGrid = styled.dl`
 
 export const SpecItem = styled.div`
   display: grid;
-  grid-template-columns: minmax(140px, 38%) 1fr;
-  gap: 0.75rem;
+  grid-template-columns: 1fr;
+  gap: 0.35rem;
+
+  @media ${screenFromLg} {
+    grid-template-columns: minmax(140px, 38%) 1fr;
+    gap: 0.75rem;
+  }
   padding: 0.65rem 0.75rem;
   border-bottom: 1px solid
     ${({ theme }) =>
@@ -757,13 +832,95 @@ export const RelatedProductsTitle = styled.h2`
 export const RelatedProductsGrid = styled.div`
   display: grid;
   width: 100%;
-  gap: 1rem;
-  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+
+  @media ${screenFromSm} {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
   @media ${screenFromLg} {
-
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
+    gap: 1rem;
+  }
+`;
+
+export const ProductStickyBar = styled.div`
+  display: flex;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 120;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: ${({ theme }) => theme.colors.background};
+  border-top: 1px solid
+    ${({ theme }) =>
+      theme.title === "light" ? "rgba(0, 0, 0, 0.1)" : theme.colors.tertiary};
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+
+  @media ${screenFromLg} {
+    display: none;
+  }
+`;
+
+export const ProductStickyInner = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+`;
+
+export const ProductStickyPrice = styled.p`
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: ${({ theme }) => theme.colors.text};
+  flex-shrink: 0;
+  white-space: nowrap;
+`;
+
+export const ProductStickyActions = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+`;
+
+export const ProductStickyFavoriteButton = styled.button`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: ${touchTargetMinPx}px;
+  min-height: ${touchTargetMinPx}px;
+  padding: 0;
+  border: 1px solid ${({ theme }) => theme.colors.tertiary};
+  border-radius: 8px;
+  background: transparent;
+  color: ${({ theme }) => theme.colors.tertiary};
+  flex-shrink: 0;
+  cursor: pointer;
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+`;
+
+export const ProductStickyBuySlot = styled.div`
+  flex: 1;
+  min-width: 0;
+
+  & > div {
+    width: 100%;
+  }
+
+  button {
+    min-height: ${touchTargetMinPx}px;
+  }
 `;
 
 export const RelatedProductCard = styled.div`
