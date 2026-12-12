@@ -46,7 +46,7 @@ export const useProductCatalog = ({
           return accumulator;
         }
 
-        return [...accumulator, ...category.products];
+        return [...accumulator, ...(category.products ?? [])];
       }, []),
     [isSelected, productCategories],
   );

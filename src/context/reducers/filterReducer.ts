@@ -28,6 +28,24 @@ type FilterAction =
   | { type: "FILTER_PRODUCTS" }
   | { type: "CLEAR_FILTERS" };
 
+const getValidProducts = (products: IProduct[]): IProduct[] =>
+  products.filter((product): product is IProduct => product != null);
+
+const getCatalogPriceBounds = (products: IProduct[]) => {
+  const prices = getValidProducts(products).map(
+    (product) => product.price ?? 0,
+  );
+
+  if (prices.length === 0) {
+    return { minPrice: 0, maxPrice: 0 };
+  }
+
+  return {
+    minPrice: Math.min(...prices),
+    maxPrice: Math.max(...prices),
+  };
+};
+
 const matchesCatalogFilters = (
   product: IProduct,
   filters: CatalogFilters,
@@ -48,15 +66,14 @@ const matchesCatalogFilters = (
 
 const filterReducer = (state: FilterState, action: FilterAction): FilterState => {
   switch (action.type) {
-    case "LOAD_FILTER_PRODUCTS":
-      const priceArr = action.payload.map((curElem: IProduct) => curElem.price);
-      const maxPrice = Math.max(...priceArr);
-      const minPrice = Math.min(...priceArr);
+    case "LOAD_FILTER_PRODUCTS": {
+      const allProducts = getValidProducts(action.payload);
+      const { minPrice, maxPrice } = getCatalogPriceBounds(allProducts);
 
       return {
         ...state,
-        filter_products: [...action.payload],
-        all_products: [...action.payload],
+        filter_products: [...allProducts],
+        all_products: [...allProducts],
         filters: {
           ...state.filters,
           maxPrice,
@@ -65,6 +82,7 @@ const filterReducer = (state: FilterState, action: FilterAction): FilterState =>
           rangeMin: minPrice,
         },
       };
+    }
 
     case "APPLY_PRICE_RANGE": {
       const catalogMin = state.filters.minPrice;
@@ -137,11 +155,8 @@ const filterReducer = (state: FilterState, action: FilterAction): FilterState =>
       };
     }
 
-    case "CLEAR_FILTERS":
-      const priceArray = state.all_products.map(
-        (curElem: IProduct) => curElem.price
-      );
-      const prodMaxPrice = Math.max(...priceArray);
+    case "CLEAR_FILTERS": {
+      const { maxPrice: prodMaxPrice } = getCatalogPriceBounds(state.all_products);
 
       return {
         ...state,
@@ -155,6 +170,7 @@ const filterReducer = (state: FilterState, action: FilterAction): FilterState =>
           minDiscountPercent: 0,
         },
       };
+    }
 
     default:
       return state;
