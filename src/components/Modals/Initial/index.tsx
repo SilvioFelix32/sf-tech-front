@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import Cookies from "js-cookie";
 import { Modal as ModalComponent } from "react-responsive-modal";
 import "react-responsive-modal/styles.css";

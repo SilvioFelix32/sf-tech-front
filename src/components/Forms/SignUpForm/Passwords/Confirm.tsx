@@ -1,4 +1,3 @@
-import React from "react";
 import { useState } from "react";
 import { FaEyeSlash, FaEye, FaCheck, FaTimes } from "react-icons/fa";
 import { Input, InputContainer, Wrapper, Text } from "./styles";

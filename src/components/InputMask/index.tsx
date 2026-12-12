@@ -1,4 +1,4 @@
-import React, { ChangeEvent } from "react";
+import { ChangeEvent } from "react";
 import InputMask from "react-input-mask";
 //styles
 import { Wrapper } from "./styles";

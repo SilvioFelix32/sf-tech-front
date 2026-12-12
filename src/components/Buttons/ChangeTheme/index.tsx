@@ -1,4 +1,4 @@
-import React, { CSSProperties, useState } from "react";
+import { CSSProperties, useState } from "react";
 import { MdOutlineLightMode, MdDarkMode } from "react-icons/md";
 import { useTheme } from "../../../hooks/useTheme";
 //styles

@@ -1,4 +1,4 @@
-import React, { CSSProperties, useEffect, useState } from "react";
+import { CSSProperties, useEffect, useState } from "react";
 import { useCart } from "../../../hooks/useCart";
 import { CartItemType } from "../../../interfaces/ICart";
 //styles

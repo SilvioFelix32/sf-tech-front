@@ -1,6 +1,5 @@
-import React, { memo } from "react";
+import { CSSProperties, memo } from "react";
 import Image from "next/image";
-import { CSSProperties } from "react";
 import { useCan } from "../../hooks/useCan";
 import { BiStore } from "react-icons/bi";
 import { SearchBar } from "../SearchBar";

@@ -1,4 +1,3 @@
-import React from "react";
 import Image from "next/image";
 import { useFavorite } from "../../../hooks/useFavorite";
 import { IFavoriteItem } from "../../../interfaces/IFavorite";
