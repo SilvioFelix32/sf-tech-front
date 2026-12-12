@@ -1,25 +1,23 @@
-import Image from "next/image";
 import { CartItemType } from "../../../interfaces/ICart";
 import { formatPrice } from "../../../utils/formatPrice";
 import {
-  SidebarCard,
-  CartItemWrapper,
-  CartItemImage,
-  CartItemContent,
-  CartItemName,
-  CartItemPrice,
+  SummaryCard,
   SummaryTitle,
-  PurchaseDetailsCard,
-  SummarySection,
+  SummaryRows,
   DetailRow,
   DetailLabel,
   DetailValue,
+  CouponLink,
   Divider,
-  TotalSection,
-  TotalLabel,
+  TotalBlock,
+  TotalStrike,
   TotalValue,
+  SavingsText,
+  PrimaryButton,
+  SecondaryLink,
 } from "./styles";
-import { Button, ButtonWrapper } from "../styles";
+
+const SHIPPING_FEE = 10;
 
 interface CartSummaryProps {
   cartItems: CartItemType[];
@@ -32,7 +30,6 @@ interface CartSummaryProps {
 }
 
 export function CartSummary({
-  cartItems,
   cartTotalPriceWithoutDiscount,
   cartTotalPrice,
   isLoading,
@@ -40,74 +37,66 @@ export function CartSummary({
   onConfirmPayment,
   disabled = false,
 }: CartSummaryProps) {
+  const productTotal = Number(cartTotalPrice);
+  const subtotalWithoutDiscount = Number(cartTotalPriceWithoutDiscount);
+  const productDiscount = Math.max(subtotalWithoutDiscount - productTotal, 0);
+  const savings = productDiscount;
   return (
-    <>
-      <SidebarCard>
-        <SummaryTitle>Itens do seu carrinho</SummaryTitle>
-        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-          {cartItems.map((item: CartItemType) => (
-            <CartItemWrapper key={item.product_id}>
-              <CartItemImage>
-                <Image
-                  alt={item.title || "Produto"}
-                  src={item.urlBanner || "/placeholder.svg"}
-                  fill
-                  style={{ objectFit: "contain", padding: "4px" }}
-                />
-              </CartItemImage>
-              <CartItemContent>
-                <CartItemName>{item.title || "Produto sem nome"}</CartItemName>
-                <CartItemPrice>
-                  R$ {formatPrice(item.price || 0)}
-                </CartItemPrice>
-              </CartItemContent>
-            </CartItemWrapper>
-          ))}
-        </div>
-      </SidebarCard>
+    <SummaryCard>
+      <SummaryTitle>Resumo da compra</SummaryTitle>
 
-      <PurchaseDetailsCard>
-        <SummaryTitle>Detalhes da sua compra:</SummaryTitle>
-        <SummarySection>
+      <SummaryRows>
+        <DetailRow>
+          <DetailLabel>Produto</DetailLabel>
+          <DetailValue>R$ {formatPrice(productTotal)}</DetailValue>
+        </DetailRow>
+        {productDiscount > 0 && (
           <DetailRow>
-            <DetailLabel>Valor total do carrinho:</DetailLabel>
-            <DetailValue $isBold>
-              R$ {formatPrice(Number(cartTotalPriceWithoutDiscount))}
+            <DetailLabel>Desconto do produto</DetailLabel>
+            <DetailValue $success>
+              − R$ {formatPrice(productDiscount)}
             </DetailValue>
           </DetailRow>
-          <DetailRow>
-            <DetailLabel>Taxa de entrega:</DetailLabel>
-            <DetailValue $isBold>
-              R$ {formatPrice(10)}
-            </DetailValue>
-          </DetailRow>
-          <DetailRow>
-            <DetailLabel $isTeal>Desconto:</DetailLabel>
-            <DetailValue $isTeal $isBold>
-              R$ {formatPrice(
-                Number(cartTotalPriceWithoutDiscount) - Number(cartTotalPrice)
-              )}
-            </DetailValue>
-          </DetailRow>
-        </SummarySection>
-        <Divider />
-        <TotalSection>
-          <TotalLabel>Total:</TotalLabel>
-          <TotalValue>
-            R$ {formatPrice(Number(cartTotalPrice))}
-          </TotalValue>
-        </TotalSection>
-        <ButtonWrapper>
-          <Button onClick={onBackToCart}>Voltar para o carrinho</Button>
-          <Button
-            onClick={onConfirmPayment}
-            disabled={Number(cartTotalPrice) <= 0 || isLoading || disabled}
-          >
-            {isLoading ? "Processando..." : "Confirmar Pagamento"}
-          </Button>
-        </ButtonWrapper>
-      </PurchaseDetailsCard>
-    </>
+        )}
+        <DetailRow>
+          <DetailLabel>Frete</DetailLabel>
+          <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+            {SHIPPING_FEE > 0 && (
+              <DetailValue $strike>
+                R$ {formatPrice(SHIPPING_FEE)}
+              </DetailValue>
+            )}
+            <DetailValue $success>Grátis</DetailValue>
+          </span>
+        </DetailRow>
+      </SummaryRows>
+
+      <CouponLink type="button">Inserir código do cupom</CouponLink>
+
+      <Divider />
+
+      <TotalBlock>
+        {savings > 0 && (
+          <TotalStrike>R$ {formatPrice(subtotalWithoutDiscount)}</TotalStrike>
+        )}
+        <TotalValue>R$ {formatPrice(productTotal)}</TotalValue>
+      </TotalBlock>
+
+      {savings > 0 && (
+        <SavingsText>Você economizou R$ {formatPrice(savings)}</SavingsText>
+      )}
+
+      <PrimaryButton
+        type="button"
+        onClick={onConfirmPayment}
+        disabled={productTotal <= 0 || isLoading || disabled}
+      >
+        {isLoading ? "Processando..." : "Pagar e finalizar"}
+      </PrimaryButton>
+
+      <SecondaryLink type="button" onClick={onBackToCart}>
+        Voltar para o carrinho
+      </SecondaryLink>
+    </SummaryCard>
   );
 }
-

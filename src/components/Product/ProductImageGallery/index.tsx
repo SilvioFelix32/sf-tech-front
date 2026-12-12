@@ -37,6 +37,7 @@ export function ProductImageGallery({
                   src={image}
                   alt={`${productTitle} - Imagem ${index + 1}`}
                   fill
+                  sizes="56px"
                   className="thumbnail-image"
                 />
               </ThumbnailButton>
@@ -48,6 +49,7 @@ export function ProductImageGallery({
             src={images[selectedImage] || images[0]}
             alt={productTitle || "Produto"}
             fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 55vw, 600px"
             priority
             className="image"
             style={{ objectFit: "contain" }}

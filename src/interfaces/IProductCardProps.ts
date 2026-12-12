@@ -9,6 +9,7 @@ export interface IProductCardItemProps {
   isFavorite: boolean;
   onToggleFavorite: () => void;
   onNavigateToDetails: () => void;
+  priorityImage?: boolean;
 }
 
 

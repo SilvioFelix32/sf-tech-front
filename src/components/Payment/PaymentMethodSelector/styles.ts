@@ -1,102 +1,120 @@
 import styled from "styled-components";
 
-export const PaymentCard = styled.div`
-  background-color: ${({ theme }) => theme.colors.background};
-  border: 1px solid ${({ theme }) => theme.colors.tertiary};
-  border-radius: 8px;
-  padding: 24px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-`;
-
-export const PaymentOptions = styled.div`
-  display: flex;
-  flex-direction: column;
+export const SectionCard = styled.section`
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  padding: 20px 24px;
   width: 100%;
-  gap: 16px;
-
-  .accordion {
-    background-color: ${({ theme }) => theme.colors.background};
-    --cui-accordion-border-width: 0;
-    --cui-accordion-bg: ${({ theme }) => theme.colors.background};
-    --cui-accordion-border-color: ${({ theme }) => theme.colors.background};
-    padding: 0;
-    margin: 0;
-    border: none;
-    border-radius: 8px;
-  }
-
-  .accordion-item {
-    background-color: ${({ theme }) => theme.colors.background};
-    border: 1px solid ${({ theme }) => theme.colors.tertiary};
-    border-radius: 8px;
-    margin-bottom: 16px;
-    transition: all 0.2s ease;
-
-    &:last-child {
-      margin-bottom: 0;
-    }
-
-    &:hover {
-      border-color: ${({ theme }) => theme.colors.secondary};
-    }
-  }
-
-  .header {
-    padding: 0;
-    margin: 0;
-    background-color: ${({ theme }) => theme.colors.background};
-    --cui-header-border-color: ${({ theme }) => theme.colors.background};
-  }
-
-  .accordion-button {
-    margin: 0;
-    background-color: ${({ theme }) => theme.colors.background};
-    color: ${({ theme }) => theme.colors.text};
-    padding: 16px;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 1rem;
-    transition: all 0.2s ease;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-
-    &:hover {
-      background-color: ${({ theme }) => theme.colors.background};
-    }
-  }
-
-  .accordion-flush .accordion-collapse {
-    background-color: ${({ theme }) => theme.colors.background};
-    border: none;
-  }
 `;
 
-export const SelectedBadge = styled.span`
-  display: inline-flex;
+export const SectionHeader = styled.div`
+  display: flex;
   align-items: center;
-  padding: 4px 12px;
-  background-color: ${({ theme }) => theme.colors.tertiary};
-  color: ${({ theme }) => theme.colors.background};
-  border-radius: 12px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  margin-left: auto;
-  animation: fadeIn 0.3s ease;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+`;
 
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: scale(0.9);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
+export const SectionHeading = styled.h2`
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: ${({ theme }) => theme.colors.text};
+`;
+
+export const SectionLink = styled.span`
+  font-size: 0.8rem;
+  color: ${({ theme }) => theme.colors.tertiary};
+  opacity: 0.85;
+`;
+
+export const MethodList = styled.div`
+  display: flex;
+  flex-direction: column;
+`;
+
+export const MethodOption = styled.button<{ $selected: boolean }>`
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 4px;
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+
+  &:last-of-type {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.02);
   }
 `;
 
+export const RadioMark = styled.span<{ $checked: boolean }>`
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border-radius: 50%;
+  border: 2px solid
+    ${({ $checked, theme }) =>
+      $checked ? theme.colors.tertiary : "rgba(0, 0, 0, 0.25)"};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  &::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: ${({ theme }) => theme.colors.tertiary};
+    opacity: ${({ $checked }) => ($checked ? 1 : 0)};
+  }
+`;
+
+export const MethodContent = styled.div`
+  flex: 1;
+  min-width: 0;
+`;
+
+export const MethodTitleRow = styled.div`
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+`;
+
+export const MethodTitle = styled.span`
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: ${({ theme }) => theme.colors.text};
+`;
+
+export const MethodBadge = styled.span`
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #3483fa;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+`;
+
+export const MethodDescription = styled.p`
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: ${({ theme }) => theme.colors.text};
+  opacity: 0.75;
+`;
+
+export const MethodFormPanel = styled.div`
+  margin-top: 8px;
+  padding: 16px 0 8px 30px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+`;

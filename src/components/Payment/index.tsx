@@ -1,18 +1,24 @@
 import router from "next/router";
 import {
-  Wrapper,
+  PaymentPage,
+  PaymentContainer,
+  PageHeading,
+  LayoutGrid,
+  MainColumn,
+  SidebarColumn,
+  OverviewCard,
+  AlertCard,
+  AlertText,
+  OutlineButton,
+  LoadingText,
   LoginWrapper,
-  MainContent,
-  Sidebar,
   LoginTitle,
   LoginButton,
-  DeliveryCard,
-  Title,
-  Button,
 } from "./styles";
 import { DeliverySection } from "./DeliverySection";
 import { PaymentMethodSelector } from "./PaymentMethodSelector";
 import { CartSummary } from "./CartSummary";
+import { CheckoutProductStrip } from "./CheckoutProductStrip";
 import { ModalAddress } from "../Modals";
 import { useCheckoutPayment } from "../../hooks/useCheckoutPayment";
 
@@ -34,49 +40,77 @@ export function PaymentForm() {
     handleAddressModalSuccess,
   } = useCheckoutPayment();
 
-  return user ? (
-    <Wrapper>
-      <MainContent>
-        <DeliveryCard>
-          <Title>Endereço de entrega:</Title>
-          {isLoadingAddresses ? (
-            <p style={{ color: "#666", fontSize: "0.9rem" }}>Carregando endereços...</p>
-          ) : !hasAddress ? (
-            <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-              <p style={{ color: "#d33", fontSize: "0.95rem", fontWeight: 500 }}>
-                Você precisa cadastrar um endereço para continuar com a compra.
-              </p>
-              <Button onClick={() => setIsAddressModalOpen(true)}>
-                Cadastrar Endereço
-              </Button>
-            </div>
-          ) : (
-            <DeliverySection user={user} />
-          )}
-        </DeliveryCard>
+  if (!user) {
+    return (
+      <LoginWrapper>
+        <LoginTitle>
+          Faça login primeiro para poder continuar com a compra
+        </LoginTitle>
+        <LoginButton type="button" onClick={() => router.push("/auth/signIn")}>
+          Fazer login
+        </LoginButton>
+      </LoginWrapper>
+    );
+  }
 
-        {hasAddress && (
-          <PaymentMethodSelector
-            user={user}
-            selectedMethod={selectedPaymentMethod}
-            onMethodSelect={setSelectedPaymentMethod}
-          />
-        )}
-      </MainContent>
+  return (
+    <PaymentPage>
+      <PaymentContainer>
+        <PageHeading>Finalize sua compra</PageHeading>
 
-      <Sidebar>
-        <CartSummary
-          cartItems={cartItems}
-          cartTotalPriceWithoutDiscount={cartTotalPriceWithoutDiscount}
-          cartTotalPrice={cartTotalPrice}
-          isLoading={isLoading}
-          onBackToCart={handleBackToCart}
-          onConfirmPayment={handleConfirmPayment}
-          disabled={!hasAddress}
-        />
-      </Sidebar>
+        <LayoutGrid>
+          <MainColumn>
+            <OverviewCard>
+              <CheckoutProductStrip cartItems={cartItems} />
+            </OverviewCard>
 
-      {user?.user_id && (
+            {isLoadingAddresses ? (
+              <OverviewCard>
+                <LoadingText>Carregando endereços...</LoadingText>
+              </OverviewCard>
+            ) : !hasAddress ? (
+              <AlertCard>
+                <AlertText>
+                  Você precisa cadastrar um endereço para continuar com a compra.
+                </AlertText>
+                <OutlineButton
+                  type="button"
+                  onClick={() => setIsAddressModalOpen(true)}
+                >
+                  Cadastrar endereço
+                </OutlineButton>
+              </AlertCard>
+            ) : (
+              <DeliverySection
+                user={user}
+                onChangeAddress={() => setIsAddressModalOpen(true)}
+              />
+            )}
+
+            {hasAddress && (
+              <PaymentMethodSelector
+                user={user}
+                selectedMethod={selectedPaymentMethod}
+                onMethodSelect={setSelectedPaymentMethod}
+              />
+            )}
+          </MainColumn>
+
+          <SidebarColumn>
+            <CartSummary
+              cartItems={cartItems}
+              cartTotalPriceWithoutDiscount={cartTotalPriceWithoutDiscount}
+              cartTotalPrice={cartTotalPrice}
+              isLoading={isLoading}
+              onBackToCart={handleBackToCart}
+              onConfirmPayment={handleConfirmPayment}
+              disabled={!hasAddress}
+            />
+          </SidebarColumn>
+        </LayoutGrid>
+      </PaymentContainer>
+
+      {user.user_id && (
         <ModalAddress
           isOpen={isAddressModalOpen}
           setIsOpen={setIsAddressModalOpen}
@@ -85,15 +119,6 @@ export function PaymentForm() {
           onSuccess={handleAddressModalSuccess}
         />
       )}
-    </Wrapper>
-  ) : (
-    <LoginWrapper>
-      <LoginTitle>
-        Faça login primeiro para poder continuar com a compra
-      </LoginTitle>
-      <LoginButton onClick={() => router.push("/auth/signIn")}>
-        Fazer Login
-      </LoginButton>
-    </LoginWrapper>
+    </PaymentPage>
   );
 }

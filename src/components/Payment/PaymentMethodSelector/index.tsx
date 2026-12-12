@@ -1,15 +1,21 @@
-import { useState, useEffect } from "react";
-import {
-  CAccordion,
-  CAccordionItem,
-  CAccordionHeader,
-  CAccordionBody,
-} from "@coreui/react";
 import { CardForm } from "../Card";
 import { PixForm } from "../Pix";
 import { User } from "../../../interfaces/IUser";
-import { PaymentCard, PaymentOptions, SelectedBadge } from "./styles";
-import { Title } from "../styles";
+import {
+  SectionCard,
+  SectionHeader,
+  SectionHeading,
+  SectionLink,
+  MethodList,
+  MethodOption,
+  RadioMark,
+  MethodContent,
+  MethodTitleRow,
+  MethodTitle,
+  MethodBadge,
+  MethodDescription,
+  MethodFormPanel,
+} from "./styles";
 
 export type PaymentMethodType = "credit" | "debit" | "pix" | null;
 
@@ -19,95 +25,87 @@ interface PaymentMethodSelectorProps {
   onMethodSelect: (method: PaymentMethodType) => void;
 }
 
+const PAYMENT_METHODS: {
+  id: Exclude<PaymentMethodType, null>;
+  title: string;
+  description: string;
+  badge?: string;
+}[] = [
+  {
+    id: "credit",
+    title: "Cartão de crédito",
+    description: "Parcele em até 12x sem juros no cartão.",
+    badge: "RECOMENDADO",
+  },
+  {
+    id: "debit",
+    title: "Cartão de débito",
+    description: "Pagamento à vista com débito em conta.",
+  },
+  {
+    id: "pix",
+    title: "Pix",
+    description: "Aprovação imediata após o pagamento.",
+  },
+];
+
 export function PaymentMethodSelector({
   user,
   selectedMethod,
   onMethodSelect,
 }: PaymentMethodSelectorProps) {
-  const [activeKey, setActiveKey] = useState<number | null>(null);
-
-  const handleItemClick = (itemKey: number, method: PaymentMethodType) => {
-    if (activeKey === itemKey) {
-      setActiveKey(null);
-      onMethodSelect(null);
-    } else {
-      setActiveKey(itemKey);
-      onMethodSelect(method);
-    }
+  const handleSelect = (method: Exclude<PaymentMethodType, null>) => {
+    onMethodSelect(selectedMethod === method ? null : method);
   };
 
-  useEffect(() => {
-    if (selectedMethod === "credit") {
-      setActiveKey(1);
-    } else if (selectedMethod === "debit") {
-      setActiveKey(2);
-    } else if (selectedMethod === "pix") {
-      setActiveKey(3);
-    }
-  }, [selectedMethod]);
-
   return (
-    <PaymentCard>
-      <Title>Forma de pagamento:</Title>
-      <PaymentOptions>
-        <CAccordion activeItemKey={activeKey}>
-          <CAccordionItem
-            itemKey={1}
-            onClick={() => handleItemClick(1, "credit")}
-          >
-            <CAccordionHeader>
-              <div style={{ display: "flex", alignItems: "center", gap: "8px", width: "100%", marginRight: "10px" }}>
-                <span>Cartão de Crédito</span>
-                {selectedMethod === "credit" && (
-                  <SelectedBadge>✓ Selecionado</SelectedBadge>
-                )}
-              </div>
-            </CAccordionHeader>
-            <CAccordionBody>
-              <CardForm user={user} />
-            </CAccordionBody>
-          </CAccordionItem>
-          <CAccordionItem
-            itemKey={2}
-            onClick={() => handleItemClick(2, "debit")}
-          >
-            <CAccordionHeader>
-              <div style={{
-                display: "flex", alignItems: "center",
-                gap: "8px", width: "100%", marginRight: "15px"
-              }}>
-                <span>Cartão de Débito</span>
-                {selectedMethod === "debit" && (
-                  <SelectedBadge>✓ Selecionado</SelectedBadge>
-                )}
-              </div>
-            </CAccordionHeader>
-            <CAccordionBody>
-              <CardForm user={user} />
-            </CAccordionBody>
-          </CAccordionItem>
-          <CAccordionItem
-            itemKey={3}
-            onClick={() => handleItemClick(3, "pix")}
-          >
-            <CAccordionHeader>
-              <div style={{
-                display: "flex", alignItems: "center",
-                gap: "8px", width: "100%", marginRight: "15px"
-              }}>
-                <span>PIX</span>
-                {selectedMethod === "pix" && (
-                  <SelectedBadge>✓ Selecionado</SelectedBadge>
-                )}
-              </div>
-            </CAccordionHeader>
-            <CAccordionBody>
-              <PixForm />
-            </CAccordionBody>
-          </CAccordionItem>
-        </CAccordion>
-      </PaymentOptions>
-    </PaymentCard>
+    <SectionCard>
+      <SectionHeader>
+        <SectionHeading>Meios de pagamento</SectionHeading>
+        <SectionLink>Escolha uma opção</SectionLink>
+      </SectionHeader>
+
+      <MethodList role="radiogroup" aria-label="Meios de pagamento">
+        {PAYMENT_METHODS.map((method) => {
+          const isSelected = selectedMethod === method.id;
+
+          return (
+            <MethodOption
+              key={method.id}
+              type="button"
+              $selected={isSelected}
+              role="radio"
+              aria-checked={isSelected}
+              onClick={() => handleSelect(method.id)}
+            >
+              <RadioMark $checked={isSelected} aria-hidden />
+              <MethodContent>
+                <MethodTitleRow>
+                  <MethodTitle>{method.title}</MethodTitle>
+                  {method.badge && <MethodBadge>{method.badge}</MethodBadge>}
+                </MethodTitleRow>
+                <MethodDescription>{method.description}</MethodDescription>
+              </MethodContent>
+            </MethodOption>
+          );
+        })}
+      </MethodList>
+
+      {selectedMethod === "credit" && (
+        <MethodFormPanel>
+          <CardForm user={user} />
+        </MethodFormPanel>
+      )}
+      {selectedMethod === "debit" && (
+        <MethodFormPanel>
+          <CardForm user={user} />
+        </MethodFormPanel>
+      )}
+      {selectedMethod === "pix" && (
+        <MethodFormPanel>
+          <PixForm />
+        </MethodFormPanel>
+      )}
+    </SectionCard>
   );
 }
-

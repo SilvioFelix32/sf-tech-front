@@ -107,7 +107,7 @@ export function ProductPurchaseAside({
           <AsideBuyButtonSlot>
             <BuyButton
               product={product}
-              styles={{ height: "30px", minHeight: "30px", width: "100%" }}
+              styles={{ height: "36px", minHeight: "36px", width: "100%" }}
             />
           </AsideBuyButtonSlot>
           <AsideSecondaryButton

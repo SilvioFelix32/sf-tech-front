@@ -42,6 +42,7 @@ export function RelatedProducts({ products }: RelatedProductsProps) {
                 }
                 alt={product.title || "Produto"}
                 fill
+                sizes="(max-width: 769px) 100vw, (max-width: 1025px) 33vw, 20vw"
                 className="related-image"
                 style={{ objectFit: "contain" }}
               />

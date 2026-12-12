@@ -352,24 +352,30 @@ export const AsideQuantityHint = styled.span`
 
 export const AsideBuyButtonSlot = styled.div`
   width: 100%;
-  height: 30px;
-  min-height: 30px;
+  height: 36px;
+  min-height: 36px;
 
   & > div {
     width: 100%;
     height: 100%;
-    min-height: 30px;
+    min-height: 0;
   }
 
   button {
+    box-sizing: border-box;
     height: 100% !important;
-    min-height: 36px !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
     font-size: 0.85rem;
   }
 
   & > div > div {
+    box-sizing: border-box;
+    width: 100%;
     height: 100% !important;
-    min-height: 30px !important;
+    min-height: 0 !important;
+    max-height: 100%;
+    overflow: hidden;
   }
 `;
 

@@ -1,4 +1,3 @@
-import React from "react";
 import Image from "next/image";
 import { BsXLg, BsPlus, BsDash } from "react-icons/bs";
 import { CartItemType } from "../../../interfaces/ICart";
@@ -7,12 +6,14 @@ import { useCart } from "../../../hooks/useCart";
 import {
   CartProductCard,
   ProductImageWrapper,
+  ProductBody,
   ProductInfo,
   ProductTitle,
   ProductSubtitle,
+  ProductAside,
   ProductPrice,
   RemoveButton,
-  QuantitySection,
+  QuantityRow,
   QuantityControls,
   QuantityButton,
   QuantityValue,
@@ -48,41 +49,44 @@ export function CartProductCardComponent({
 
   return (
     <CartProductCard>
-      <div style={{ display: "flex", gap: "1rem", width: "100%" }}>
-        <ProductImageWrapper>
-          <Image
-            src={item.urlBanner || "https://i.imgur.com/2HFGvvT.png"}
-            alt={item.title || "Produto"}
-            fill
-            style={{ objectFit: "contain" }}
-          />
-        </ProductImageWrapper>
+      <ProductImageWrapper>
+        <Image
+          src={item.urlBanner || "https://i.imgur.com/2HFGvvT.png"}
+          alt={item.title || "Produto"}
+          fill
+          sizes="96px"
+          style={{ objectFit: "contain" }}
+        />
+      </ProductImageWrapper>
 
+      <ProductBody>
         <ProductInfo>
           <ProductTitle>{item.title}</ProductTitle>
           {item.subtitle && <ProductSubtitle>{item.subtitle}</ProductSubtitle>}
+          <QuantityRow>
+            <QuantityControls>
+              <QuantityButton type="button" onClick={handleDecrease} aria-label="Diminuir quantidade">
+                <BsDash />
+              </QuantityButton>
+              <QuantityValue>{item.amount}</QuantityValue>
+              <QuantityButton type="button" onClick={handleIncrease} aria-label="Aumentar quantidade">
+                <BsPlus />
+              </QuantityButton>
+            </QuantityControls>
+          </QuantityRow>
         </ProductInfo>
 
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "0.5rem" }}>
-          <RemoveButton onClick={() => onRemove?.(item.product_id)}>
+        <ProductAside>
+          <RemoveButton
+            type="button"
+            onClick={() => onRemove?.(item.product_id)}
+            aria-label="Remover item"
+          >
             <BsXLg />
           </RemoveButton>
           <ProductPrice>R$ {formatPrice(totalPrice)}</ProductPrice>
-        </div>
-      </div>
-
-      <QuantitySection>
-        <QuantityControls>
-          <QuantityButton onClick={handleDecrease}>
-            <BsDash />
-          </QuantityButton>
-          <QuantityValue>{item.amount}</QuantityValue>
-          <QuantityButton onClick={handleIncrease}>
-            <BsPlus />
-          </QuantityButton>
-        </QuantityControls>
-      </QuantitySection>
+        </ProductAside>
+      </ProductBody>
     </CartProductCard>
   );
 }
-

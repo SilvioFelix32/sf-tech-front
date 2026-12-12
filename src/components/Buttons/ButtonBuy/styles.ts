@@ -2,9 +2,11 @@ import styled from "styled-components";
 
 export const Wrapper = styled.div`
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
   width: 100%;
+  height: 100%;
+  min-height: 0;
 `;
 
 export const Button = styled.button`
@@ -31,31 +33,33 @@ export const Button = styled.button`
 export const Content = styled.div`
   box-sizing: border-box;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
   height: 36px;
+  min-height: 0;
   width: 100%;
-
+  overflow: hidden;
   border: solid 1px ${({ theme }) => theme.colors.tertiary};
   border-radius: 6px;
-  transition: all 0.1s linear;
-  transition-duration: 0.3s;
 `;
 
 export const ButtonAdd = styled.button`
+  box-sizing: border-box;
   display: flex;
+  flex: 1 1 0;
   align-items: center;
   justify-content: center;
-  height: 100%;
-  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
   font-size: 0.8rem;
   background: ${({ theme }) => theme.colors.background};
   color: ${({ theme }) => theme.colors.tertiary};
-  border-top-right-radius: 6px;
-  border-bottom-right-radius: 6px;
+  border-top-right-radius: 5px;
+  border-bottom-right-radius: 5px;
   border: none;
-  transition: all 0.1s linear;
-  transition-duration: 0.3s;
+  transition: background-color 0.2s ease, color 0.2s ease;
 
   &:hover {
     color: ${({ theme }) => theme.colors.text};
@@ -64,20 +68,23 @@ export const ButtonAdd = styled.button`
 `;
 
 export const ButtonRemove = styled.button`
+  box-sizing: border-box;
   display: flex;
+  flex: 1 1 0;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
   font-weight: bold;
   font-size: 0.8rem;
   background: ${({ theme }) => theme.colors.background};
   color: ${({ theme }) => theme.colors.tertiary};
-  border-top-left-radius: 6px;
-  border-bottom-left-radius: 6px;
+  border-top-left-radius: 5px;
+  border-bottom-left-radius: 5px;
   border: none;
-  transition: all 0.1s linear;
-  transition-duration: 0.3s;
+  transition: background-color 0.2s ease, color 0.2s ease;
 
   &:hover {
     color: ${({ theme }) => theme.colors.text};
@@ -86,11 +93,15 @@ export const ButtonRemove = styled.button`
 `;
 
 export const Text = styled.div`
+  box-sizing: border-box;
   display: flex;
+  flex: 1 1 0;
   justify-content: center;
   align-items: center;
-  width: 100%;
-  height: 36px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
   font-size: 1rem;
   font-weight: bold;
   color: ${({ theme }) => theme.colors.text};

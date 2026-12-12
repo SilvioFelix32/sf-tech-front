@@ -37,10 +37,9 @@ export const ProductCardContainer = styled.div`
   display: flex;
   flex-direction: column;
   position: relative;
-  flex-shrink: 0;
   width: 100%;
   min-width: 0;
-  height: 27rem;
+  height: 100%;
   margin: 0;
   border-radius: 8px;
   overflow: hidden;
@@ -59,7 +58,7 @@ export const ProductCardContainer = styled.div`
     }
 
     img {
-      transform: scale(1.05);
+      transform: scale(1.04);
     }
   }
 
@@ -68,28 +67,23 @@ export const ProductCardContainer = styled.div`
 
     &:hover {
       transform: none;
-    }
-  }
 
-  @media (min-width: 768px) and (max-width: 1280px) {
-    height: 25.2rem;
+      img {
+        transform: none;
+      }
+    }
   }
 `;
 
 export const ProductImageWrapper = styled.div`
   position: relative;
   width: 100%;
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  aspect-ratio: 4 / 3;
+  flex-shrink: 0;
   overflow: hidden;
   background-color: ${({ theme }) => theme.colors.background};
 
   img {
-    width: 100%;
-    height: 100%;
     object-fit: cover;
     transition: transform 0.3s ease;
   }
@@ -103,11 +97,13 @@ export const ProductImageWrapper = styled.div`
 
 export const ProductInfoContainer = styled.div`
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
-  padding: 16px;
+  gap: 6px;
+  padding: 12px 14px 8px;
   width: 100%;
+  min-height: 0;
 `;
 
 export const ProductPrices = styled.div`
@@ -163,6 +159,9 @@ export const ProductPriceContainer = styled.div`
   flex-direction: column;
   justify-content: flex-start;
   text-align: left;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 4px;
 `;
 
 export const ProductDescription = styled.div``;
@@ -170,12 +169,21 @@ export const ProductDescription = styled.div``;
 export const ProductTitle = styled.p`
   color: ${({ theme }) => theme.colors.text};
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.3;
   text-align: left;
   margin: 0;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  min-height: calc(0.95rem * 1.3 * 2);
 
   @media (min-width: 768px) and (max-width: 1280px) {
-    font-size: 0.8rem;
+    font-size: 0.85rem;
+    min-height: calc(0.85rem * 1.3 * 2);
   }
 `;
 
@@ -183,18 +191,22 @@ export const ProductDescriptionText = styled.p`
   color: ${({ theme }) => theme.colors.text};
   margin: 0;
   text-align: left;
-  font-size: 1rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
   font-weight: 400;
-  min-height: 2.5rem;
+  width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   white-space: normal;
+  min-height: calc(0.8rem * 1.35 * 2);
+  opacity: 0.85;
 
   @media (min-width: 768px) and (max-width: 1280px) {
-    font-size: 0.7rem;
+    font-size: 0.72rem;
+    min-height: calc(0.72rem * 1.35 * 2);
   }
 `;
 
@@ -212,7 +224,8 @@ export const ProductPriceText = styled.p`
 
 export const ProductCardFooter = styled.div`
   width: 100%;
-  padding: 0 16px 16px;
+  flex-shrink: 0;
+  padding: 0 14px 14px;
 
   button {
     width: 100%;

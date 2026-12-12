@@ -33,6 +33,7 @@ const ProductCardItem = ({
   isFavorite,
   onToggleFavorite,
   onNavigateToDetails,
+  priorityImage = false,
 }: IProductCardItemProps) => {
   const userIsAuthenticated = useCan({ role: ["USER", "ADMIN", "MASTER"] });
   const hasDiscount = product.discount > 0;
@@ -53,11 +54,13 @@ const ProductCardItem = ({
           src={
             product.urlBanner ? product.urlBanner : "https://i.imgur.com/2HFGvvT.png"
           }
-          alt={product?.title}
-          width="200"
-          height="200"
-          priority
-          style={{ objectFit: "contain" }}
+          alt={product?.title ?? "Produto"}
+          fill
+          sizes="(max-width: 700px) 100vw, (max-width: 1200px) 50vw, 25vw"
+          quality={85}
+          priority={priorityImage}
+          loading={priorityImage ? "eager" : "lazy"}
+          style={{ objectFit: "cover" }}
         />
         {discountPercentage > 0 && (
           <DiscountBadge>-{discountPercentage}%</DiscountBadge>
@@ -91,7 +94,7 @@ const ProductCardItem = ({
               {formatPrice(product?.price)}
             </ProductPriceText>
           )}
-          <ProductPriceText style={{ fontSize: "1.5rem" }}>
+          <ProductPriceText style={{ fontSize: "1.25rem", lineHeight: 1.2 }}>
             Por R$
             {formatPrice(product?.price - product?.discount)}
           </ProductPriceText>
@@ -117,17 +120,16 @@ export const ProductList = memo(({ isSelected }: IProductListProps) => {
   return filteredProducts && filteredProducts.length > 0 ? (
     <ProductListContainer>
       <ProductGrid>
-        {filteredProducts.map((product: IProduct) => {
-          return (
-            <ProductCardItem
-              key={product.product_id}
-              product={product}
-              isFavorite={isFavorite(product.product_id)}
-              onToggleFavorite={() => toggleFavorite(product)}
-              onNavigateToDetails={() => navigateToDetails(product.product_id)}
-            />
-          );
-        })}
+        {filteredProducts.map((product: IProduct, index: number) => (
+          <ProductCardItem
+            key={product.product_id}
+            product={product}
+            isFavorite={isFavorite(product.product_id)}
+            onToggleFavorite={() => toggleFavorite(product)}
+            onNavigateToDetails={() => navigateToDetails(product.product_id)}
+            priorityImage={index < 4}
+          />
+        ))}
       </ProductGrid>
 
       {hasMore && (

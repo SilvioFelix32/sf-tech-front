@@ -1,122 +1,139 @@
 import styled from "styled-components";
 
-export const SidebarCard = styled.div`
-  background-color: ${({ theme }) => theme.colors.background};
-  border: 1px solid ${({ theme }) => theme.colors.tertiary};
-  border-radius: 8px;
-  padding: 24px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  display: flex;
-  flex-direction: column;
-  min-height: 200px;
-`;
-
-export const SummaryTitle = styled.h3`
-  color: ${({ theme }) => theme.colors.tertiary};
-  font-size: 1.2rem;
-  font-weight: 600;
-  margin: 0 0 16px 0;
-`;
-
-export const PurchaseDetailsCard = styled(SidebarCard)`
-  margin-top: 24px;
-`;
-
-export const CartItemWrapper = styled.div`
-  display: flex;
-  gap: 12px;
+export const SummaryCard = styled.aside`
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  padding: 20px 24px;
   width: 100%;
-  margin-bottom: 16px;
 
-  &:last-child {
-    margin-bottom: 0;
+  @media (min-width: 1024px) {
+    position: sticky;
+    top: 16px;
   }
 `;
 
-export const CartItemImage = styled.div`
-  position: relative;
-  width: 64px;
-  height: 64px;
-  flex-shrink: 0;
-  background-color: ${({ theme }) => theme.colors.background};
-  border: 1px solid ${({ theme }) => theme.colors.tertiary};
-  border-radius: 6px;
-  overflow: hidden;
+export const SummaryTitle = styled.h2`
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: ${({ theme }) => theme.colors.text};
 `;
 
-export const CartItemContent = styled.div`
+export const SummaryRows = styled.div`
   display: flex;
   flex-direction: column;
-  flex: 1;
-  min-width: 0;
-`;
-
-export const CartItemName = styled.p`
-  color: ${({ theme }) => theme.colors.tertiary};
-  font-size: 0.875rem;
-  font-weight: 500;
-  margin: 0 0 4px 0;
-  line-height: 1.4;
-`;
-
-export const CartItemPrice = styled.p`
-  color: ${({ theme }) => theme.colors.tertiary};
-  font-size: 0.875rem;
-  font-weight: 700;
-  margin: 0;
-`;
-
-export const SummarySection = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 10px;
 `;
 
 export const DetailRow = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 8px 0;
+  gap: 12px;
 `;
 
-export const DetailLabel = styled.span<{ $isTeal?: boolean }>`
-  color: ${({ $isTeal, theme }) => 
-    $isTeal ? theme.colors.tertiary : "#4A5568"};
+export const DetailLabel = styled.span`
   font-size: 0.875rem;
-  font-weight: 400;
+  color: ${({ theme }) => theme.colors.text};
 `;
 
-export const DetailValue = styled.span<{ $isTeal?: boolean; $isBold?: boolean }>`
-  color: ${({ $isTeal, theme }) => 
-    $isTeal ? theme.colors.tertiary : "#2D3748"};
+export const DetailValue = styled.span<{ $success?: boolean; $strike?: boolean }>`
   font-size: 0.875rem;
-  font-weight: ${({ $isBold }) => $isBold ? 700 : 600};
+  font-weight: 600;
+  color: ${({ $success, theme }) => ($success ? "#00a650" : theme.colors.text)};
+  text-decoration: ${({ $strike }) => ($strike ? "line-through" : "none")};
+  opacity: ${({ $strike }) => ($strike ? 0.5 : 1)};
 `;
 
-export const Divider = styled.div`
-  height: 1px;
-  background-color: #E2E8F0;
+export const CouponLink = styled.button`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 4px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: ${({ theme }) => theme.colors.tertiary};
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+`;
+
+export const Divider = styled.hr`
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
   margin: 16px 0;
 `;
 
-export const TotalSection = styled.div`
+export const TotalBlock = styled.div`
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 0;
-  margin-bottom: 24px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  margin-bottom: 12px;
 `;
 
-export const TotalLabel = styled.span`
-  color: ${({ theme }) => theme.colors.tertiary};
-  font-size: 1.125rem;
-  font-weight: 700;
+export const TotalStrike = styled.span`
+  font-size: 0.8rem;
+  color: ${({ theme }) => theme.colors.text};
+  opacity: 0.55;
+  text-decoration: line-through;
 `;
 
 export const TotalValue = styled.span`
-  color: ${({ theme }) => theme.colors.tertiary};
-  font-size: 1.125rem;
-  font-weight: 700;
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 1;
+  color: ${({ theme }) => theme.colors.text};
 `;
 
+export const SavingsText = styled.p`
+  margin: 0 0 20px;
+  text-align: right;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #00a650;
+`;
+
+export const PrimaryButton = styled.button`
+  width: 100%;
+  height: 48px;
+  border: none;
+  border-radius: 6px;
+  background: ${({ theme }) => theme.colors.tertiary};
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+
+  &:hover:not(:disabled) {
+    filter: brightness(0.95);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+`;
+
+export const SecondaryLink = styled.button`
+  width: 100%;
+  margin-top: 12px;
+  padding: 8px;
+  border: none;
+  background: none;
+  color: ${({ theme }) => theme.colors.tertiary};
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+`;

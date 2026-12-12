@@ -82,7 +82,7 @@ export function BuyButton({ product, styles }: ButtonProps) {
           >
             -
           </ButtonRemove>
-          <Text style={sizes.height != null ? { height: sizes.height } : undefined}>
+          <Text>
             {cartItems.find(
               (cartItem: CartItemType) =>
                 cartItem.product_id === product.product_id

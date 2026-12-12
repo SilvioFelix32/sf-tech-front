@@ -1,23 +1,20 @@
-import { PageLayout } from "../components";
+import { NavHeader, Header, Footer } from "../components";
 import { PaymentForm } from "../components/Payment";
+import { Theme } from "../styles/components";
 
 export default function Payment() {
   return (
-    <PageLayout
-      showSignInButton={true}
-      showCartButton={false}
-      showFavoritesButton={true}
-      showAdminButton={false}
-      showSearchBar={false}
-      wrapperWidth="80%"
-      contentProps={{
-        direction: "column",
-        align: "flex-start",
-        justify: "flex-start",
-        padding: "20px",
-      }}
-    >
+    <Theme height="auto">
+      <NavHeader />
+      <Header
+        showSignInButton={true}
+        showCartButton={false}
+        showFavoritesButton={true}
+        showAdminButton={false}
+        showSearchBar={false}
+      />
       <PaymentForm />
-    </PageLayout>
+      <Footer />
+    </Theme>
   );
 }
