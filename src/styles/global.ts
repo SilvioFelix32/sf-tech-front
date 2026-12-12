@@ -1,4 +1,5 @@
 import { createGlobalStyle } from "styled-components";
+import { breakpointValues } from "./themes/breakpoints";
 
 export const GlobalStyles = createGlobalStyle`
     * {
@@ -82,12 +83,43 @@ export const GlobalStyles = createGlobalStyle`
     }
 
     .customOverlay {
-    backdrop-filter: blur(4px);
-}
+        backdrop-filter: blur(4px);
+        padding: 0;
+    }
 
 .customModal {
     padding: 0;
     border-radius: 8px;
+    max-height: calc(100vh - 48px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+@media (max-width: ${breakpointValues.lg - 1}px) {
+    .react-modal-overlay {
+        align-items: flex-end;
+        justify-content: center;
+    }
+
+    .customModal {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100%;
+        max-height: 100vh;
+        margin: 0 !important;
+        border-radius: 0;
+    }
+
+    .react-modal-close,
+    .react-responsive-modal-closeButton {
+        min-width: 44px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px;
+    }
 }
     
 `;

@@ -1,8 +1,10 @@
-import { CSSProperties, memo } from "react";
+import { CSSProperties, memo, useState } from "react";
 import Image from "next/image";
 import { useCan } from "../../hooks/useCan";
 import { BiStore } from "react-icons/bi";
+import { HiMenu } from "react-icons/hi";
 import { SearchBar } from "../SearchBar";
+import { Drawer } from "../Drawer";
 import { useRouter } from "next/router";
 import {
   CartButton,
@@ -10,15 +12,18 @@ import {
   SignInButton,
   ThemeToggle,
 } from "../Buttons";
-//styles
 import {
   HeaderWrapper,
   HeaderContent,
   DesktopLogoButton,
   MobileLogoButton,
   HeaderActions,
+  DesktopHeaderActions,
+  MobileMenuButton,
   AdminButton,
   LogoText,
+  MobileMenuActions,
+  MobileMenuSearch,
 } from "./styles";
 
 interface HeaderProps {
@@ -39,13 +44,16 @@ export const Header = memo(function Header({
   styles,
 }: HeaderProps) {
   const router = useRouter();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const userHasAdminPermissions = useCan({ role: ["ADMIN", "MASTER"] });
   const userIsAuthenticated = useCan({ role: ["USER", "ADMIN", "MASTER"] });
+
+  const handleCloseMobileMenu = () => setIsMobileMenuOpen(false);
 
   return (
     <HeaderWrapper>
       <HeaderContent style={styles}>
-        <DesktopLogoButton 
+        <DesktopLogoButton
           onClick={() => router.push("/")}
           aria-label="Voltar para a página inicial"
           title="Voltar para a página inicial"
@@ -59,7 +67,7 @@ export const Header = memo(function Header({
           />
           <LogoText>Home</LogoText>
         </DesktopLogoButton>
-        <MobileLogoButton 
+        <MobileLogoButton
           onClick={() => router.push("/")}
           aria-label="Voltar para a página inicial"
           title="Voltar para a página inicial"
@@ -71,9 +79,46 @@ export const Header = memo(function Header({
             height={60}
           />
         </MobileLogoButton>
-        {showSearchBar && <SearchBar />}
-        <ThemeToggle styles={{ marginLeft: "auto" }} />
-        <HeaderActions>
+        {showSearchBar && (
+          <DesktopHeaderActions>
+            <SearchBar layout="inline" />
+          </DesktopHeaderActions>
+        )}
+        <DesktopHeaderActions>
+          <ThemeToggle />
+          <HeaderActions>
+            {showSignInButton && <SignInButton />}
+            {userIsAuthenticated && showFavoritesButton && <FavoritesButton />}
+            {showCartButton && <CartButton />}
+            {userHasAdminPermissions && showAdminButton && (
+              <AdminButton onClick={() => router.push("/admin")}>
+                <BiStore />
+              </AdminButton>
+            )}
+          </HeaderActions>
+        </DesktopHeaderActions>
+        <MobileMenuButton
+          type="button"
+          onClick={() => setIsMobileMenuOpen(true)}
+          aria-label="Abrir menu"
+          aria-expanded={isMobileMenuOpen}
+        >
+          <HiMenu />
+        </MobileMenuButton>
+      </HeaderContent>
+      <Drawer
+        open={isMobileMenuOpen}
+        onClose={handleCloseMobileMenu}
+        title="Menu"
+        side="right"
+      >
+        {showSearchBar && (
+          <MobileMenuSearch>
+            <SearchBar layout="stacked" />
+          </MobileMenuSearch>
+        )}
+        <MobileMenuActions>
+          <ThemeToggle />
           {showSignInButton && <SignInButton />}
           {userIsAuthenticated && showFavoritesButton && <FavoritesButton />}
           {showCartButton && <CartButton />}
@@ -82,8 +127,8 @@ export const Header = memo(function Header({
               <BiStore />
             </AdminButton>
           )}
-        </HeaderActions>
-      </HeaderContent>
+        </MobileMenuActions>
+      </Drawer>
     </HeaderWrapper>
   );
 });

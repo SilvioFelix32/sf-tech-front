@@ -1,24 +1,28 @@
 import { BiSearch } from "react-icons/bi";
 import { ProductFilterContext } from "../../context";
 import { useContext } from "react";
-//styles
 import { Wrapper, SearchInput, InputContainer } from "./styles";
 
-export function SearchBar() {
+interface SearchBarProps {
+  layout?: "inline" | "stacked";
+}
+
+export function SearchBar({ layout = "inline" }: SearchBarProps) {
   const {
     setSearchTerm,
     state: { searchTerm },
   } = useContext(ProductFilterContext);
 
   return (
-    <Wrapper>
+    <Wrapper $layout={layout}>
       <InputContainer>
-        <BiSearch />
+        <BiSearch aria-hidden />
         <SearchInput
           placeholder="Buscar produtos..."
-          type="text"
+          type="search"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
+          aria-label="Buscar produtos"
         />
       </InputContainer>
     </Wrapper>

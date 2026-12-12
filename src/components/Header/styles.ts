@@ -1,4 +1,6 @@
 import styled from "styled-components";
+import { touchTargetMinPx } from "../../styles/themes/breakpoints";
+import { screenFromLg } from "../../styles/media";
 
 export const HeaderWrapper = styled.header`
   display: flex;
@@ -12,34 +14,28 @@ export const HeaderWrapper = styled.header`
 `;
 
 export const HeaderContent = styled.div`
-  width: 82%;
-  height: 80px;
-  padding: 10px 20px;
+  width: 100%;
+  max-width: 100%;
+  min-height: 64px;
+  padding: 8px 16px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 12px;
+  box-sizing: border-box;
 
-  > svg {
-    color: ${({ theme }) => theme.colors.secondary};
-    width: 30px;
-    height: 30px;
-    cursor: pointer;
+  @media ${screenFromLg} {
 
-    &:hover {
-      color: ${({ theme }) => theme.colors.tertiary};
+    width: 80%;
+    max-width: 1400px;
+    min-height: 80px;
+    padding: 10px 20px;
+    justify-content: space-between;
     }
-  }
-
-  @media (min-width: 768px) and (max-width: 1280px) {
-    width: 81.6%;
-  }
-  @media (min-width: 1281px) and (max-width: 2560px) {
-    width: 79.9%;
-  }
 `;
 
 export const DesktopLogoButton = styled.button`
-  display: flex;
+  display: none;
   align-items: center;
   gap: 8px;
   border: none;
@@ -49,6 +45,7 @@ export const DesktopLogoButton = styled.button`
   transition: opacity 0.2s ease, transform 0.2s ease;
   padding: 4px;
   border-radius: 4px;
+  flex-shrink: 0;
 
   &:hover {
     opacity: 0.85;
@@ -59,18 +56,14 @@ export const DesktopLogoButton = styled.button`
     transform: scale(0.98);
   }
 
-  > image {
-    width: 100%;
-    height: 100%;
-  }
+  @media ${screenFromLg} {
 
-  @media (max-width: 764px) {
-    display: none;
-  }
+    display: flex;
+    }
 `;
 
 export const MobileLogoButton = styled.button`
-  display: none;
+  display: flex;
   align-items: center;
   border: none;
   outline: none;
@@ -79,6 +72,10 @@ export const MobileLogoButton = styled.button`
   transition: opacity 0.2s ease, transform 0.2s ease;
   padding: 4px;
   border-radius: 4px;
+  flex-shrink: 0;
+  min-width: ${touchTargetMinPx}px;
+  min-height: ${touchTargetMinPx}px;
+  justify-content: center;
 
   &:hover {
     opacity: 0.85;
@@ -89,14 +86,10 @@ export const MobileLogoButton = styled.button`
     transform: scale(0.95);
   }
 
-  > image {
-    width: 100%;
-    height: 100%;
-  }
+  @media ${screenFromLg} {
 
-  @media (max-width: 720px) {
-    display: flex;
-  }
+    display: none;
+    }
 `;
 
 export const LogoText = styled.span`
@@ -118,13 +111,75 @@ export const Text = styled.p`
   font-size: 0.8rem;
 `;
 
+export const DesktopHeaderActions = styled.div`
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+
+  @media ${screenFromLg} {
+
+    display: flex;
+    }
+`;
+
 export const HeaderActions = styled.div`
   display: flex;
+  align-items: center;
+  gap: 4px;
+`;
+
+export const MobileMenuButton = styled.button`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  min-width: ${touchTargetMinPx}px;
+  min-height: ${touchTargetMinPx}px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: ${({ theme }) => theme.colors.primary};
+  background: transparent;
+
+  svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  &:hover {
+    filter: brightness(0.95);
+  }
+
+  @media ${screenFromLg} {
+
+    display: none;
+    }
+`;
+
+export const MobileMenuSearch = styled.div`
+  margin-bottom: 16px;
+`;
+
+export const MobileMenuActions = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+
+  button {
+    min-height: ${touchTargetMinPx}px;
+    justify-content: flex-start;
+  }
 `;
 
 export const AdminButton = styled.button`
   display: flex;
-  height: 50px;
+  align-items: center;
+  justify-content: center;
+  min-width: ${touchTargetMinPx}px;
+  min-height: ${touchTargetMinPx}px;
   padding: 10px;
   color: ${({ theme }) => theme.colors.primary};
   background-color: ${({ theme }) => theme.colors.tertiary};

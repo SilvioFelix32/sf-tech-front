@@ -144,9 +144,7 @@ export const Description = styled.p`
   -webkit-box-orient: vertical;
   white-space: normal;
 
-  @media (min-width: 768px) and (max-width: 1280px) {
-    font-size: 0.7rem;
-  }
+  font-size: 0.9rem;
 `;
 
 export const Button = styled.button`

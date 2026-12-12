@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { Theme } from "../components/Theme";
+import { screenFromLg } from "../../styles/media";
 
 const PRODUCT_CANVAS_LIGHT = "#F5F5F5";
 
@@ -9,11 +10,19 @@ export const ProductPageTheme = styled(Theme)`
 `;
 
 export const Container = styled.div`
-  width: 78.2%;
-  max-width: 1003px;
+  width: 100%;
+  max-width: 100%;
   margin: 0 auto;
-  padding: 1rem 1rem 2.5rem;
+  padding: 1rem 16px 2.5rem;
   background: transparent;
+  box-sizing: border-box;
+
+  @media ${screenFromLg} {
+
+    width: 78.2%;
+    max-width: 1003px;
+    padding: 1rem 1rem 2.5rem;
+    }
 `;
 
 export const Breadcrumb = styled.nav`
@@ -55,10 +64,11 @@ export const ProductSection = styled.div`
   gap: 1.5rem;
   align-items: start;
 
-  @media (min-width: 1024px) {
+  @media ${screenFromLg} {
+
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) 280px;
     gap: 1.25rem 1.5rem;
-  }
+    }
 `;
 
 export const ProductDetailsColumn = styled.div`
@@ -81,9 +91,10 @@ export const ImageGalleryRow = styled.div`
   width: 100%;
   min-height: 280px;
 
-  @media (min-width: 1024px) {
+  @media ${screenFromLg} {
+
     min-height: 380px;
-  }
+    }
 `;
 
 export const ThumbnailColumn = styled.div`
@@ -93,9 +104,10 @@ export const ThumbnailColumn = styled.div`
   width: 56px;
   flex-shrink: 0;
 
-  @media (min-width: 768px) {
+  @media ${screenFromLg} {
+
     display: flex;
-  }
+    }
 `;
 
 export const MainImage = styled.div`
@@ -117,9 +129,10 @@ export const MainImage = styled.div`
     object-fit: contain;
   }
 
-  @media (min-width: 1024px) {
+  @media ${screenFromLg} {
+
     min-height: 360px;
-  }
+    }
 `;
 
 export const DiscountBadge = styled.div`
@@ -189,9 +202,10 @@ export const Title = styled.h1`
   line-height: 1.35;
   margin: 0;
 
-  @media (min-width: 768px) {
+  @media ${screenFromLg} {
+
     font-size: 1.5rem;
-  }
+    }
 `;
 
 export const RatingContainer = styled.div`
@@ -258,11 +272,12 @@ export const PurchaseAside = styled.aside`
   width: 100%;
   min-width: 0;
 
-  @media (min-width: 1024px) {
+  @media ${screenFromLg} {
+
     position: sticky;
     top: 96px;
     align-self: start;
-  }
+    }
 `;
 
 export const PurchaseAsideCard = styled.div`
@@ -745,13 +760,10 @@ export const RelatedProductsGrid = styled.div`
   gap: 1rem;
   grid-template-columns: 1fr;
 
-  @media (min-width: 769px) and (max-width: 1024px) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+  @media ${screenFromLg} {
 
-  @media (min-width: 1025px) {
     grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
+    }
 `;
 
 export const RelatedProductCard = styled.div`
@@ -865,10 +877,6 @@ export const Text = styled.p`
   font-size: 0.8rem;
   margin: 2px;
   text-transform: capitalize;
-
-  @media (min-width: 768px) and (max-width: 1280px) {
-    font-size: 0.7rem;
-  }
 `;
 
 export const Button = styled.button`

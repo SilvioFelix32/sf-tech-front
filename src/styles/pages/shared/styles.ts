@@ -1,4 +1,5 @@
 import styled, { css } from "styled-components";
+import { breakpointValues } from "../../themes/breakpoints";
 
 interface PageWrapperProps {
   width?: string;
@@ -7,22 +8,23 @@ interface PageWrapperProps {
 }
 
 export const PageWrapper = styled.div<PageWrapperProps>`
-  width: ${({ width }) => width || "80%"};
+  width: ${({ width }) => width || "100%"};
+  max-width: 100%;
   margin: 0 auto;
   position: relative;
   background-color: ${({ theme }) => theme.colors.background};
-  padding: ${({ padding }) => padding || "0"};
+  padding: ${({ padding }) => padding || "0 16px"};
   min-height: calc(100vh - 140px);
   flex: 1;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  box-sizing: border-box;
 
-  @media (min-width: 768px) and (max-width: 1280px) {
-    width: ${({ width }) => width || "85%"};
-  }
-  @media (min-width: 1281px) and (max-width: 2560px) {
+  @media (min-width: ${breakpointValues.lg}px) {
     width: ${({ width }) => width || "80%"};
+    padding: ${({ padding }) => padding || "0"};
+    max-width: 1400px;
   }
 `;
 
@@ -41,21 +43,18 @@ export const PageContent = styled.div<PageContentProps>`
   min-height: ${({ minHeight }) => minHeight || "auto"};
   height: ${({ height, minHeight }) => height || (minHeight ? "100%" : "auto")};
   flex: ${({ minHeight, height }) => (minHeight || height ? "1" : "0 1 auto")};
-  padding: ${({ padding }) => padding || "10px"};
+  padding: ${({ padding }) => padding || "10px 0"};
   display: flex;
-  flex-direction: ${({ direction }) => direction || "row"};
-  align-items: ${({ align }) => align || "flex-start"};
+  flex-direction: column;
+  align-items: stretch;
   justify-content: ${({ justify }) => justify || "flex-start"};
   overflow: ${({ minHeight, height }) => (minHeight || height ? "hidden" : "visible")};
+  box-sizing: border-box;
 
-  @media screen and (max-width: 1200px) {
-    ${({ direction }) =>
-      direction !== "column" &&
-      css`
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-      `}
+  @media (min-width: ${breakpointValues.lg}px) {
+    flex-direction: ${({ direction }) => direction || "row"};
+    align-items: ${({ align }) => align || "flex-start"};
+    padding: ${({ padding }) => padding || "10px"};
   }
 `;
 
@@ -109,7 +108,8 @@ export const PageButton = styled.button<PageButtonProps>`
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 36px;
+  min-height: 44px;
+  height: auto;
   width: ${({ fullWidth }) => (fullWidth ? "100%" : "auto")};
   padding: 8px 16px;
   border-radius: 6px;

@@ -1,38 +1,63 @@
 import styled from "styled-components";
+import { touchTargetMinPx } from "../../../styles/themes/breakpoints";
+import { screenFromLg, screenUntilLg } from "../../../styles/media";
 
 export const Wrapper = styled.div`
   display: flex;
   flex-direction: column;
   height: 100%;
-  width: 800px;
+  width: 100%;
+  max-width: 100vw;
+  max-height: 100vh;
   padding: 10px;
   background-color: ${({ theme }) => theme.colors.background};
+  box-sizing: border-box;
+
+  @media ${screenFromLg} {
+
+    width: 800px;
+    max-width: 90vw;
+    max-height: calc(100vh - 48px);
+    }
 `;
 
 export const FavoriteItems = styled.div`
   display: flex;
   width: 100%;
-  height: 100%;
+  flex: 1;
+  min-height: 0;
   margin: 5px;
   padding: 10px;
   flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
+  justify-content: flex-start;
+  align-items: stretch;
   border-radius: 8px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 `;
+
 export const Product = styled.div`
   display: flex;
   width: 100%;
-  padding: 10px;
+  padding: 10px 4px;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
   border-bottom: solid 1px ${({ theme }) => theme.colors.tertiary};
 
   .image {
-    width: 90px;
-    height: 90px;
+    width: 64px;
+    height: 64px;
     border-radius: 100%;
+    flex-shrink: 0;
   }
+
+  @media ${screenUntilLg} {
+
+    flex-direction: column;
+    align-items: flex-start;
+    }
 `;
 
 export const ProductQuantity = styled.div`
@@ -40,61 +65,56 @@ export const ProductQuantity = styled.div`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-
-  @media screen and (max-width: 1200px) {
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-  }
 `;
 
 export const ProductContent = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: start;
-  min-width: 120px;
+  align-items: flex-start;
+  min-width: 0;
+  width: 100%;
 
-  @media screen and (max-width: 1200px) {
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-  }
+  @media ${screenFromLg} {
+
+    min-width: 120px;
+    }
 `;
 
 export const ProductDescription = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: start;
-  max-width: 250px;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 100%;
 
-  @media screen and (max-width: 1200px) {
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-  }
+  @media ${screenFromLg} {
+
+    max-width: 250px;
+    }
 `;
 
 export const ProductValue = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  min-width: 100px;
+  min-width: 0;
+  width: auto;
 
-  @media screen and (max-width: 1200px) {
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-  }
+  @media ${screenFromLg} {
+
+    min-width: 100px;
+    }
 `;
 
 export const Button = styled.button`
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 40px;
-  margin: 15px;
+  min-width: ${touchTargetMinPx}px;
+  min-height: ${touchTargetMinPx}px;
+  margin: 8px;
   padding: 10px;
   border-radius: 8px;
   color: ${({ theme }) => theme.colors.text};
@@ -119,20 +139,15 @@ export const Description = styled.p`
   color: ${({ theme }) => theme.colors.tertiary};
   text-transform: capitalize;
   margin: 0;
-  text-align: center;
-  font-size: 1rem;
+  text-align: left;
+  font-size: 0.9rem;
   font-weight: 400;
-  height: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   white-space: normal;
-
-  @media (min-width: 768px) and (max-width: 1280px) {
-    font-size: 0.7rem;
-  }
 `;
 
 export const Title = styled.h1`

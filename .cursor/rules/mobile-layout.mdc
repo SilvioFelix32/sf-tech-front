@@ -1,0 +1,53 @@
+---
+description: Breakpoints, drawer e modais mobile-first no recorte loja/produto/conta
+globs: src/components/Header/**,src/components/Drawer/**,src/components/NavHeader/**,src/components/Modals/Cart/**,src/components/Modals/Favorite/**,src/components/Modals/Initial/**,src/styles/**
+alwaysApply: false
+---
+
+# Mobile-first (recorte usuário final)
+
+## Breakpoints (fonte única)
+
+Use `src/styles/themes/breakpoints.ts` e helpers em `src/styles/media.ts`:
+
+| Token | px | Uso |
+|-------|-----|-----|
+| sm | 640 | ajustes finos |
+| md | 768 | — |
+| lg | 1024 | **desktop enhancement** (D3: abaixo de lg = layout mobile/tablet) |
+| xl | 1280 | layouts amplos |
+
+Padrão CSS:
+
+```text
+Base (default) → mobile
+min-width lg   → desktop
+```
+
+Em styled-components, prefira `@media ${screenFromLg} { ... }` e `@media ${screenUntilLg} { ... }` importados de `src/styles/media.ts`. Não use literais `764`, `1025`, `1200` no recorte.
+
+Touch target mínimo: `touchTargetMinPx` (44).
+
+## Drawer (`src/components/Drawer`)
+
+Contrato para filtros (card 01) e sidebar conta (card 03):
+
+- Props: `open`, `onClose`, `title?`, `children`, `side?` (`left` | `right` | `bottom`)
+- Fechar: backdrop, botão, tecla Escape
+- Não implementar filtros/conta neste componente — só o shell reutilizável
+
+## Header
+
+- Abaixo de `lg`: logo + hamburger; busca e ações no `Drawer` lateral
+- A partir de `lg`: layout desktop (busca inline, ações visíveis)
+- Sem bottom navigation
+
+## Modais loja (Cart, Favorite, Initial)
+
+- Manter props/API dos modais
+- Abaixo de `lg`: fullscreen via `.customModal` em `global.ts`; conteúdo com scroll interno
+
+## PageWrapper
+
+- Mobile: `width 100%`, padding horizontal 16px
+- Desktop (`fromLg`): largura percentual herdada (ex. 80%)

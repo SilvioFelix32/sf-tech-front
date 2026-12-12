@@ -1,5 +1,7 @@
 import styled from "styled-components";
 import { PageContent } from "../../pages/shared";
+import { touchTargetMinPx } from "../../themes/breakpoints";
+import { screenFromLg, screenUntilLg } from "../../../styles/media";
 
 export const AccountContent = styled(PageContent)`
   margin: 24px 0;
@@ -17,10 +19,16 @@ export const AccountTabsContainer = styled.div`
 
 export const AccountTabsList = styled.div`
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   width: 100%;
-  gap: 0;
+  gap: 4px;
   border-radius: 8px;
+
+  @media ${screenFromLg} {
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    }
   padding: 4px;
   background-color: ${({ theme }) => theme.colors.background};
     box-shadow: 4px 0 8px -4px rgba(0, 0, 0, 0.24),
@@ -35,6 +43,7 @@ export const AccountTabButton = styled.button<AccountTabButtonProps>`
   border: none;
   border-radius: 8px;
   padding: 8px 16px;
+  min-height: ${touchTargetMinPx}px;
   font-size: 0.9rem;
   font-weight: 500;
   cursor: pointer;
@@ -60,9 +69,10 @@ export const AccountFormGrid = styled.div`
   gap: 24px;
   width: 100%;
 
-  @media (max-width: 768px) {
+  @media ${screenUntilLg} {
+
     grid-template-columns: 1fr;
-  }
+    }
 `;
 
 export const AccountField = styled.div`
