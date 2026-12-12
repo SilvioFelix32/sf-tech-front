@@ -2,7 +2,7 @@ import axios from "axios";
 import { environment } from "../config/environment";
 import { logger } from "../utils/logger";
 
-const { stage, localBaseURL, baseURL, salesBaseURL } = environment;
+const { stage, localBaseURL, salesBaseURL } = environment;
 
 const normalizedStage = stage?.trim().toLowerCase();
 
@@ -20,10 +20,7 @@ if (normalizedStage === "local") {
   }
   resolvedBaseURL = localBaseURL;
 } else {
-  if (!baseURL) {
-    throw new Error("NEXT_PUBLIC_BASE_URL is required for remote stage");
-  }
-  resolvedBaseURL = baseURL;
+  resolvedBaseURL = "/v1";
 }
 
 logger.info("ApiService.initialize() - Base URL resolved", {
@@ -37,10 +34,10 @@ const api = axios.create({
 
 let resolvedSalesBaseURL = "";
 
-if (salesBaseURL) {
-  resolvedSalesBaseURL = salesBaseURL;
+if (normalizedStage === "local") {
+  resolvedSalesBaseURL = salesBaseURL ?? resolvedBaseURL;
 } else {
-  resolvedSalesBaseURL = resolvedBaseURL;
+  resolvedSalesBaseURL = "/sales-api";
 }
 
 logger.info("ApiService.initialize() - Sales base URL resolved", {

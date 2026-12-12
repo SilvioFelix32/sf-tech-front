@@ -1,5 +1,10 @@
 /** @type {import('next').NextConfig} */
 
+const backendOrigin =
+  process.env.BACKEND_ORIGIN ?? "https://sf-tech-back.onrender.com";
+const salesApiOrigin =
+  process.env.SALES_API_ORIGIN ?? "https://sf-tech-sales-api.onrender.com";
+
 const nextConfig = {
   reactStrictMode: true,
   images: {
@@ -34,6 +39,19 @@ const nextConfig = {
         ]
       }
     ]
+  },
+
+  async rewrites() {
+    return [
+      {
+        source: "/v1/:path*",
+        destination: `${backendOrigin}/v1/:path*`,
+      },
+      {
+        source: "/sales-api/:path*",
+        destination: `${salesApiOrigin}/api/:path*`,
+      },
+    ];
   },
 
   transpilePackages: [
