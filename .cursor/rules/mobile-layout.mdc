@@ -28,18 +28,11 @@ Em styled-components, prefira `@media ${screenFromLg} { ... }` e `@media ${scree
 
 Touch target mínimo: `touchTargetMinPx` (44).
 
-## QA mobile (card 04 — proxy ainda ativo até card 05)
+## Acesso mobile (D4 — card 05)
 
-Enquanto `src/proxy.ts` redireciona UA mobile para `/mobile`:
-
-| Ambiente | Como testar o recorte |
-|----------|------------------------|
-| `yarn dev:local` (`NEXT_PUBLIC_STAGE=local`) | Bypass automático — device/emulador acessa a loja |
-| Staging / preview | Definir `MOBILE_QA_BYPASS=true` (servidor) ou `NEXT_PUBLIC_MOBILE_QA_BYPASS=true` |
-| DevTools só viewport | UA desktop: não aciona redirect; validar layout narrow com ressalva |
-| Produção | Redirect permanece até card 05 |
-
-Lógica testável em `src/lib/mobile-proxy-guard.ts`.
+- UA mobile (incl. iPad, **D3**) acessa o app normalmente; `src/proxy.ts` não redireciona para `/mobile`.
+- Rota legada `/mobile`: **301** para `/` (`getServerSideProps`).
+- Smoke pós-deploy: `/`, PDP e `/account` em device físico ou emulador com UA mobile.
 
 ## Drawer (`src/components/Drawer`)
 
