@@ -44,8 +44,9 @@ Contrato para filtros (card 01) e sidebar conta (card 03):
 
 ## Header
 
-- Abaixo de `lg`: logo + hamburger; busca e ações no `Drawer` lateral
+- Abaixo de `lg`: logo + hamburger; busca e ações no `Drawer` lateral (itens full width, alinhados à esquerda)
 - A partir de `lg`: layout desktop (busca inline, ações visíveis)
+- **Admin:** botão e rota `/admin` só em viewport `lg+` (`AdminDesktopOnlyGate`); fora do drawer mobile
 - Sem bottom navigation
 
 ## Modais loja (Cart, Favorite, Initial)

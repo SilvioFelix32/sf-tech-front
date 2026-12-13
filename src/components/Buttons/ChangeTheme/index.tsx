@@ -6,9 +6,15 @@ import { Button, Wrapper } from "./styled";
 
 interface ThemeToggleProps {
   styles?: CSSProperties;
+  fullWidth?: boolean;
+  showLabel?: boolean;
 }
 
-export function ThemeToggle({ styles }: ThemeToggleProps) {
+export function ThemeToggle({
+  styles,
+  fullWidth = false,
+  showLabel = false,
+}: ThemeToggleProps) {
   const [isDarkModeEnabled, setIsDarkModeEnabled] = useState(false);
   const { setTheme } = useTheme();
 
@@ -19,9 +25,12 @@ export function ThemeToggle({ styles }: ThemeToggleProps) {
   }
 
   return (
-    <Wrapper style={styles}>
-      <Button onClick={toggleTheme}>
+    <Wrapper style={styles} $fullWidth={fullWidth}>
+      <Button type="button" onClick={toggleTheme} $fullWidth={fullWidth}>
         {isDarkModeEnabled ? <MdOutlineLightMode /> : <MdDarkMode />}
+        {showLabel ? (
+          <span>{isDarkModeEnabled ? "Modo claro" : "Modo escuro"}</span>
+        ) : null}
       </Button>
     </Wrapper>
   );

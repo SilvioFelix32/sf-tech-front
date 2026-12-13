@@ -1,4 +1,6 @@
 import { CSSProperties, memo, useState } from "react";
+import { useMinWidth } from "../../hooks/useMinWidth";
+import { breakpointValues } from "../../styles/themes/breakpoints";
 import Image from "next/image";
 import { useCan } from "../../hooks/useCan";
 import { BiStore } from "react-icons/bi";
@@ -25,6 +27,7 @@ import {
   LogoText,
   MobileMenuActions,
   MobileMenuSearch,
+  MobileMenuItem,
 } from "./styles";
 
 interface HeaderProps {
@@ -46,6 +49,7 @@ export const Header = memo(function Header({
 }: HeaderProps) {
   const router = useRouter();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const isDesktopLayout = useMinWidth(breakpointValues.lg);
   const userHasAdminPermissions = useCan({ role: ["ADMIN", "MASTER"] });
   const userIsAuthenticated = useCan({ role: ["USER", "ADMIN", "MASTER"] });
 
@@ -91,8 +95,12 @@ export const Header = memo(function Header({
             {showSignInButton && <SignInButton />}
             {userIsAuthenticated && showFavoritesButton && <FavoritesButton />}
             {showCartButton && <CartButton />}
-            {userHasAdminPermissions && showAdminButton && (
-              <AdminButton onClick={() => router.push("/admin")}>
+            {isDesktopLayout && userHasAdminPermissions && showAdminButton && (
+              <AdminButton
+                type="button"
+                onClick={() => router.push("/admin")}
+                aria-label="Abrir painel administrativo"
+              >
                 <BiStore />
               </AdminButton>
             )}
@@ -119,15 +127,24 @@ export const Header = memo(function Header({
           </MobileMenuSearch>
         )}
         <MobileMenuActions>
-          <ThemeToggle />
-          {showSignInButton && <SignInButton />}
-          {userIsAuthenticated && showFavoritesButton && <FavoritesButton />}
-          {showCartButton && <CartButton />}
-          {userHasAdminPermissions && showAdminButton && (
-            <AdminButton onClick={() => router.push("/admin")}>
-              <BiStore />
-            </AdminButton>
-          )}
+          <MobileMenuItem>
+            <ThemeToggle fullWidth showLabel />
+          </MobileMenuItem>
+          {showSignInButton ? (
+            <MobileMenuItem>
+              <SignInButton fullWidth />
+            </MobileMenuItem>
+          ) : null}
+          {userIsAuthenticated && showFavoritesButton ? (
+            <MobileMenuItem>
+              <FavoritesButton fullWidth showLabel />
+            </MobileMenuItem>
+          ) : null}
+          {showCartButton ? (
+            <MobileMenuItem>
+              <CartButton fullWidth showLabel />
+            </MobileMenuItem>
+          ) : null}
         </MobileMenuActions>
       </Drawer>
     </HeaderWrapper>

@@ -91,39 +91,58 @@ export const GlobalStyles = createGlobalStyle`
         padding: 0;
     }
 
-.customModal {
-    padding: 0;
-    border-radius: 8px;
-    max-height: calc(100vh - 48px);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-}
-
-@media (max-width: ${breakpointValues.lg - 1}px) {
-    .react-modal-overlay {
-        align-items: flex-end;
-        justify-content: center;
-    }
-
     .customModal {
-        width: 100% !important;
-        max-width: 100% !important;
-        height: 100%;
-        max-height: 100vh;
-        margin: 0 !important;
-        border-radius: 0;
+        padding: 0;
+        border-radius: 8px;
+        max-height: calc(100vh - 48px);
+        overflow: hidden;
     }
 
-    .react-modal-close,
-    .react-responsive-modal-closeButton {
-        min-width: 44px;
-        min-height: 44px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 8px;
+    @media (min-width: ${breakpointValues.lg}px) {
+        .react-responsive-modal-containerCenter {
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .customModal {
+            display: inline-flex;
+            flex-direction: column;
+            margin: 1.2rem auto !important;
+            width: auto;
+            max-width: min(800px, 90vw);
+            vertical-align: middle;
+        }
     }
-}
+
+    @media (max-width: ${breakpointValues.lg - 1}px) {
+        .react-responsive-modal-containerCenter {
+            display: flex !important;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .customModal {
+            display: flex;
+            flex-direction: column;
+            width: 100% !important;
+            max-width: 100% !important;
+            height: 100%;
+            max-height: 100vh;
+            margin: 0 !important;
+            border-radius: 0;
+        }
+
+        .react-modal-close,
+        .react-responsive-modal-closeButton {
+            min-width: 44px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+        }
+    }
     
 `;

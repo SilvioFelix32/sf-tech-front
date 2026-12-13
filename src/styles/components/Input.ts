@@ -1,4 +1,23 @@
 import { styled } from "styled-components";
+import { shouldNotForwardProp } from "../shouldNotForwardProp";
+
+const inputStyleProps = [
+  "display",
+  "alignItems",
+  "justifyContent",
+  "width",
+  "height",
+  "padding",
+  "margin",
+  "outline",
+  "borderColor",
+  "textColor",
+  "backgroundColor",
+  "textAlign",
+  "textTransform",
+  "fontSize",
+  "fontWeight",
+] as const;
 
 interface InputProps extends React.ButtonHTMLAttributes<HTMLInputElement> {
   display?: string;
@@ -18,7 +37,9 @@ interface InputProps extends React.ButtonHTMLAttributes<HTMLInputElement> {
   fontWeight?: string;
 }
 
-export const Input = styled.input<InputProps>`
+export const Input = styled.input.withConfig({
+  shouldForwardProp: shouldNotForwardProp(...inputStyleProps),
+})<InputProps>`
   display: ${({ display }) => display};
   align-items: ${({ alignItems }) => alignItems};
   justify-content: ${({ justifyContent }) => justifyContent};

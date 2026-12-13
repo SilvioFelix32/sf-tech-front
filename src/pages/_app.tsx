@@ -2,6 +2,7 @@ import Head from "next/head";
 import { GetServerSideProps } from "next";
 import "@coreui/coreui/dist/css/coreui.min.css";
 import { MainApp } from "../components/MainApp";
+import { AdminRouteBoundary } from "../components/Admin/AdminRouteBoundary";
 import { IProduct } from "../interfaces";
 import { getCookie, setCookie } from "../services";
 import {
@@ -56,7 +57,9 @@ export default function App({
         </Head>
         <ProductFilterProvider initialProducts={initialProducts}>
           <MainApp>
-            <Component {...pageProps} />
+            <AdminRouteBoundary>
+              <Component {...pageProps} />
+            </AdminRouteBoundary>
             <GlobalStyles />
           </MainApp>
         </ProductFilterProvider>

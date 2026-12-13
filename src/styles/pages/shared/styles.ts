@@ -1,4 +1,5 @@
 import styled, { css } from "styled-components";
+import { shouldNotForwardProp } from "../../shouldNotForwardProp";
 import { breakpointValues } from "../../themes/breakpoints";
 
 interface PageWrapperProps {
@@ -7,7 +8,9 @@ interface PageWrapperProps {
   shadow?: "default" | "vertical";
 }
 
-export const PageWrapper = styled.div<PageWrapperProps>`
+export const PageWrapper = styled.div.withConfig({
+  shouldForwardProp: shouldNotForwardProp("width", "padding", "shadow"),
+})<PageWrapperProps>`
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
@@ -38,7 +41,17 @@ interface PageContentProps {
   fullWidth?: boolean;
 }
 
-export const PageContent = styled.div<PageContentProps>`
+export const PageContent = styled.div.withConfig({
+  shouldForwardProp: shouldNotForwardProp(
+    "direction",
+    "align",
+    "justify",
+    "minHeight",
+    "height",
+    "padding",
+    "fullWidth",
+  ),
+})<PageContentProps>`
   width: ${({ fullWidth }) => (fullWidth ? "100%" : "auto")};
   min-height: ${({ minHeight }) => minHeight || "auto"};
   height: ${({ height, minHeight }) => height || (minHeight ? "100%" : "auto")};
@@ -67,7 +80,16 @@ interface PageTitleProps {
   capitalize?: boolean;
 }
 
-export const PageTitle = styled.p<PageTitleProps>`
+export const PageTitle = styled.p.withConfig({
+  shouldForwardProp: shouldNotForwardProp(
+    "fontSize",
+    "fontWeight",
+    "textAlign",
+    "margin",
+    "padding",
+    "capitalize",
+  ),
+})<PageTitleProps>`
   color: ${({ theme }) => theme.colors.title};
   font-size: ${({ fontSize }) => fontSize || "1rem"};
   font-weight: ${({ fontWeight }) => fontWeight || 600};
@@ -85,7 +107,15 @@ interface PageTextProps {
   capitalize?: boolean;
 }
 
-export const PageText = styled.p<PageTextProps>`
+export const PageText = styled.p.withConfig({
+  shouldForwardProp: shouldNotForwardProp(
+    "fontSize",
+    "fontWeight",
+    "color",
+    "margin",
+    "capitalize",
+  ),
+})<PageTextProps>`
   color: ${({ theme, color }) =>
     color === "tertiary"
       ? theme.colors.tertiary
@@ -104,7 +134,9 @@ interface PageButtonProps {
   disabled?: boolean;
 }
 
-export const PageButton = styled.button<PageButtonProps>`
+export const PageButton = styled.button.withConfig({
+  shouldForwardProp: shouldNotForwardProp("variant", "fullWidth"),
+})<PageButtonProps>`
   display: flex;
   align-items: center;
   justify-content: center;
@@ -164,7 +196,9 @@ interface PageSectionProps {
   margin?: string;
 }
 
-export const PageSection = styled.div<PageSectionProps>`
+export const PageSection = styled.div.withConfig({
+  shouldForwardProp: shouldNotForwardProp("width", "padding", "margin"),
+})<PageSectionProps>`
   width: ${({ width }) => width || "100%"};
   padding: ${({ padding }) => padding || "0"};
   margin: ${({ margin }) => margin || "0"};

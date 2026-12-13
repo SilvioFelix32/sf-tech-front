@@ -13,7 +13,11 @@ import "@coreui/coreui/dist/css/coreui.min.css";
 import { Button, Svg, Text, Wrapper } from "./styles";
 import { useRouter } from "next/router";
 
-export const SignInButton = () => {
+interface SignInButtonProps {
+  fullWidth?: boolean;
+}
+
+export const SignInButton = ({ fullWidth = false }: SignInButtonProps) => {
   const router = useRouter();
   const { user, logOut } = useAuth();
 
@@ -22,10 +26,10 @@ export const SignInButton = () => {
   }
 
   return user ? (
-    <Wrapper>
+    <Wrapper $fullWidth={fullWidth}>
       <CDropdown className="Wrapper">
         <CDropdownToggle className="Button">
-          <Button>
+          <Button $fullWidth={fullWidth}>
             <Svg>
               <BiUser />
             </Svg>
@@ -50,7 +54,7 @@ export const SignInButton = () => {
     </Wrapper>
   ) : (
     <>
-      <Button onClick={() => router.push("/auth/signIn")}>
+      <Button $fullWidth={fullWidth} onClick={() => router.push("/auth/signIn")}>
         <Svg>
           <BiUser />
         </Svg>

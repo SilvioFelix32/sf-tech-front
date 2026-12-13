@@ -195,10 +195,20 @@ export const MobileMenuActions = styled.div`
   flex-direction: column;
   align-items: stretch;
   gap: 12px;
+  width: 100%;
+`;
+
+export const MobileMenuItem = styled.div`
+  width: 100%;
+  display: flex;
+
+  & > * {
+    flex: 1;
+    min-width: 0;
+  }
 
   button {
     min-height: ${touchTargetMinPx}px;
-    justify-content: flex-start;
   }
 `;
 

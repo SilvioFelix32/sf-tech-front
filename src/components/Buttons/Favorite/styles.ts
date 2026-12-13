@@ -1,10 +1,16 @@
 import styled from "styled-components";
 
-export const Wrapper = styled.button`
+export const Wrapper = styled.button<{ $fullWidth?: boolean }>`
   display: flex;
+  align-items: center;
+  width: ${({ $fullWidth }) => ($fullWidth ? "100%" : "auto")};
+  justify-content: ${({ $fullWidth }) => ($fullWidth ? "flex-start" : "center")};
+  gap: ${({ $fullWidth }) => ($fullWidth ? "12px" : "0")};
   border: none;
   height: 50px;
-  padding: 10px;
+  padding: 10px 16px;
+  border-radius: ${({ $fullWidth }) => ($fullWidth ? "8px" : "0")};
+  box-sizing: border-box;
   color: ${({ theme }) => theme.colors.primary};
   background-color: ${({ theme }) => theme.colors.tertiary};
 
@@ -21,6 +27,8 @@ export const Wrapper = styled.button`
 
 export const Content = styled.div`
   display: flex;
+  position: relative;
+  flex-shrink: 0;
 `;
 
 export const Text = styled.p`
