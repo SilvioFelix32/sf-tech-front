@@ -1,5 +1,7 @@
 import { FormEvent, useState, useEffect } from "react";
 import { Modal as ModalCreate } from "react-responsive-modal";
+import { useMinWidth } from "../../../../hooks/useMinWidth";
+import { breakpointValues } from "../../../../styles/themes/breakpoints";
 import { LuMapPin, LuHouse, LuBuilding2, LuHash } from "react-icons/lu";
 import { IAddress, AddressTypeEnum, AddressPreferenceEnum } from "../../../../interfaces/IDbUser";
 import { addressService } from "../../../../services/address-service";
@@ -39,6 +41,7 @@ export function ModalAddress({
   address,
   onSuccess,
 }: ModalAddressProps) {
+  const isDesktopLayout = useMinWidth(breakpointValues.lg);
   const [street, setStreet] = useState<string>("");
   const [number, setNumber] = useState<string>("");
   const [neighborhood, setNeighborhood] = useState<string>("");
@@ -140,7 +143,11 @@ export function ModalAddress({
           setAddressPreference("Primary");
         }
       }}
-      styles={{ modal: { width: "720px", maxHeight: "90vh", padding: 0 } }}
+      styles={{
+        modal: isDesktopLayout
+          ? { width: "720px", maxHeight: "90vh", padding: 0 }
+          : { width: "100%", maxHeight: "100vh", padding: 0, margin: 0 },
+      }}
       center
     >
       <Wrapper onSubmit={handleSubmit}>

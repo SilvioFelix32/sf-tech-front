@@ -10,6 +10,7 @@ import {
 } from "@/styles/components/Account/styles";
 import { PageTitle, PageText } from "../../../../styles/pages/shared";
 import { Button } from "../../../../styles/components";
+import { scrollFocusedFieldIntoView } from "../../../../utils/scrollFocusedFieldIntoView";
 
 interface PersonalDataProps {
   name: string;
@@ -65,18 +66,31 @@ export function PersonalData({
       <AccountFormGrid>
         <AccountField>
           <AccountLabel htmlFor="nome">Nome</AccountLabel>
-          <AccountInput id="nome" defaultValue={name} />
+          <AccountInput
+            id="nome"
+            defaultValue={name}
+            onFocus={scrollFocusedFieldIntoView}
+          />
         </AccountField>
 
         <AccountField>
           <AccountLabel htmlFor="sobrenome">Sobrenome</AccountLabel>
-          <AccountInput id="sobrenome" defaultValue={lastName} />
+          <AccountInput
+            id="sobrenome"
+            defaultValue={lastName}
+            onFocus={scrollFocusedFieldIntoView}
+          />
         </AccountField>
       </AccountFormGrid>
 
-      <AccountField style={{ width: "49%" }}>
+      <AccountField>
         <AccountLabel htmlFor="email">E-mail</AccountLabel>
-        <AccountInput id="email" type="email" defaultValue={email} />
+        <AccountInput
+          id="email"
+          type="email"
+          defaultValue={email}
+          onFocus={scrollFocusedFieldIntoView}
+        />
       </AccountField>
 
       <AccountFormGrid>
@@ -126,10 +140,15 @@ export function PersonalData({
       <AccountDivider />
 
       <AccountActions>
-        <Button width="140px" height="40px" backgroundColor="background" textColor="text">
+        <Button
+          width="100%"
+          height="44px"
+          backgroundColor="background"
+          textColor="text"
+        >
           Cancelar
         </Button>
-        <Button width="160px" height="40px">
+        <Button width="100%" height="44px">
           Salvar Alterações
         </Button>
       </AccountActions>

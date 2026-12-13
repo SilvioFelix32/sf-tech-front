@@ -1,12 +1,64 @@
 import styled from "styled-components";
+import { touchTargetMinPx } from "../../themes/breakpoints";
+import { screenFromLg, screenUntilLg } from "../../media";
 
 export const AccountContainer = styled.div`
   width: 100%;
   min-height: 100%;
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
   align-items: stretch;
+
+  @media ${screenFromLg} {
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 24px;
+  }
+`;
+
+export const AccountMobileToolbar = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 0 4px;
+
+  @media ${screenFromLg} {
+    display: none;
+  }
+`;
+
+export const AccountOpenMenuButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: ${touchTargetMinPx}px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid ${({ theme }) => theme.colors.tertiary};
+  background: ${({ theme }) => theme.colors.background};
+  color: ${({ theme }) => theme.colors.tertiary};
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    background-color: rgba(15, 23, 42, 0.04);
+  }
+`;
+
+export const AccountMobileSectionTitle = styled.h1`
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: ${({ theme }) => theme.colors.title};
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 `;
 
 export const AccountSidebar = styled.aside`
@@ -24,6 +76,14 @@ export const SidebarCard = styled.div`
     4px 0 12px -6px rgba(0, 0, 0, 0.28);       /* direita (externa) */
   padding: 24px;
   height: 90%;
+
+  @media ${screenUntilLg} {
+    margin-top: 0;
+    height: auto;
+    min-height: 0;
+    box-shadow: none;
+    padding: 8px 0 0;
+  }
 `;
 
 export const SidebarProfile = styled.div`
@@ -99,6 +159,7 @@ export const SidebarNavItem = styled.button<SidebarNavItemProps>`
   align-items: center;
   gap: 12px;
   width: 100%;
+  min-height: ${touchTargetMinPx}px;
   padding: 8px 12px;
   border-radius: 10px;
   border: none;
@@ -129,8 +190,15 @@ export const AccountSection = styled.div`
   height: 100%;
   min-height: 100%;
   display: flex;
+  flex-direction: column;
   align-items: stretch;
-  justify-content: center;
-  padding: 20px 0;
+  justify-content: flex-start;
+  padding: 0 0 20px;
+  min-width: 0;
+
+  @media ${screenFromLg} {
+    padding: 20px 0;
+    justify-content: center;
+  }
 `;
 

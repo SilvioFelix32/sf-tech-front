@@ -121,8 +121,9 @@ export default function Product() {
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          width: "100vw",
+          width: "100%",
           height: "100vh",
+          maxWidth: "100%",
         }}
       >
         <MoonLoader

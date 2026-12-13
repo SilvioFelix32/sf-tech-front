@@ -1,169 +1,119 @@
 import styled from "styled-components";
+import { touchTargetMinPx } from "../themes/breakpoints";
+import { screenFromLg } from "../media";
 
-export const Wrapper = styled.div`
+export const FavoritesList = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   width: 100%;
-  height: 100%;
-  overflow: auto;
-  padding: 10px;
+`;
+
+export const FavoriteCard = styled.article`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(51, 193, 179, 0.3);
+`;
+
+export const FavoriteCardRow = styled.div`
   display: flex;
   align-items: flex-start;
-  justify-content: flex-start;
-  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
 `;
 
-export const Content = styled.div`
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  position: relative;
+export const FavoriteImageWrap = styled.div`
   flex-shrink: 0;
-  height: 32rem;
-  width: 20rem;
-  margin: 10px;
-  padding: 10px;
-  border-radius: 6px;
-  outline: solid 1px ${({ theme }) => theme.colors.tertiary};
-  transition-duration: 0.3s;
-  transition: box-shadow 0.3s ease-in-out;
-  box-shadow: 0 4px 6px rgba(255, 255, 255, 0.1), 0 4px 6px rgba(0, 0, 0, 0.2);
-
-  &:hover {
-    box-shadow: 0 8px 12px rgba(255, 255, 255, 0.2),
-      0 8px 12px rgba(0, 0, 0, 0.4);
-    cursor: pointer;
-
-    .favorite {
-      display: block;
-    }
-  }
-`;
-
-export const Picture = styled.div`
-  display: flex;
-  justify-content: center;
-  height: 100%;
-  width: 100%;
-  overflow: visible;
-`;
-
-export const ProductInfo = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  height: 100%;
-`;
-
-export const ProductPrices = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  width: 100%;
-  height: 100%;
-`;
-
-export const FavoritedButton = styled.button`
-  position: absolute;
-  right: 8px;
-  top: 8px;
-  padding: 0;
-  z-index: 2;
-  outline: none;
-  border: none;
-  color: ${({ theme }) => theme.colors.tertiary};
-  background: none;
-  transition: filter 0.2s;
-
-  svg {
-    margin: 8px;
-    height: 35px;
-    width: 35px;
-  }
-`;
-
-export const NotFavoriteButton = styled.button`
-  display: none;
-  position: absolute;
-  right: 8px;
-  top: 8px;
-  padding: 0;
-  z-index: 2;
-  outline: none;
-  border: none;
-  background: none;
-  color: ${({ theme }) => theme.colors.tertiary};
-  transition: filter 0.2s;
-
-  svg {
-    margin: 8px;
-    height: 35px;
-    width: 35px;
-  }
-`;
-
-export const ProductValue = styled.div`
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  margin: auto 0 0;
-  text-align: center;
-`;
-
-export const Title = styled.p`
-  width: 100%;
-  color: ${({ theme }) => theme.colors.text};
-  text-transform: capitalize;
-  font-weight: 600;
-  font-size: 1rem;
-  text-align: center;
-  margin: 0;
-`;
-
-export const Text = styled.p`
-  color: ${({ theme }) => theme.colors.tertiary};
-  font-weight: 600;
-  font-size: 0.8rem;
-  margin: 2px;
-  text-transform: capitalize;
-`;
-
-export const Description = styled.p`
-  color: ${({ theme }) => theme.colors.text};
-  text-transform: capitalize;
-  margin: 0;
-  text-align: center;
-  font-size: 1rem;
-  font-weight: 400;
-  height: 60px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
   overflow: hidden;
-  text-overflow: ellipsis;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  white-space: normal;
+  background: ${({ theme }) => theme.colors.background};
+  border: 1px solid rgba(15, 23, 42, 0.08);
 
-  font-size: 0.9rem;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
 `;
 
-export const Button = styled.button`
+export const FavoriteDetails = styled.div`
   display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 36px;
-  width: 100%;
-  margin-top: auto;
-  padding: 8px;
-  border-radius: 6px;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+`;
+
+export const FavoriteTitle = styled.button`
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 600;
   color: ${({ theme }) => theme.colors.tertiary};
-  background-color: ${({ theme }) => theme.colors.background};
-  border: 1px solid ${({ theme }) => theme.colors.tertiary};
-  transition: all 0.1s linear;
-  transition-duration: 0.3s;
+  cursor: pointer;
+  text-transform: capitalize;
 
   &:hover {
-    background-color: ${({ theme }) => theme.colors.tertiary};
-    color: ${({ theme }) => theme.colors.text};
+    text-decoration: underline;
+  }
+`;
+
+export const FavoriteDescription = styled.p`
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: ${({ theme }) => theme.colors.text};
+  opacity: 0.85;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+`;
+
+export const FavoritePriceRow = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+`;
+
+export const FavoritePrice = styled.p`
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: ${({ theme }) => theme.colors.tertiary};
+`;
+
+export const FavoriteRemoveButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: ${touchTargetMinPx}px;
+  min-height: ${touchTargetMinPx}px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: ${({ theme }) => theme.colors.text};
+  background: transparent;
+
+  &:hover {
+    background: rgba(15, 23, 42, 0.06);
+  }
+`;
+
+export const FavoriteActions = styled.div`
+  width: 100%;
+
+  @media ${screenFromLg} {
+    max-width: 280px;
   }
 `;

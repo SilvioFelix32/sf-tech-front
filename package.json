@@ -7,6 +7,7 @@
     "preinstall": "npx --yes only-allow yarn",
     "dev": "NEXT_PUBLIC_STAGE=remote next dev",
     "dev:local": "NEXT_PUBLIC_STAGE=local NEXT_PUBLIC_LOCAL_URL=http://localhost:3003/v1 next dev",
+    "dev:mobile-qa": "NEXT_PUBLIC_MOBILE_QA_BYPASS=true NEXT_PUBLIC_STAGE=local NEXT_PUBLIC_LOCAL_URL=http://localhost:3003/v1 next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",

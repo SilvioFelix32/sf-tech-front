@@ -6,24 +6,22 @@ import {
   SidebarUserEmail,
   SidebarUserName,
 } from "../../../styles/pages/account";
-import {
-  BiStore,
-  BiHeart,
-  BiUser,
-  BiMap,
-  BiCreditCard,
-  BiBell,
-  BiCog,
-} from "react-icons/bi";
+import { BiStore, BiHeart, BiUser } from "react-icons/bi";
 import { Role } from "../../../interfaces/IUser";
 import {
   NavigationSidebar,
   SidebarItemConfig,
 } from "../../Sidebar";
 
+/**
+ * Menu lateral da conta (card 03): exibimos apenas as três views com conteúdo
+ * (Meu Perfil, Favoritos, Minhas Compras). Itens órfãos — Endereços, Pagamentos,
+ * Notificações, Configurações — ficam ocultos até produto dedicado (fora do escopo).
+ * Endereços permanecem na aba “Endereços” dentro de Meu Perfil.
+ */
 interface AccountSidebarProps {
   actualPage: string;
-  setActualPage: Dispatch<SetStateAction<string>>;
+  setActualPage: Dispatch<SetStateAction<string>> | ((page: string) => void);
   name: string;
   email: string;
   role?: Role;
@@ -72,34 +70,6 @@ export function AccountSidebar({
       icon: <BiStore />,
       active: actualPage === "shopping",
       onClick: () => setActualPage("shopping"),
-    },
-    {
-      id: "addresses",
-      label: "Endereços",
-      icon: <BiMap />,
-      active: actualPage === "addresses",
-      onClick: () => setActualPage("addresses"),
-    },
-    {
-      id: "payments",
-      label: "Pagamentos",
-      icon: <BiCreditCard />,
-      active: actualPage === "payments",
-      onClick: () => setActualPage("payments"),
-    },
-    {
-      id: "notifications",
-      label: "Notificações",
-      icon: <BiBell />,
-      active: actualPage === "notifications",
-      onClick: () => setActualPage("notifications"),
-    },
-    {
-      id: "settings",
-      label: "Configurações",
-      icon: <BiCog />,
-      active: actualPage === "settings",
-      onClick: () => setActualPage("settings"),
     },
   ];
 

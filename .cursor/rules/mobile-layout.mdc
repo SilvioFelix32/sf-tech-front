@@ -28,6 +28,19 @@ Em styled-components, prefira `@media ${screenFromLg} { ... }` e `@media ${scree
 
 Touch target mínimo: `touchTargetMinPx` (44).
 
+## QA mobile (card 04 — proxy ainda ativo até card 05)
+
+Enquanto `src/proxy.ts` redireciona UA mobile para `/mobile`:
+
+| Ambiente | Como testar o recorte |
+|----------|------------------------|
+| `yarn dev:local` (`NEXT_PUBLIC_STAGE=local`) | Bypass automático — device/emulador acessa a loja |
+| Staging / preview | Definir `MOBILE_QA_BYPASS=true` (servidor) ou `NEXT_PUBLIC_MOBILE_QA_BYPASS=true` |
+| DevTools só viewport | UA desktop: não aciona redirect; validar layout narrow com ressalva |
+| Produção | Redirect permanece até card 05 |
+
+Lógica testável em `src/lib/mobile-proxy-guard.ts`.
+
 ## Drawer (`src/components/Drawer`)
 
 Contrato para filtros (card 01) e sidebar conta (card 03):
@@ -64,3 +77,12 @@ Contrato para filtros (card 01) e sidebar conta (card 03):
 - Comprar/favorito no mobile: `ProductStickyCta`; `AsideActions` só em `lg+`.
 - Abas: lista com scroll horizontal; conteúdo com scroll vertical em narrow.
 - Relacionados: 1 → 2 (`sm`) → 5 (`lg`) colunas.
+
+## Conta (`/account`)
+
+- Layout: grid 1 coluna (base); sidebar fixa `280px` só em `lg+` (`AccountContainer`).
+- Navegação mobile: toolbar **Menu** + `Drawer` lateral (`useMinWidth(breakpointValues.lg)`), mesmo contrato do catálogo.
+- Deep link: `?page=favorites` e `?page=shopping` preservados; troca de seção atualiza query com `shallow`.
+- Menu lateral: **somente** Meu Perfil, Favoritos e Minhas Compras. Itens sem tela (Endereços/Pagamentos/Notificações/Configurações no menu raiz) **ocultos** — endereços ficam na aba Endereços dentro de Meu Perfil até haver produto dedicado.
+- Abas do perfil (`AccountTabsList`): scroll horizontal abaixo de `lg`; grade 4 colunas no desktop.
+- Modal `CreateAddress`: fullscreen abaixo de `lg` (`.customModal` + estilos condicionais).

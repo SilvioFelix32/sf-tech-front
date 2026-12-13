@@ -10,11 +10,15 @@ export const GlobalStyles = createGlobalStyle`
 
     html {
         font-size: 14px;
+        max-width: 100%;
+        overflow-x: clip;
     }
     
     body {
         background: ${({ theme }) => theme.colors.background};
         -webkit-font-smoothing: antialiased;
+        max-width: 100%;
+        overflow-x: clip;
     }
     
     body, input, textarea, button {

@@ -8,7 +8,7 @@ interface PageWrapperProps {
 }
 
 export const PageWrapper = styled.div<PageWrapperProps>`
-  width: ${({ width }) => width || "100%"};
+  width: 100%;
   max-width: 100%;
   margin: 0 auto;
   position: relative;
