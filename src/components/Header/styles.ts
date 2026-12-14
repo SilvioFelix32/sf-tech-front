@@ -190,25 +190,41 @@ export const MobileMenuSearch = styled.div`
   margin-bottom: 16px;
 `;
 
-export const MobileMenuActions = styled.div`
+export const MobileMenuNav = styled.nav`
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 12px;
   width: 100%;
+  margin-top: 8px;
 `;
 
-export const MobileMenuItem = styled.div`
-  width: 100%;
+export const MobileMenuRow = styled.button`
   display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: ${touchTargetMinPx}px;
+  padding: 14px 4px;
+  border: none;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 0;
+  background: transparent;
+  color: ${({ theme }) => theme.colors.title};
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
 
-  & > * {
-    flex: 1;
-    min-width: 0;
+  svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    color: ${({ theme }) => theme.colors.title};
   }
 
-  button {
-    min-height: ${touchTargetMinPx}px;
+  &:hover {
+    background: rgba(15, 23, 42, 0.04);
   }
 `;
 

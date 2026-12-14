@@ -1,5 +1,5 @@
 import styled, { css } from "styled-components";
-import { screenFromLg, screenFromSm, screenUntilLg } from "../../styles/media";
+import { screenFromLg, screenUntilLg } from "../../styles/media";
 import { touchTargetMinPx } from "../../styles/themes/breakpoints";
 
 export const ProductListContainer = styled.div`
@@ -15,13 +15,8 @@ export const ProductGrid = styled.div`
   width: 100%;
   min-width: 0;
   align-items: stretch;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
-
-  @media ${screenFromSm} {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 
   @media ${screenFromLg} {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -83,10 +78,14 @@ export const ProductCardContainer = styled.div`
 export const ProductImageWrapper = styled.div`
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1;
   flex-shrink: 0;
   overflow: hidden;
   background-color: ${({ theme }) => theme.colors.background};
+
+  @media ${screenFromLg} {
+    aspect-ratio: 4 / 3;
+  }
 
   img {
     object-fit: cover;
@@ -105,10 +104,15 @@ export const ProductInfoContainer = styled.div`
   flex: 1;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
-  padding: 12px 14px 8px;
+  gap: 4px;
+  padding: 8px 10px 6px;
   width: 100%;
   min-height: 0;
+
+  @media ${screenFromLg} {
+    gap: 6px;
+    padding: 12px 14px 8px;
+  }
 `;
 
 export const ProductPrices = styled.div`
@@ -176,7 +180,7 @@ export const ProductDescription = styled.div``;
 export const ProductTitle = styled.p`
   color: ${({ theme }) => theme.colors.text};
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.8125rem;
   line-height: 1.3;
   text-align: left;
   margin: 0;
@@ -186,16 +190,16 @@ export const ProductTitle = styled.p`
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
-  min-height: calc(0.95rem * 1.3 * 2);
+  min-height: calc(0.8125rem * 1.3 * 2);
 
-  @media ${screenUntilLg} {
-
-    font-size: 0.9rem;
-    min-height: calc(0.9rem * 1.3 * 2);
-    }
+  @media ${screenFromLg} {
+    font-size: 0.95rem;
+    min-height: calc(0.95rem * 1.3 * 2);
+  }
 `;
 
 export const ProductDescriptionText = styled.p`
+  display: none;
   color: ${({ theme }) => theme.colors.text};
   margin: 0;
   text-align: left;
@@ -203,20 +207,17 @@ export const ProductDescriptionText = styled.p`
   line-height: 1.35;
   font-weight: 400;
   width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  white-space: normal;
-  min-height: calc(0.8rem * 1.35 * 2);
   opacity: 0.85;
 
-  @media ${screenUntilLg} {
-
-    font-size: 0.78rem;
-    min-height: calc(0.78rem * 1.35 * 2);
-    }
+  @media ${screenFromLg} {
+    display: -webkit-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    min-height: calc(0.8rem * 1.35 * 2);
+  }
 `;
 
 export const ProductPriceText = styled.p`
@@ -235,11 +236,21 @@ export const ProductPriceText = styled.p`
 export const ProductCardFooter = styled.div`
   width: 100%;
   flex-shrink: 0;
-  padding: 0 14px 14px;
+  padding: 0 10px 10px;
+  margin-top: auto;
 
   button {
     width: 100%;
     font-weight: 600;
+    font-size: 0.75rem;
+  }
+
+  @media ${screenFromLg} {
+    padding: 0 14px 14px;
+
+    button {
+      font-size: inherit;
+    }
   }
 `;
 

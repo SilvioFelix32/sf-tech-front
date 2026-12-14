@@ -14,7 +14,11 @@ import {
   ApplyRangeButton,
 } from "./styles";
 
-export function PriceFilterCard() {
+interface PriceFilterCardProps {
+  variant?: "card" | "sheet";
+}
+
+export function PriceFilterCard({ variant = "card" }: PriceFilterCardProps) {
   const {
     filters: { minPrice, maxPrice, rangeMin, price },
     applyPriceRange,
@@ -58,13 +62,8 @@ export function PriceFilterCard() {
     applyPriceRange(parsedMin, parsedMax);
   };
 
-  return (
-    <Wrapper>
-      <ProductInfo>
-        <Text>Preço</Text>
-      </ProductInfo>
-
-      <ProductFilter>
+  const options = (
+    <ProductFilter>
         <FilterOptionButton
           type="button"
           $active={rangeMin <= minPrice && price === priceSuggestions.upToMax}
@@ -126,6 +125,18 @@ export function PriceFilterCard() {
           </ApplyRangeButton>
         </CustomRangeRow>
       </ProductFilter>
+  );
+
+  if (variant === "sheet") {
+    return options;
+  }
+
+  return (
+    <Wrapper>
+      <ProductInfo>
+        <Text>Preço</Text>
+      </ProductInfo>
+      {options}
     </Wrapper>
   );
 }

@@ -29,8 +29,9 @@ export function AdminDesktopOnlyGate({ children }: AdminDesktopOnlyGateProps) {
           Painel administrativo
         </PageTitle>
         <PageText fontSize="1rem" margin="0 0 1.5rem 0" color="text">
-          O admin está disponível apenas no navegador desktop (largura mínima de{" "}
-          {breakpointValues.lg}px). No celular ou tablet, use a loja normalmente.
+          O painel administrativo só pode ser acessado no navegador desktop (largura
+          mínima de {breakpointValues.lg}px). No celular ou tablet, use a loja
+          normalmente.
         </PageText>
         <Button width="100%" height="44px" onClick={() => void router.push("/")}>
           Voltar à loja

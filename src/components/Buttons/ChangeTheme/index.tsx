@@ -8,12 +8,14 @@ interface ThemeToggleProps {
   styles?: CSSProperties;
   fullWidth?: boolean;
   showLabel?: boolean;
+  menuList?: boolean;
 }
 
 export function ThemeToggle({
   styles,
   fullWidth = false,
   showLabel = false,
+  menuList = false,
 }: ThemeToggleProps) {
   const [isDarkModeEnabled, setIsDarkModeEnabled] = useState(false);
   const { setTheme } = useTheme();
@@ -25,10 +27,15 @@ export function ThemeToggle({
   }
 
   return (
-    <Wrapper style={styles} $fullWidth={fullWidth}>
-      <Button type="button" onClick={toggleTheme} $fullWidth={fullWidth}>
+    <Wrapper style={styles} $fullWidth={fullWidth} $menuList={menuList}>
+      <Button
+        type="button"
+        onClick={toggleTheme}
+        $fullWidth={fullWidth}
+        $menuList={menuList}
+      >
         {isDarkModeEnabled ? <MdOutlineLightMode /> : <MdDarkMode />}
-        {showLabel ? (
+        {showLabel || menuList ? (
           <span>{isDarkModeEnabled ? "Modo claro" : "Modo escuro"}</span>
         ) : null}
       </Button>

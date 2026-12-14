@@ -3,8 +3,10 @@ import { useMinWidth } from "../../hooks/useMinWidth";
 import { breakpointValues } from "../../styles/themes/breakpoints";
 import Image from "next/image";
 import { useCan } from "../../hooks/useCan";
-import { BiStore } from "react-icons/bi";
+import { useAuth } from "../../hooks/useAuth";
+import { BiStore, BiUser } from "react-icons/bi";
 import { HiMenu } from "react-icons/hi";
+import { FiLogOut } from "react-icons/fi";
 import { SearchBar } from "../SearchBar";
 import { Drawer } from "../Drawer";
 import { useRouter } from "next/router";
@@ -25,9 +27,9 @@ import {
   MobileMenuButton,
   AdminButton,
   LogoText,
-  MobileMenuActions,
   MobileMenuSearch,
-  MobileMenuItem,
+  MobileMenuNav,
+  MobileMenuRow,
 } from "./styles";
 
 interface HeaderProps {
@@ -48,12 +50,23 @@ export const Header = memo(function Header({
   styles,
 }: HeaderProps) {
   const router = useRouter();
+  const { user, logOut } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const isDesktopLayout = useMinWidth(breakpointValues.lg);
   const userHasAdminPermissions = useCan({ role: ["ADMIN", "MASTER"] });
   const userIsAuthenticated = useCan({ role: ["USER", "ADMIN", "MASTER"] });
 
   const handleCloseMobileMenu = () => setIsMobileMenuOpen(false);
+
+  const handleNavigate = (path: string) => {
+    handleCloseMobileMenu();
+    void router.push(path);
+  };
+
+  const handleSignOut = async () => {
+    handleCloseMobileMenu();
+    await logOut();
+  };
 
   return (
     <HeaderWrapper>
@@ -126,26 +139,31 @@ export const Header = memo(function Header({
             <SearchBar layout="stacked" />
           </MobileMenuSearch>
         )}
-        <MobileMenuActions>
-          <MobileMenuItem>
-            <ThemeToggle fullWidth showLabel />
-          </MobileMenuItem>
-          {showSignInButton ? (
-            <MobileMenuItem>
-              <SignInButton fullWidth />
-            </MobileMenuItem>
+        <MobileMenuNav aria-label="Menu principal">
+          {showSignInButton && user ? (
+            <MobileMenuRow
+              type="button"
+              onClick={() => handleNavigate("/account")}
+            >
+              <BiUser aria-hidden />
+              Minha conta
+            </MobileMenuRow>
           ) : null}
           {userIsAuthenticated && showFavoritesButton ? (
-            <MobileMenuItem>
-              <FavoritesButton fullWidth showLabel />
-            </MobileMenuItem>
+            <FavoritesButton menuList onOpen={handleCloseMobileMenu} />
           ) : null}
           {showCartButton ? (
-            <MobileMenuItem>
-              <CartButton fullWidth showLabel />
-            </MobileMenuItem>
+            <CartButton menuList onOpen={handleCloseMobileMenu} />
           ) : null}
-        </MobileMenuActions>
+          <ThemeToggle menuList />
+          {showSignInButton && !user ? <SignInButton menuList /> : null}
+          {showSignInButton && user ? (
+            <MobileMenuRow type="button" onClick={() => void handleSignOut()}>
+              <FiLogOut aria-hidden />
+              Sair
+            </MobileMenuRow>
+          ) : null}
+        </MobileMenuNav>
       </Drawer>
     </HeaderWrapper>
   );

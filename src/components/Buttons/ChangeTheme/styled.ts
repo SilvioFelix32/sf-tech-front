@@ -1,18 +1,24 @@
 import styled, { css } from "styled-components";
+import { menuRowControlStyles } from "../../../styles/components/menuRow";
 
-export const Wrapper = styled.div<{ $fullWidth?: boolean }>`
+export const Wrapper = styled.div<{ $fullWidth?: boolean; $menuList?: boolean }>`
   display: flex;
   align-items: center;
-  justify-content: ${({ $fullWidth }) => ($fullWidth ? "stretch" : "center")};
-  width: ${({ $fullWidth }) => ($fullWidth ? "100%" : "auto")};
+  justify-content: ${({ $fullWidth, $menuList }) =>
+    $fullWidth || $menuList ? "stretch" : "center"};
+  width: ${({ $fullWidth, $menuList }) =>
+    $fullWidth || $menuList ? "100%" : "auto"};
 `;
 
-export const Button = styled.button<{ $fullWidth?: boolean }>`
+export const Button = styled.button<{ $fullWidth?: boolean; $menuList?: boolean }>`
   display: flex;
   align-items: center;
   border: none;
   height: 50px;
   padding: 10px 16px;
+  color: ${({ theme }) => theme.colors.primary};
+  background-color: ${({ theme }) => theme.colors.tertiary};
+
   ${({ $fullWidth }) =>
     $fullWidth &&
     css`
@@ -20,9 +26,13 @@ export const Button = styled.button<{ $fullWidth?: boolean }>`
       justify-content: flex-start;
       gap: 12px;
     `}
-  /* color: ${({ theme }) => theme.colors.primary}; */
-  color: yellow;
-  background-color: ${({ theme }) => theme.colors.tertiary};
+
+  ${({ $menuList }) =>
+    $menuList &&
+    css`
+      width: 100%;
+      ${menuRowControlStyles}
+    `}
 
   svg {
     height: 32px;
@@ -36,8 +46,8 @@ export const Button = styled.button<{ $fullWidth?: boolean }>`
   }
 
   span {
-    color: ${({ theme }) => theme.colors.primary};
-    font-size: 0.8rem;
-    font-weight: 500;
+    color: inherit;
+    font-size: ${({ $menuList }) => ($menuList ? "1rem" : "0.8rem")};
+    font-weight: ${({ $menuList }) => ($menuList ? 600 : 500)};
   }
 `;

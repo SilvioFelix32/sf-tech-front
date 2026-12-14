@@ -1,6 +1,6 @@
 import styled from "styled-components";
 import { Theme } from "../components/Theme";
-import { screenFromLg, screenFromSm, screenUntilLg } from "../../styles/media";
+import { screenFromLg, screenUntilLg } from "../../styles/media";
 import { touchTargetMinPx } from "../themes/breakpoints";
 
 const PRODUCT_CANVAS_LIGHT = "#F5F5F5";
@@ -823,21 +823,24 @@ export const RelatedProductsSection = styled.div`
 `;
 
 export const RelatedProductsTitle = styled.h2`
-  font-size: 1.5rem;
+  font-size: 1.125rem;
   font-weight: 700;
   color: ${({ theme }) => theme.colors.text};
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.75rem;
+
+  @media ${screenFromLg} {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
 `;
 
 export const RelatedProductsGrid = styled.div`
   display: grid;
   width: 100%;
-  gap: 0.75rem;
-  grid-template-columns: minmax(0, 1fr);
-
-  @media ${screenFromSm} {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  min-width: 0;
+  align-items: stretch;
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 
   @media ${screenFromLg} {
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -926,8 +929,9 @@ export const ProductStickyBuySlot = styled.div`
 export const RelatedProductCard = styled.div`
   display: flex;
   flex-direction: column;
+  height: 100%;
   border: 1px solid ${({ theme }) => theme.colors.tertiary};
-  border-radius: 6px;
+  border-radius: 8px;
   overflow: hidden;
   cursor: pointer;
   transition: box-shadow 0.2s ease, transform 0.2s ease;
@@ -949,8 +953,12 @@ export const RelatedProductImage = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem;
+  padding: 0.5rem;
   width: 100%;
+
+  @media ${screenFromLg} {
+    padding: 0.75rem;
+  }
 
   .related-image {
     object-fit: contain;
@@ -963,11 +971,18 @@ export const RelatedProductImage = styled.div`
 `;
 
 export const RelatedProductInfo = styled.div`
-  padding: 0.75rem;
+  flex: 1;
+  padding: 8px 10px 10px;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.35rem;
   width: 100%;
+  min-height: 0;
+
+  @media ${screenFromLg} {
+    padding: 0.75rem;
+    gap: 0.4rem;
+  }
 `;
 
 export const RelatedProductTitle = styled.h3`

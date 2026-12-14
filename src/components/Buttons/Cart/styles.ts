@@ -1,11 +1,15 @@
 import styled from "styled-components";
+import { menuRowControlStyles } from "../../../styles/components/menuRow";
 
-export const Wrapper = styled.button<{ $fullWidth?: boolean }>`
+export const Wrapper = styled.button<{ $fullWidth?: boolean; $menuList?: boolean }>`
   display: flex;
   align-items: center;
-  width: ${({ $fullWidth }) => ($fullWidth ? "100%" : "auto")};
-  justify-content: ${({ $fullWidth }) => ($fullWidth ? "flex-start" : "center")};
-  gap: ${({ $fullWidth }) => ($fullWidth ? "12px" : "0")};
+  width: ${({ $fullWidth, $menuList }) =>
+    $fullWidth || $menuList ? "100%" : "auto"};
+  justify-content: ${({ $fullWidth, $menuList }) =>
+    $fullWidth || $menuList ? "flex-start" : "center"};
+  gap: ${({ $fullWidth, $menuList }) =>
+    $fullWidth || $menuList ? "16px" : "0"};
   border: none;
   height: 50px;
   padding: 10px 16px;
@@ -13,6 +17,8 @@ export const Wrapper = styled.button<{ $fullWidth?: boolean }>`
   box-sizing: border-box;
   color: ${({ theme }) => theme.colors.primary};
   background-color: ${({ theme }) => theme.colors.tertiary};
+
+  ${({ $menuList }) => $menuList && menuRowControlStyles}
 
   svg {
     height: 32px;
@@ -31,9 +37,12 @@ export const Content = styled.div`
   flex-shrink: 0;
 `;
 
-export const Text = styled.p`
-  margin-left: 12px;
-  font-size: 0.8rem;;
+export const Text = styled.p<{ $menuList?: boolean }>`
+  margin: 0;
+  margin-left: ${({ $menuList }) => ($menuList ? "0" : "12px")};
+  font-size: ${({ $menuList }) => ($menuList ? "1rem" : "0.8rem")};
+  font-weight: ${({ $menuList }) => ($menuList ? 600 : 400)};
+  color: inherit;
 `;
 
 export const CartValue = styled.div`

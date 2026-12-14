@@ -1,11 +1,10 @@
-import { useCallback, useState } from "react";
-import { HiOutlineAdjustmentsHorizontal } from "react-icons/hi2";
+import { useState } from "react";
 import {
   CategoriesFilterCard,
-  Drawer,
   Footer,
   Header,
   InitialModal,
+  MobileCatalogFilters,
   NavHeader,
   PriceFilterCard,
   DiscountFilterCard,
@@ -19,20 +18,13 @@ import {
   HomeContent,
   ProductListSection,
   DesktopFilterSidebar,
-  MobileFiltersToolbar,
-  OpenFiltersButton,
   MobileFilterStack,
 } from "../styles/pages/home";
 
 export default function Home() {
   const [isInitialModalOpen, setInitialModalOpen] = useState(false);
   const [selectedCategoryId, setSelectedCategoryId] = useState("");
-  const [isFiltersDrawerOpen, setFiltersDrawerOpen] = useState(false);
   const isDesktopLayout = useMinWidth(breakpointValues.lg);
-
-  const handleCloseFilters = useCallback(() => {
-    setFiltersDrawerOpen(false);
-  }, []);
 
   const filterPanels = (
     <MobileFilterStack>
@@ -54,6 +46,12 @@ export default function Home() {
         showFavoritesButton={true}
         showAdminButton={true}
       />
+      {!isDesktopLayout ? (
+        <MobileCatalogFilters
+          selectedCategoryId={selectedCategoryId}
+          setSelectedCategoryId={setSelectedCategoryId}
+        />
+      ) : null}
       <HomePageWrapper>
         <HomeContent>
           {isDesktopLayout ? (
@@ -62,32 +60,9 @@ export default function Home() {
             </DesktopFilterSidebar>
           ) : null}
           <ProductListSection aria-label="Catálogo de produtos">
-            {!isDesktopLayout ? (
-              <MobileFiltersToolbar>
-                <OpenFiltersButton
-                  type="button"
-                  onClick={() => setFiltersDrawerOpen(true)}
-                  aria-expanded={isFiltersDrawerOpen}
-                >
-                  <HiOutlineAdjustmentsHorizontal aria-hidden size={22} />
-                  Filtros
-                </OpenFiltersButton>
-              </MobileFiltersToolbar>
-            ) : null}
             <ProductCard isSelected={selectedCategoryId} />
           </ProductListSection>
         </HomeContent>
-        {!isDesktopLayout ? (
-          <Drawer
-            open={isFiltersDrawerOpen}
-            onClose={handleCloseFilters}
-            title="Filtros"
-            side="left"
-            titleId="home-filters-drawer-title"
-          >
-            {filterPanels}
-          </Drawer>
-        ) : null}
         <InitialModal
           isOpen={isInitialModalOpen}
           setOpen={setInitialModalOpen}

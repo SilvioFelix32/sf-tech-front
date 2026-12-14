@@ -15,6 +15,7 @@ interface CategorySelector {
   filter?: string;
   isSelected: string;
   setIsSelected: (value: string) => void;
+  variant?: "card" | "sheet";
 }
 
 const formatCategoryTitle = (title: string) => {
@@ -33,6 +34,7 @@ const formatCategoryTitle = (title: string) => {
 export function CategoriesFilterCard({
   isSelected,
   setIsSelected,
+  variant = "card",
 }: CategorySelector) {
   const { productCategories, setFilter } = useContext(CategoriesContext);
 
@@ -46,33 +48,34 @@ export function CategoriesFilterCard({
     }
   };
 
-  return productCategories && productCategories.length > 0 ? (
+  const categoryList =
+    productCategories && productCategories.length > 0 ? (
+      productCategories.map((category) => (
+        <CategoryItem key={category.category_id}>
+          <Checkbox
+            checked={isSelected === category.category_id}
+            onChange={() =>
+              handleCheckboxChange(category.category_id, category.title)
+            }
+          />
+          <span>{formatCategoryTitle(category.title)}</span>
+        </CategoryItem>
+      ))
+    ) : (
+      <span>Carregando categorias…</span>
+    );
+
+  if (variant === "sheet") {
+    return <ProductFilter>{categoryList}</ProductFilter>;
+  }
+
+  return (
     <Wrapper>
       <TopBar />
       <ProductInfo>
         <Text>Categorias</Text>
       </ProductInfo>
-      <ProductFilter>
-        {productCategories?.map((category) => (
-          <CategoryItem key={category.category_id}>
-            <Checkbox
-              checked={isSelected === category.category_id}
-              onChange={() =>
-                handleCheckboxChange(category.category_id, category.title)
-              }
-            />
-            <span>{formatCategoryTitle(category.title)}</span>
-          </CategoryItem>
-        ))}
-      </ProductFilter>
-    </Wrapper>
-  ) : (
-    <Wrapper>
-      <TopBar />
-      <ProductInfo>
-        <Text>Carregando Categorias</Text>
-      </ProductInfo>
-      <ProductFilter></ProductFilter>
+      <ProductFilter>{categoryList}</ProductFilter>
     </Wrapper>
   );
 }

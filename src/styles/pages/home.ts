@@ -1,8 +1,6 @@
 import styled from "styled-components";
 import { Theme } from "../components/Theme";
 import { screenFromLg } from "../media";
-import { touchTargetMinPx } from "../themes/breakpoints";
-
 const HOME_CANVAS_LIGHT = "#F5F5F5";
 
 export const HomeTheme = styled(Theme)`
@@ -16,7 +14,7 @@ export const HomePageWrapper = styled.div`
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 8px;
   position: relative;
   box-sizing: border-box;
   overflow-x: hidden;
@@ -65,41 +63,6 @@ export const DesktopFilterSidebar = styled.aside`
 
 /** @deprecated Use DesktopFilterSidebar */
 export const FilterSidebar = DesktopFilterSidebar;
-
-export const MobileFiltersToolbar = styled.div`
-  display: flex;
-  width: 100%;
-  justify-content: flex-start;
-  align-items: center;
-  padding: 4px 0 8px;
-  box-sizing: border-box;
-
-  @media ${screenFromLg} {
-    display: none;
-  }
-`;
-
-export const OpenFiltersButton = styled.button`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: ${touchTargetMinPx}px;
-  padding: 0 16px;
-  border-radius: 8px;
-  border: 1px solid ${({ theme }) => theme.colors.tertiary};
-  background: ${({ theme }) => theme.colors.background};
-  color: ${({ theme }) => theme.colors.tertiary};
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-
-  &:hover {
-    background: ${({ theme }) => theme.colors.tertiary};
-    color: ${({ theme }) => theme.colors.background};
-  }
-`;
 
 export const MobileFilterStack = styled.div`
   display: flex;

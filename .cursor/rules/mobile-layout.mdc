@@ -44,9 +44,9 @@ Contrato para filtros (card 01) e sidebar conta (card 03):
 
 ## Header
 
-- Abaixo de `lg`: logo + hamburger; busca e ações no `Drawer` lateral (itens full width, alinhados à esquerda)
+- Abaixo de `lg`: logo + hamburger; busca e ações no `Drawer` lateral (lista ícone + rótulo, estilo referência ML)
+- `/admin`: somente desktop (`AdminDesktopOnlyGate`); ícone admin não aparece no menu mobile
 - A partir de `lg`: layout desktop (busca inline, ações visíveis)
-- **Admin:** botão e rota `/admin` só em viewport `lg+` (`AdminDesktopOnlyGate`); fora do drawer mobile
 - Sem bottom navigation
 
 ## Modais loja (Cart, Favorite, Initial)
@@ -61,8 +61,9 @@ Contrato para filtros (card 01) e sidebar conta (card 03):
 
 ## Home (catálogo)
 
-- Filtros: sidebar fixa só em `lg+`; abaixo disso botão **Filtros** + `Drawer` (`useMinWidth(breakpointValues.lg)` evita montagem dupla).
-- Grade: 1 coluna (base) → 2 colunas (`screenFromSm`) → 4 colunas (`screenFromLg`).
+- Filtros mobile: barra **sticky** logo abaixo do header (pills Categorias/Preço/Descontos + **Filtros** com divisor); sheet inferior com nav à esquerda e painel à direita; footer **Limpar** / **Ver resultados** (`MobileCatalogFilters`).
+- Desktop: sidebar fixa em `lg+`.
+- Grade mobile: **2 colunas** iguais (`repeat(2, 1fr)`), imagem 1:1; desktop 4 colunas em `lg`.
 
 ## PDP (`/product/[id]`)
 

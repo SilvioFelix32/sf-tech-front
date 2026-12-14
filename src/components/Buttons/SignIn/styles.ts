@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { menuRowControlStyles } from "../../../styles/components/menuRow";
 
 export const Wrapper = styled.div<{ $fullWidth?: boolean }>`
   width: ${({ $fullWidth }) => ($fullWidth ? "100%" : "auto")};
@@ -40,14 +41,15 @@ export const Wrapper = styled.div<{ $fullWidth?: boolean }>`
   }
 `;
 
-export const Button = styled.div<{ $fullWidth?: boolean }>`
+export const Button = styled.div<{ $fullWidth?: boolean; $menuList?: boolean }>`
   cursor: pointer;
   display: flex;
   align-items: center;
   height: 50px;
   width: ${({ $fullWidth }) => ($fullWidth ? "100%" : "100%")};
   padding: 10px 16px;
-  gap: ${({ $fullWidth }) => ($fullWidth ? "8px" : "0")};
+  gap: ${({ $fullWidth, $menuList }) =>
+    $fullWidth || $menuList ? "16px" : "0"};
   border-radius: ${({ $fullWidth }) => ($fullWidth ? "8px" : "0")};
   box-sizing: border-box;
   color: ${({ theme }) => theme.colors.primary};
@@ -55,13 +57,18 @@ export const Button = styled.div<{ $fullWidth?: boolean }>`
   font-size: 0.8rem;
   outline: none;
   border: none;
+
+  ${({ $menuList }) => $menuList && menuRowControlStyles}
 `;
 
-export const Svg = styled.div`
-  height: 50px;
+export const Svg = styled.div<{ $menuList?: boolean }>`
+  display: flex;
+  align-items: center;
+  height: ${({ $menuList }) => ($menuList ? "auto" : "50px")};
+
   svg {
-    height: 32px;
-    width: 32px;
+    height: ${({ $menuList }) => ($menuList ? "24px" : "32px")};
+    width: ${({ $menuList }) => ($menuList ? "24px" : "32px")};
     transition: filter 0.2s;
   }
 

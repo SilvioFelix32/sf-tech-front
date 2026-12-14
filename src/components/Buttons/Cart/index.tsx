@@ -9,11 +9,16 @@ import { useCart } from "../../../hooks/useCart";
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   fullWidth?: boolean;
   showLabel?: boolean;
+  menuList?: boolean;
+  onOpen?: () => void;
 }
 
 export const CartButton: React.FC<ButtonProps> = ({
   fullWidth = false,
   showLabel = false,
+  menuList = false,
+  onOpen,
+  onClick,
   ...rest
 }) => {
   const { totalItemsCount } = useCart();
@@ -25,13 +30,18 @@ export const CartButton: React.FC<ButtonProps> = ({
         {...rest}
         type="button"
         $fullWidth={fullWidth}
-        onClick={() => setOpenModal(true)}
+        $menuList={menuList}
+        onClick={(event) => {
+          onClick?.(event);
+          onOpen?.();
+          setOpenModal(true);
+        }}
       >
         <Content>
           <BiCart />
           <CartValue>{totalItemsCount}</CartValue>
         </Content>
-        {showLabel ? <Text>Carrinho</Text> : null}
+        {showLabel || menuList ? <Text $menuList={menuList}>Carrinho</Text> : null}
       </Wrapper>
       <CartModal openModal={openModal} setOpenModal={setOpenModal} />
     </>
