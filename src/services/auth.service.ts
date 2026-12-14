@@ -245,6 +245,13 @@ export const authService = {
     }
   },
 
+  clearLocalAuth(): void {
+    removeCookie("nextauth.token");
+    removeCookie("user");
+    delete api.defaults.headers.Authorization;
+    delete api.defaults.headers.authorization;
+  },
+
   isAuthenticated(): boolean {
     if (typeof window === "undefined") return false;
     return !!getCookie("nextauth.token");

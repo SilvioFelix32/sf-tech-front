@@ -11,7 +11,10 @@ import {
   ProductPurchaseAside,
   ProductTabs,
   RelatedProducts,
+  ProductStickyCta,
 } from "../../components/Product";
+import { useMinWidth } from "../../hooks/useMinWidth";
+import { breakpointValues } from "../../styles/themes/breakpoints";
 import { useQuery } from "react-query";
 import { categoryService, productsService } from "../../services";
 import { IProductCategory } from "../../interfaces";
@@ -36,6 +39,7 @@ export default function Product() {
   const { product_id } = router.query;
   const { favoriteItems, handleAddToFavorites, removeItemFromFavorites } = useFavorite();
   const [isFavorite, setIsFavorite] = useState(false);
+  const isDesktopLayout = useMinWidth(breakpointValues.lg);
 
   const { data: product, isLoading: isProductLoading } = useQuery(
     ["product", product_id],
@@ -117,8 +121,9 @@ export default function Product() {
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          width: "100vw",
+          width: "100%",
           height: "100vh",
+          maxWidth: "100%",
         }}
       >
         <MoonLoader
@@ -192,6 +197,14 @@ export default function Product() {
           />
         </ProductDetailsPanel>
       </Container>
+      {!isDesktopLayout ? (
+        <ProductStickyCta
+          product={product}
+          isFavorite={isFavorite}
+          onToggleFavorite={handleToggleFavorite}
+          finalPrice={finalPrice}
+        />
+      ) : null}
       <Footer />
     </ProductPageTheme>
   );

@@ -1,4 +1,21 @@
 import { styled } from "styled-components";
+import { shouldNotForwardProp } from "../shouldNotForwardProp";
+
+const buttonStyleProps = [
+  "display",
+  "alignItems",
+  "justifyContent",
+  "width",
+  "height",
+  "padding",
+  "margin",
+  "outline",
+  "borderColor",
+  "textColor",
+  "backgroundColor",
+  "textTransform",
+  "transition",
+] as const;
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   display?: string;
@@ -16,7 +33,9 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   transition?: string;
 }
 
-export const Button = styled.button<ButtonProps>`
+export const Button = styled.button.withConfig({
+  shouldForwardProp: shouldNotForwardProp(...buttonStyleProps),
+})<ButtonProps>`
   display: ${({ display }) => display};
   align-items: ${({ alignItems }) => alignItems};
   justify-content: ${({ justifyContent }) => justifyContent};

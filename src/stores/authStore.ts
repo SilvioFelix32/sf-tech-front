@@ -7,6 +7,8 @@ import { syncUserWithDb } from "../services/user-sync.service";
 import { logger } from "../utils/logger";
 import { AuthState } from "@/interfaces/IAuth";
 
+let checkAuthInFlight: Promise<void> | null = null;
+
 export const useAuthStore = create<AuthState>()(
   persist(
     (set, get) => ({
@@ -22,52 +24,70 @@ export const useAuthStore = create<AuthState>()(
         const { checked } = get();
         if (checked) return;
 
-        set({ loading: true });
-
-        if (typeof window === "undefined") {
-          set({ loading: false, checked: true });
+        if (checkAuthInFlight) {
+          await checkAuthInFlight;
           return;
         }
 
-        try {
-          if (!authService.isAuthenticated()) {
-            set({ user: null, loading: false, checked: true });
+        checkAuthInFlight = (async () => {
+          set({ loading: true });
+
+          if (typeof window === "undefined") {
+            set({ loading: false, checked: true });
             return;
           }
 
-          const token = authService.getToken();
-          if (token && authService.isTokenExpired(token)) {
-            try {
-              await authService.refreshSession();
-            } catch (error) {
-              logger.error("AuthStore.checkAuth() - Failed to refresh token", {
-                error,
-              });
+          try {
+            if (!authService.isAuthenticated()) {
               set({ user: null, loading: false, checked: true });
               return;
             }
-          }
 
-          const userData = await authService.getUserDataFromToken();
-          if (userData) {
-            set({ user: userData, loading: false, checked: true });
-            return;
-          }
+            const token = authService.getToken();
+            if (token && authService.isTokenExpired(token)) {
+              try {
+                await authService.refreshSession();
+              } catch (error) {
+                logger.warn(
+                  "AuthStore.checkAuth() - Failed to refresh token; clearing local auth",
+                  { error },
+                );
+                authService.clearLocalAuth();
+                set({ user: null, loading: false, checked: true });
+                return;
+              }
+            }
 
-          const hasValidSession = await authService.checkAuthSession();
-          if (hasValidSession) {
-            const currentUser = await authService.getCurrentUser();
-            if (currentUser) {
-              set({ user: currentUser, loading: false, checked: true });
+            const userData = await authService.getUserDataFromToken();
+            if (userData) {
+              set({ user: userData, loading: false, checked: true });
+              return;
+            }
+
+            const hasValidSession = await authService.checkAuthSession();
+            if (hasValidSession) {
+              const currentUser = await authService.getCurrentUser();
+              if (currentUser) {
+                set({ user: currentUser, loading: false, checked: true });
+              } else {
+                set({ user: null, loading: false, checked: true });
+              }
             } else {
+              authService.clearLocalAuth();
               set({ user: null, loading: false, checked: true });
             }
-          } else {
+          } catch (error) {
+            logger.error("AuthStore.checkAuth() - Auth check failed", {
+              error,
+            });
             set({ user: null, loading: false, checked: true });
           }
-        } catch (error) {
-          logger.error("AuthStore.checkAuth() - Auth check failed", { error });
-          set({ user: null, loading: false, checked: true });
+        })();
+
+        try {
+          await checkAuthInFlight;
+        } finally {
+          checkAuthInFlight = null;
         }
       },
 

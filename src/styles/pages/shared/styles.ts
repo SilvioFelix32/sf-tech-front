@@ -1,4 +1,6 @@
 import styled, { css } from "styled-components";
+import { shouldNotForwardProp } from "../../shouldNotForwardProp";
+import { breakpointValues } from "../../themes/breakpoints";
 
 interface PageWrapperProps {
   width?: string;
@@ -6,23 +8,26 @@ interface PageWrapperProps {
   shadow?: "default" | "vertical";
 }
 
-export const PageWrapper = styled.div<PageWrapperProps>`
-  width: ${({ width }) => width || "80%"};
+export const PageWrapper = styled.div.withConfig({
+  shouldForwardProp: shouldNotForwardProp("width", "padding", "shadow"),
+})<PageWrapperProps>`
+  width: 100%;
+  max-width: 100%;
   margin: 0 auto;
   position: relative;
   background-color: ${({ theme }) => theme.colors.background};
-  padding: ${({ padding }) => padding || "0"};
+  padding: ${({ padding }) => padding || "0 16px"};
   min-height: calc(100vh - 140px);
   flex: 1;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  box-sizing: border-box;
 
-  @media (min-width: 768px) and (max-width: 1280px) {
-    width: ${({ width }) => width || "85%"};
-  }
-  @media (min-width: 1281px) and (max-width: 2560px) {
+  @media (min-width: ${breakpointValues.lg}px) {
     width: ${({ width }) => width || "80%"};
+    padding: ${({ padding }) => padding || "0"};
+    max-width: 1400px;
   }
 `;
 
@@ -36,26 +41,33 @@ interface PageContentProps {
   fullWidth?: boolean;
 }
 
-export const PageContent = styled.div<PageContentProps>`
+export const PageContent = styled.div.withConfig({
+  shouldForwardProp: shouldNotForwardProp(
+    "direction",
+    "align",
+    "justify",
+    "minHeight",
+    "height",
+    "padding",
+    "fullWidth",
+  ),
+})<PageContentProps>`
   width: ${({ fullWidth }) => (fullWidth ? "100%" : "auto")};
   min-height: ${({ minHeight }) => minHeight || "auto"};
   height: ${({ height, minHeight }) => height || (minHeight ? "100%" : "auto")};
   flex: ${({ minHeight, height }) => (minHeight || height ? "1" : "0 1 auto")};
-  padding: ${({ padding }) => padding || "10px"};
+  padding: ${({ padding }) => padding || "10px 0"};
   display: flex;
-  flex-direction: ${({ direction }) => direction || "row"};
-  align-items: ${({ align }) => align || "flex-start"};
+  flex-direction: column;
+  align-items: stretch;
   justify-content: ${({ justify }) => justify || "flex-start"};
   overflow: ${({ minHeight, height }) => (minHeight || height ? "hidden" : "visible")};
+  box-sizing: border-box;
 
-  @media screen and (max-width: 1200px) {
-    ${({ direction }) =>
-      direction !== "column" &&
-      css`
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-      `}
+  @media (min-width: ${breakpointValues.lg}px) {
+    flex-direction: ${({ direction }) => direction || "row"};
+    align-items: ${({ align }) => align || "flex-start"};
+    padding: ${({ padding }) => padding || "10px"};
   }
 `;
 
@@ -68,7 +80,16 @@ interface PageTitleProps {
   capitalize?: boolean;
 }
 
-export const PageTitle = styled.p<PageTitleProps>`
+export const PageTitle = styled.p.withConfig({
+  shouldForwardProp: shouldNotForwardProp(
+    "fontSize",
+    "fontWeight",
+    "textAlign",
+    "margin",
+    "padding",
+    "capitalize",
+  ),
+})<PageTitleProps>`
   color: ${({ theme }) => theme.colors.title};
   font-size: ${({ fontSize }) => fontSize || "1rem"};
   font-weight: ${({ fontWeight }) => fontWeight || 600};
@@ -86,7 +107,15 @@ interface PageTextProps {
   capitalize?: boolean;
 }
 
-export const PageText = styled.p<PageTextProps>`
+export const PageText = styled.p.withConfig({
+  shouldForwardProp: shouldNotForwardProp(
+    "fontSize",
+    "fontWeight",
+    "color",
+    "margin",
+    "capitalize",
+  ),
+})<PageTextProps>`
   color: ${({ theme, color }) =>
     color === "tertiary"
       ? theme.colors.tertiary
@@ -105,11 +134,14 @@ interface PageButtonProps {
   disabled?: boolean;
 }
 
-export const PageButton = styled.button<PageButtonProps>`
+export const PageButton = styled.button.withConfig({
+  shouldForwardProp: shouldNotForwardProp("variant", "fullWidth"),
+})<PageButtonProps>`
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 36px;
+  min-height: 44px;
+  height: auto;
   width: ${({ fullWidth }) => (fullWidth ? "100%" : "auto")};
   padding: 8px 16px;
   border-radius: 6px;
@@ -164,7 +196,9 @@ interface PageSectionProps {
   margin?: string;
 }
 
-export const PageSection = styled.div<PageSectionProps>`
+export const PageSection = styled.div.withConfig({
+  shouldForwardProp: shouldNotForwardProp("width", "padding", "margin"),
+})<PageSectionProps>`
   width: ${({ width }) => width || "100%"};
   padding: ${({ padding }) => padding || "0"};
   margin: ${({ margin }) => margin || "0"};

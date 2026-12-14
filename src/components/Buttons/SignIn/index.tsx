@@ -13,19 +13,31 @@ import "@coreui/coreui/dist/css/coreui.min.css";
 import { Button, Svg, Text, Wrapper } from "./styles";
 import { useRouter } from "next/router";
 
-export const SignInButton = () => {
+interface SignInButtonProps {
+  fullWidth?: boolean;
+  menuList?: boolean;
+}
+
+export const SignInButton = ({
+  fullWidth = false,
+  menuList = false,
+}: SignInButtonProps) => {
   const router = useRouter();
   const { user, logOut } = useAuth();
+
+  if (menuList && user) {
+    return null;
+  }
 
   async function handleSingOut() {
     await logOut();
   }
 
   return user ? (
-    <Wrapper>
+    <Wrapper $fullWidth={fullWidth}>
       <CDropdown className="Wrapper">
         <CDropdownToggle className="Button">
-          <Button>
+          <Button $fullWidth={fullWidth}>
             <Svg>
               <BiUser />
             </Svg>
@@ -50,8 +62,14 @@ export const SignInButton = () => {
     </Wrapper>
   ) : (
     <>
-      <Button onClick={() => router.push("/auth/signIn")}>
-        <Svg>
+      <Button
+        $fullWidth={fullWidth}
+        $menuList={menuList}
+        onClick={() => void router.push("/auth/signIn")}
+        role="button"
+        tabIndex={0}
+      >
+        <Svg $menuList={menuList}>
           <BiUser />
         </Svg>
         Entrar

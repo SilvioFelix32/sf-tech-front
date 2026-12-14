@@ -1,69 +1,83 @@
 import styled from "styled-components";
 import { Theme } from "../components/Theme";
-
+import { screenFromLg } from "../media";
 const HOME_CANVAS_LIGHT = "#F5F5F5";
 
 export const HomeTheme = styled(Theme)`
   background: ${({ theme }) =>
     theme.title === "light" ? HOME_CANVAS_LIGHT : theme.colors.background};
+  overflow-x: hidden;
 `;
 
 export const HomePageWrapper = styled.div`
   height: 100%;
   width: 100%;
+  max-width: 100%;
   margin: 0 auto;
+  padding: 0 8px;
   position: relative;
+  box-sizing: border-box;
+  overflow-x: hidden;
   background-color: ${({ theme }) =>
     theme.title === "light" ? HOME_CANVAS_LIGHT : theme.colors.background};
 
-  @media (min-width: 768px) and (max-width: 1280px) {
-    width: 81.6%;
-  }
-  @media (min-width: 1281px) and (max-width: 2560px) {
-    width: 79.9%;
+  @media ${screenFromLg} {
+    width: 80%;
+    max-width: 1400px;
+    padding: 0;
   }
 `;
 
 export const HomeContent = styled.div`
   width: 100%;
   min-height: 76.7vh;
-  padding: 10px;
+  padding: 10px 0;
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
+  align-items: stretch;
   justify-content: flex-start;
+  gap: 16px;
+  box-sizing: border-box;
 
-  @media screen and (max-width: 1200px) {
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+  @media ${screenFromLg} {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 10px;
+    gap: 16px;
   }
 `;
 
-export const FilterSidebar = styled.div`
-  display: flex;
+export const DesktopFilterSidebar = styled.aside`
+  display: none;
   width: 100%;
   flex-direction: column;
   flex-shrink: 0;
+  gap: 12px;
+  min-width: 0;
 
-  @media screen and (min-width: 1025px) {
+  @media ${screenFromLg} {
+    display: flex;
     width: 272px;
   }
 `;
 
-export const ProductListSection = styled.div`
-  height: 100%;
+/** @deprecated Use DesktopFilterSidebar */
+export const FilterSidebar = DesktopFilterSidebar;
+
+export const MobileFilterStack = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+`;
+
+export const ProductListSection = styled.section`
   width: 100%;
   min-width: 0;
   flex: 1;
   display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: stretch;
   justify-content: flex-start;
-  align-items: flex-start;
-
-  @media screen and (max-width: 1200px) {
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-  }
+  box-sizing: border-box;
 `;

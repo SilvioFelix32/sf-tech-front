@@ -1,4 +1,10 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
+import { touchTargetMinPx } from "../../styles/themes/breakpoints";
+import { screenFromLg } from "../../styles/media";
+
+interface HeaderContentProps {
+  $hasSearchBar?: boolean;
+}
 
 export const HeaderWrapper = styled.header`
   display: flex;
@@ -11,35 +17,39 @@ export const HeaderWrapper = styled.header`
   z-index: 100;
 `;
 
-export const HeaderContent = styled.div`
-  width: 82%;
-  height: 80px;
-  padding: 10px 20px;
+export const HeaderContent = styled.div<HeaderContentProps>`
+  width: 100%;
+  max-width: 100%;
+  min-height: 64px;
+  padding: 8px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
 
-  > svg {
-    color: ${({ theme }) => theme.colors.secondary};
-    width: 30px;
-    height: 30px;
-    cursor: pointer;
+  @media ${screenFromLg} {
+    width: 82%;
+    max-width: 1400px;
+    min-height: 80px;
+    padding: 10px 20px;
+    display: grid;
+    align-items: center;
+    gap: 16px 24px;
 
-    &:hover {
-      color: ${({ theme }) => theme.colors.tertiary};
-    }
-  }
-
-  @media (min-width: 768px) and (max-width: 1280px) {
-    width: 81.6%;
-  }
-  @media (min-width: 1281px) and (max-width: 2560px) {
-    width: 79.9%;
+    ${({ $hasSearchBar }) =>
+      $hasSearchBar
+        ? css`
+            grid-template-columns: minmax(0, 1fr) minmax(240px, 40%) minmax(0, 1fr);
+          `
+        : css`
+            grid-template-columns: minmax(0, 1fr) auto;
+          `}
   }
 `;
 
 export const DesktopLogoButton = styled.button`
-  display: flex;
+  display: none;
   align-items: center;
   gap: 8px;
   border: none;
@@ -49,6 +59,7 @@ export const DesktopLogoButton = styled.button`
   transition: opacity 0.2s ease, transform 0.2s ease;
   padding: 4px;
   border-radius: 4px;
+  flex-shrink: 0;
 
   &:hover {
     opacity: 0.85;
@@ -59,18 +70,15 @@ export const DesktopLogoButton = styled.button`
     transform: scale(0.98);
   }
 
-  > image {
-    width: 100%;
-    height: 100%;
-  }
-
-  @media (max-width: 764px) {
-    display: none;
+  @media ${screenFromLg} {
+    display: flex;
+    grid-column: 1;
+    justify-self: start;
   }
 `;
 
 export const MobileLogoButton = styled.button`
-  display: none;
+  display: flex;
   align-items: center;
   border: none;
   outline: none;
@@ -79,6 +87,10 @@ export const MobileLogoButton = styled.button`
   transition: opacity 0.2s ease, transform 0.2s ease;
   padding: 4px;
   border-radius: 4px;
+  flex-shrink: 0;
+  min-width: ${touchTargetMinPx}px;
+  min-height: ${touchTargetMinPx}px;
+  justify-content: center;
 
   &:hover {
     opacity: 0.85;
@@ -89,14 +101,10 @@ export const MobileLogoButton = styled.button`
     transform: scale(0.95);
   }
 
-  > image {
-    width: 100%;
-    height: 100%;
-  }
+  @media ${screenFromLg} {
 
-  @media (max-width: 720px) {
-    display: flex;
-  }
+    display: none;
+    }
 `;
 
 export const LogoText = styled.span`
@@ -118,13 +126,114 @@ export const Text = styled.p`
   font-size: 0.8rem;
 `;
 
+export const DesktopSearchBarSlot = styled.div`
+  display: none;
+
+  @media ${screenFromLg} {
+    display: flex;
+    grid-column: 2;
+    justify-self: center;
+    width: 100%;
+    max-width: 100%;
+  }
+`;
+
+export const DesktopHeaderEnd = styled.div<HeaderContentProps>`
+  display: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+
+  @media ${screenFromLg} {
+    display: flex;
+    grid-column: ${({ $hasSearchBar }) => ($hasSearchBar ? 3 : 2)};
+    justify-self: end;
+  }
+`;
+
 export const HeaderActions = styled.div`
   display: flex;
+  align-items: center;
+  gap: 4px;
+`;
+
+export const MobileMenuButton = styled.button`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  min-width: ${touchTargetMinPx}px;
+  min-height: ${touchTargetMinPx}px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: ${({ theme }) => theme.colors.primary};
+  background: transparent;
+
+  svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  &:hover {
+    filter: brightness(0.95);
+  }
+
+  @media ${screenFromLg} {
+
+    display: none;
+    }
+`;
+
+export const MobileMenuSearch = styled.div`
+  margin-bottom: 16px;
+`;
+
+export const MobileMenuNav = styled.nav`
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  margin-top: 8px;
+`;
+
+export const MobileMenuRow = styled.button`
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: ${touchTargetMinPx}px;
+  padding: 14px 4px;
+  border: none;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 0;
+  background: transparent;
+  color: ${({ theme }) => theme.colors.title};
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+
+  svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    color: ${({ theme }) => theme.colors.title};
+  }
+
+  &:hover {
+    background: rgba(15, 23, 42, 0.04);
+  }
 `;
 
 export const AdminButton = styled.button`
   display: flex;
-  height: 50px;
+  align-items: center;
+  justify-content: center;
+  min-width: ${touchTargetMinPx}px;
+  min-height: ${touchTargetMinPx}px;
   padding: 10px;
   color: ${({ theme }) => theme.colors.primary};
   background-color: ${({ theme }) => theme.colors.tertiary};

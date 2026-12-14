@@ -1,4 +1,6 @@
 import styled from "styled-components";
+import { touchTargetMinPx } from "../themes/breakpoints";
+import { screenFromMd, screenUntilLg, screenUntilXl } from "../media";
 
 export const Wrapper = styled.div`
   width: 100%;
@@ -26,17 +28,19 @@ export const SaleHeader = styled.div`
   justify-content: space-between;
   align-items: center;
   margin-bottom: 20px;
-  padding-bottom: 16px;
+  padding: 8px 4px 16px;
   border-bottom: 1px solid rgba(15, 23, 42, 0.08);
   cursor: pointer;
+  min-height: ${touchTargetMinPx}px;
   transition: background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
 
   &:hover {
     background-color: ${({ theme }) =>
       theme.title === "light" ? "rgba(15, 23, 42, 0.02)" : "rgba(255, 255, 255, 0.02)"};
   }
 
-  @media (max-width: 768px) {
+  @media ${screenUntilLg} {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
@@ -88,7 +92,7 @@ export const SaleHeaderRight = styled.div`
   align-items: center;
   gap: 16px;
 
-  @media (max-width: 768px) {
+  @media ${screenUntilLg} {
     align-items: flex-start;
     width: 100%;
     justify-content: space-between;
@@ -102,7 +106,7 @@ export const SaleTotal = styled.p`
   margin: 0;
   white-space: nowrap;
 
-  @media (max-width: 768px) {
+  @media ${screenUntilLg} {
     font-size: 1.2rem;
   }
 `;
@@ -131,6 +135,10 @@ export const SaleItem = styled.div`
 
   &:last-child {
     border-bottom: none;
+  }
+
+  @media ${screenUntilLg} {
+    flex-wrap: wrap;
   }
 `;
 
@@ -172,6 +180,12 @@ export const SaleItemPrice = styled.p`
   font-size: 1rem;
   margin: 0;
   margin-left: auto;
+
+  @media ${screenUntilLg} {
+    width: 100%;
+    margin-left: 0;
+    padding-left: 96px;
+  }
 `;
 
 export const SaleActions = styled.div`
@@ -182,7 +196,7 @@ export const SaleActions = styled.div`
   width: 100%;
   border-top: 1px solid rgba(15, 23, 42, 0.08);
 
-  @media (max-width: 768px) {
+  @media ${screenUntilLg} {
     flex-direction: column;
   }
 `;
@@ -274,7 +288,7 @@ export const Description = styled.p`
   -webkit-box-orient: vertical;
   white-space: normal;
 
-  @media (min-width: 768px) and (max-width: 1280px) {
+  @media ${screenFromMd} and ${screenUntilXl} {
     font-size: 0.7rem;
   }
 `;

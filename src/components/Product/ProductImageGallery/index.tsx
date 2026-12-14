@@ -4,6 +4,7 @@ import {
   ImageGallery,
   ImageGalleryRow,
   ThumbnailColumn,
+  ThumbnailStrip,
   MainImage,
   DiscountBadge,
   ThumbnailButton,
@@ -15,33 +16,59 @@ interface ProductImageGalleryProps {
   discountPercentage: number;
 }
 
+function ThumbnailList({
+  images,
+  productTitle,
+  selectedImage,
+  onSelect,
+}: {
+  images: string[];
+  productTitle: string;
+  selectedImage: number;
+  onSelect: (index: number) => void;
+}) {
+  return (
+    <>
+      {images.map((image, index) => (
+        <ThumbnailButton
+          key={index}
+          $isSelected={selectedImage === index}
+          onClick={() => onSelect(index)}
+          type="button"
+          aria-label={`Ver imagem ${index + 1} de ${images.length}`}
+        >
+          <Image
+            src={image}
+            alt={`${productTitle} - Imagem ${index + 1}`}
+            fill
+            sizes="56px"
+            className="thumbnail-image"
+          />
+        </ThumbnailButton>
+      ))}
+    </>
+  );
+}
+
 export function ProductImageGallery({
   images,
   productTitle,
   discountPercentage,
 }: ProductImageGalleryProps) {
   const [selectedImage, setSelectedImage] = useState(0);
+  const hasMultipleImages = images.length > 1;
 
   return (
     <ImageGallery>
       <ImageGalleryRow>
-        {images.length > 1 && (
+        {hasMultipleImages && (
           <ThumbnailColumn>
-            {images.map((image, index) => (
-              <ThumbnailButton
-                key={index}
-                $isSelected={selectedImage === index}
-                onClick={() => setSelectedImage(index)}
-              >
-                <Image
-                  src={image}
-                  alt={`${productTitle} - Imagem ${index + 1}`}
-                  fill
-                  sizes="56px"
-                  className="thumbnail-image"
-                />
-              </ThumbnailButton>
-            ))}
+            <ThumbnailList
+              images={images}
+              productTitle={productTitle}
+              selectedImage={selectedImage}
+              onSelect={setSelectedImage}
+            />
           </ThumbnailColumn>
         )}
         <MainImage>
@@ -49,7 +76,7 @@ export function ProductImageGallery({
             src={images[selectedImage] || images[0]}
             alt={productTitle || "Produto"}
             fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 55vw, 600px"
+            sizes="(max-width: 1023px) 100vw, 55vw"
             priority
             className="image"
             style={{ objectFit: "contain" }}
@@ -59,6 +86,16 @@ export function ProductImageGallery({
           )}
         </MainImage>
       </ImageGalleryRow>
+      {hasMultipleImages && (
+        <ThumbnailStrip aria-label="Miniaturas do produto">
+          <ThumbnailList
+            images={images}
+            productTitle={productTitle}
+            selectedImage={selectedImage}
+            onSelect={setSelectedImage}
+          />
+        </ThumbnailStrip>
+      )}
     </ImageGallery>
   );
 }

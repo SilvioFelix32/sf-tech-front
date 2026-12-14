@@ -2,6 +2,7 @@ import Head from "next/head";
 import { GetServerSideProps } from "next";
 import "@coreui/coreui/dist/css/coreui.min.css";
 import { MainApp } from "../components/MainApp";
+import { AdminRouteBoundary } from "../components/Admin/AdminRouteBoundary";
 import { IProduct } from "../interfaces";
 import { getCookie, setCookie } from "../services";
 import {
@@ -11,8 +12,16 @@ import {
 import { QueryClientProvider, QueryClient } from "react-query";
 import { GlobalStyles } from "../styles/global";
 import { AppProps as NextAppProps } from "next/app";
+import { shouldRetryFailedQuery } from "../utils/queryRetry";
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: shouldRetryFailedQuery,
+      refetchOnWindowFocus: false,
+    },
+  },
+});
 
 export const getServerSideProps: GetServerSideProps = async () => {
   const favoriteTheme = getCookie("color-theme");
@@ -48,7 +57,9 @@ export default function App({
         </Head>
         <ProductFilterProvider initialProducts={initialProducts}>
           <MainApp>
-            <Component {...pageProps} />
+            <AdminRouteBoundary>
+              <Component {...pageProps} />
+            </AdminRouteBoundary>
             <GlobalStyles />
           </MainApp>
         </ProductFilterProvider>

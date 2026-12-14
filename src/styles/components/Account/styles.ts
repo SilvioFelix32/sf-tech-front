@@ -1,11 +1,13 @@
 import styled from "styled-components";
 import { PageContent } from "../../pages/shared";
+import { touchTargetMinPx } from "../../themes/breakpoints";
+import { screenFromLg, screenUntilLg } from "../../../styles/media";
 
 export const AccountContent = styled(PageContent)`
   margin: 24px 0;
   border-radius: 8px;
   width: 100%;
-  padding: 24px 24px 20px;
+  padding: 24px 24px max(32px, env(safe-area-inset-bottom, 0px));
   background-color: ${({ theme }) => theme.colors.background};
   box-shadow: 4px 0 8px -4px rgba(0, 0, 0, 0.24),
     -4px 0 8px -4px rgba(0, 0, 0, 0.24);
@@ -16,15 +18,26 @@ export const AccountTabsContainer = styled.div`
 `;
 
 export const AccountTabsList = styled.div`
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
   width: 100%;
-  gap: 0;
+  gap: 6px;
   border-radius: 8px;
   padding: 4px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
   background-color: ${({ theme }) => theme.colors.background};
-    box-shadow: 4px 0 8px -4px rgba(0, 0, 0, 0.24),
+  box-shadow:
+    4px 0 8px -4px rgba(0, 0, 0, 0.24),
     -4px 0 8px -4px rgba(0, 0, 0, 0.24);
+
+  @media ${screenFromLg} {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    overflow-x: visible;
+    scroll-snap-type: none;
+  }
 `;
 
 interface AccountTabButtonProps {
@@ -35,9 +48,18 @@ export const AccountTabButton = styled.button<AccountTabButtonProps>`
   border: none;
   border-radius: 8px;
   padding: 8px 16px;
+  min-height: ${touchTargetMinPx}px;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  white-space: nowrap;
   font-size: 0.9rem;
   font-weight: 500;
   cursor: pointer;
+
+  @media ${screenFromLg} {
+    flex: initial;
+    white-space: normal;
+  }
   background-color: ${({ theme, $active }) =>
     $active ? theme.colors.tertiary : "transparent"};
   color: ${({ theme, $active }) =>
@@ -60,9 +82,10 @@ export const AccountFormGrid = styled.div`
   gap: 24px;
   width: 100%;
 
-  @media (max-width: 768px) {
+  @media ${screenUntilLg} {
+
     grid-template-columns: 1fr;
-  }
+    }
 `;
 
 export const AccountField = styled.div`
@@ -108,6 +131,11 @@ export const AccountActions = styled.div`
   width: 100%;
   justify-content: flex-end;
   gap: 12px;
+
+  @media ${screenUntilLg} {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
 `;
 
 export const AccountAddressHeader = styled.div`
@@ -305,6 +333,12 @@ export const AccountSecurityCardContent = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
+
+  @media ${screenUntilLg} {
+    flex-direction: column;
+    align-items: stretch;
+  }
 `;
 
 export const AccountSecurityCardInfo = styled.div`

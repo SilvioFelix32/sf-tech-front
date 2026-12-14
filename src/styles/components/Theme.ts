@@ -1,11 +1,14 @@
 import styled from "styled-components";
+import { shouldNotForwardProp } from "../shouldNotForwardProp";
 
 interface ThemeProps extends React.ButtonHTMLAttributes<HTMLDivElement> {
   width?: string;
   height?: string;
 }
 
-export const Theme = styled.div<ThemeProps>`
+export const Theme = styled.div.withConfig({
+  shouldForwardProp: shouldNotForwardProp("width", "height"),
+})<ThemeProps>`
   min-height: 100vh;
   height: ${({ height }) => height || "auto"};
   width: ${({ width }) => width || "100%"};

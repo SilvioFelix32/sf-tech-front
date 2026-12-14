@@ -4,6 +4,8 @@ export * from "./Footer";
 export * from "./NavHeader";
 export * from "./MainApp";
 export * from "./Layouts/PageLayout";
+export * from "./Drawer";
+export * from "./HomeCatalog";
 
 // Product Components
 export * from "./ProductCard";

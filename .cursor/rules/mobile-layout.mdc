@@ -1,0 +1,83 @@
+---
+description: Breakpoints, drawer e modais mobile-first no recorte loja/produto/conta
+globs: src/components/Header/**,src/components/Drawer/**,src/components/NavHeader/**,src/components/Modals/Cart/**,src/components/Modals/Favorite/**,src/components/Modals/Initial/**,src/styles/**
+alwaysApply: false
+---
+
+# Mobile-first (recorte usuário final)
+
+## Breakpoints (fonte única)
+
+Use `src/styles/themes/breakpoints.ts` e helpers em `src/styles/media.ts`:
+
+| Token | px | Uso |
+|-------|-----|-----|
+| sm | 640 | ajustes finos |
+| md | 768 | — |
+| lg | 1024 | **desktop enhancement** (D3: abaixo de lg = layout mobile/tablet) |
+| xl | 1280 | layouts amplos |
+
+Padrão CSS:
+
+```text
+Base (default) → mobile
+min-width lg   → desktop
+```
+
+Em styled-components, prefira `@media ${screenFromLg} { ... }` e `@media ${screenUntilLg} { ... }` importados de `src/styles/media.ts`. Não use literais `764`, `1025`, `1200` no recorte.
+
+Touch target mínimo: `touchTargetMinPx` (44).
+
+## Acesso mobile (D4 — card 05)
+
+- UA mobile (incl. iPad, **D3**) acessa o app normalmente; `src/proxy.ts` não redireciona para `/mobile`.
+- Rota legada `/mobile`: **301** para `/` (`getServerSideProps`).
+- Smoke pós-deploy: `/`, PDP e `/account` em device físico ou emulador com UA mobile.
+
+## Drawer (`src/components/Drawer`)
+
+Contrato para filtros (card 01) e sidebar conta (card 03):
+
+- Props: `open`, `onClose`, `title?`, `children`, `side?` (`left` | `right` | `bottom`)
+- Fechar: backdrop, botão, tecla Escape
+- Não implementar filtros/conta neste componente — só o shell reutilizável
+
+## Header
+
+- Abaixo de `lg`: logo + hamburger; busca e ações no `Drawer` lateral (lista ícone + rótulo, estilo referência ML)
+- `/admin`: somente desktop (`AdminDesktopOnlyGate`); ícone admin não aparece no menu mobile
+- A partir de `lg`: layout desktop (busca inline, ações visíveis)
+- Sem bottom navigation
+
+## Modais loja (Cart, Favorite, Initial)
+
+- Manter props/API dos modais
+- Abaixo de `lg`: fullscreen via `.customModal` em `global.ts`; conteúdo com scroll interno
+
+## PageWrapper
+
+- Mobile: `width 100%`, padding horizontal 16px
+- Desktop (`fromLg`): largura percentual herdada (ex. 80%)
+
+## Home (catálogo)
+
+- Filtros mobile: barra **sticky** logo abaixo do header (pills Categorias/Preço/Descontos + **Filtros** com divisor); sheet inferior com nav à esquerda e painel à direita; footer **Limpar** / **Ver resultados** (`MobileCatalogFilters`).
+- Desktop: sidebar fixa em `lg+`.
+- Grade mobile: **2 colunas** iguais (`repeat(2, 1fr)`), imagem 1:1; desktop 4 colunas em `lg`.
+
+## PDP (`/product/[id]`)
+
+- `Container` 100% + padding inferior para o CTA sticky (`env(safe-area-inset-bottom)`).
+- Galeria: faixa horizontal de miniaturas abaixo da imagem (`ThumbnailStrip`) até `lg`; coluna vertical no desktop.
+- Comprar/favorito no mobile: `ProductStickyCta`; `AsideActions` só em `lg+`.
+- Abas: lista com scroll horizontal; conteúdo com scroll vertical em narrow.
+- Relacionados: 1 → 2 (`sm`) → 5 (`lg`) colunas.
+
+## Conta (`/account`)
+
+- Layout: grid 1 coluna (base); sidebar fixa `280px` só em `lg+` (`AccountContainer`).
+- Navegação mobile: toolbar **Menu** + `Drawer` lateral (`useMinWidth(breakpointValues.lg)`), mesmo contrato do catálogo.
+- Deep link: `?page=favorites` e `?page=shopping` preservados; troca de seção atualiza query com `shallow`.
+- Menu lateral: **somente** Meu Perfil, Favoritos e Minhas Compras. Itens sem tela (Endereços/Pagamentos/Notificações/Configurações no menu raiz) **ocultos** — endereços ficam na aba Endereços dentro de Meu Perfil até haver produto dedicado.
+- Abas do perfil (`AccountTabsList`): scroll horizontal abaixo de `lg`; grade 4 colunas no desktop.
+- Modal `CreateAddress`: fullscreen abaixo de `lg` (`.customModal` + estilos condicionais).
